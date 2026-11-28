@@ -3,13 +3,13 @@ import '@fontsource-variable/manrope';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PRISMA — Inteligência de precificação',
-  description: 'Seu trabalho tem valor. Descubra como a Prisma conecta custos, mercado e estratégia para transformar a precificação dos seus serviços.',
+  title: 'PRISMA — Inteligência de precificação para lojas de suplementos',
+  description: 'Suplementos competitivos. Margens inteligentes. Inteligência de precificação para lojas independentes de suplementos da Grande Vitória.',
   applicationName: 'PRISMA',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'PRISMA — Seu trabalho tem valor.',
-    description: 'Enxergue além do preço. Inteligência de precificação para profissionais autônomos.',
+    title: 'PRISMA — Suplementos competitivos. Margens inteligentes.',
+    description: 'Descubra quanto cobrar pelos seus suplementos, compreenda os preços do mercado e tome decisões comerciais que protegem sua rentabilidade.',
     locale: 'pt_BR',
     type: 'website',
   },
