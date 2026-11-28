@@ -42,7 +42,7 @@ type FormationParticle = {
 const INK = '240, 239, 236'
 const BRAND_SYMBOL_SOURCE = '/favicon.svg'
 
-type ConnectaParticleLabProps = { silhouetteSrc?: string; prismaMask?: boolean; ambient?: boolean; renderPadding?: number }
+type ConnectaParticleLabProps = { silhouetteSrc?: string; prismaMask?: boolean; ambient?: boolean; renderPadding?: number; framingScale?: number }
 type ConnectaParticleFieldProps = ConnectaParticleLabProps & { presentation: 'lab' | 'hero' | 'closing' }
 
 export function ConnectaParticleLab(props: ConnectaParticleLabProps) {
@@ -59,6 +59,7 @@ export function ConnectaParticleField({
   prismaMask = false,
   ambient = true,
   renderPadding = 0,
+  framingScale = 1,
 }: ConnectaParticleFieldProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const starsRef = useRef<HTMLCanvasElement>(null)
@@ -187,7 +188,7 @@ export function ConnectaParticleField({
       if (!shapeInitiallyEnabled || !fieldVisible || width <= 0 || height <= 0) return
       const baseRadius = Math.min(width * 0.21, height * 0.34)
       const shapeScale = prismaMask
-        ? Math.min((width - renderPadding * 2) * 0.36, (height - renderPadding * 2) * 0.4) / baseRadius
+        ? Math.min((width - renderPadding * 2) * 0.36, (height - renderPadding * 2) * 0.4) / baseRadius * framingScale
         : presentation === 'hero'
         ? 1.15
         : presentation === 'closing'
@@ -479,7 +480,7 @@ export function ConnectaParticleField({
       reducedMedia.removeEventListener?.('change', updateReducedMotion)
       observer?.disconnect()
     }
-  }, [presentation, shapeInitiallyEnabled, silhouetteSrc, starCount, prismaMask, pointCount, ambient, renderPadding])
+  }, [presentation, shapeInitiallyEnabled, silhouetteSrc, starCount, prismaMask, pointCount, ambient, renderPadding, framingScale])
 
   return (
     <div
