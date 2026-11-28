@@ -9,6 +9,32 @@
   --mono: var(--font-sans);
 }
 
+/* Both controls have the same 44px target and a 38px visible circle. */
+.prisma-nav button[data-theme-mode] {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.prisma-nav button[data-theme-mode]::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background-color 120ms ease, transform 120ms ease;
+}
+.prisma-nav button[data-theme-mode]:hover::before { background: var(--soft); }
+.prisma-nav button[data-theme-mode]:active::before { transform: scale(.94); }
+.prisma-nav button[data-theme-mode]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .prisma-nav button[data-theme-mode]::before { transition: none; } }
+
 @media (max-width: 64rem) {
   .prisma-nav .prisma-language-switcher [role='menu'] {
     top: auto;
