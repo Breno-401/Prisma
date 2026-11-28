@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { RotateCcw, ChevronDown } from 'lucide-react';
 import { PrismaMark } from './brand';
 import { comparePrices, defaultPricingInputs } from '@/lib/pricing-simulator';
@@ -25,7 +26,7 @@ export function ProductMockup() {
   return <article className="product-window" id="analise" aria-label="Simulador ilustrativo de decisão de preço" tabIndex={-1} data-particle-quiet>
     <div className="product-chrome"><span className="product-app-name"><PrismaMark/>PRISMA <span>Diagnóstico</span></span><span className="simulation-label">Simulação ilustrativa</span></div>
     <div className="product-body">
-      <header className="product-heading"><div className="whey-illustration" aria-hidden="true"><div className="whey-lid"/><div className="whey-jar"><PrismaMark/><span>WHEY</span><small>900 g</small></div></div><div><h3>Whey Protein 900g</h3><p>Um exemplo para testar sua próxima decisão.</p><p className="product-assumptions">Compra: <strong>{Number.isFinite(input.acquisitionCost) ? money(input.acquisitionCost) : '—'}</strong><span> · </span>Taxas: <strong>{Number.isFinite(input.variableRate) ? `${(input.variableRate * 100).toLocaleString('pt-BR')}%` : '—'}</strong></p></div></header>
+      <header className="product-heading"><Image className="whey-photo" src="/whey-protein.webp" width={240} height={346} alt="Pote branco de whey protein do exemplo ilustrativo" unoptimized/><div><h3>Whey Protein 900g</h3><p>Um exemplo para testar sua próxima decisão.</p><p className="product-assumptions">Compra: <strong>{Number.isFinite(input.acquisitionCost) ? money(input.acquisitionCost) : '—'}</strong><span> · </span>Taxas: <strong>{Number.isFinite(input.variableRate) ? `${(input.variableRate * 100).toLocaleString('pt-BR')}%` : '—'}</strong></p></div></header>
       <div className="scenario-grid">
         <div className="price-scenario">{field('currentPrice', 'Seu preço atual')}</div>
         <div className="price-scenario">{field('comparisonPrice', 'Igualar o concorrente')}</div>

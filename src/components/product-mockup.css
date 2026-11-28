@@ -99,3 +99,5 @@
   .scenario-contribution { font-size: 22px; }
   .simulator-field input::-webkit-inner-spin-button,.simulator-field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 }
+.whey-photo { display: block; flex: 0 0 72px; width: 72px; height: 104px; object-fit: contain; }
+@media(max-width:350px) { .whey-photo { flex-basis: 60px; width: 60px; height: 87px; } }
