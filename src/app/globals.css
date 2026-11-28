@@ -55,7 +55,7 @@ html[data-theme-transitioning='true'] [data-theme-surface] {
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 110px; scrollbar-color: #96a7c2 var(--paper); }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-color: #96a7c2 var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--ice); color: var(--navy); }
 a { color: inherit; text-underline-offset: .25em; }
@@ -99,18 +99,24 @@ svg { display: block; }
   --floating-pill-action-foreground: white;
   --floating-pill-link-size: 14px;
   --floating-pill-action-size: 14px;
-  --floating-pill-link-padding: 12px 15px;
-  --floating-pill-action-padding: 13px 24px;
-  --floating-pill-gap: 22px;
-  --floating-pill-padding: 7px 8px 7px 23px;
-  --floating-pill-brand-mark-max-height: 30px;
-  --floating-pill-top: 24px;
+  --floating-pill-link-padding: 10px 11px;
+  --floating-pill-action-padding: 10px 17px;
+  --floating-pill-gap: 18px;
+  --floating-pill-padding: 4px 6px 4px 14px;
+  --floating-pill-brand-mark-max-height: 26px;
+  --floating-pill-height: 52px;
+  --floating-pill-top: 20px;
   --floating-pill-focus: 2px solid var(--accent);
   --floating-pill-hover: var(--soft);
 }
-.prisma-nav .brand { gap: 9px; }
-.prisma-nav .wordmark { font-size: 24px; }
-.prisma-nav .brand > svg { width: 31px; }
+.prisma-nav .brand { gap: 8px; }
+.prisma-nav .wordmark { font-size: 21px; letter-spacing: -.025em; }
+.prisma-nav .brand > svg { width: 26px; }
+.prisma-nav nav a { min-block-size: 40px; }
 .prisma-nav button[data-theme-mode] { width: 44px; min-width: 44px; padding: 0; justify-content: center; }
 @media(max-width: 700px) { .container { width: calc(100% - 40px); } }
-@media(prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+  html[data-theme-transitioning='true'] :is(body,a,button,section,header,nav,[data-theme-surface]) { transition: none; }
+}
