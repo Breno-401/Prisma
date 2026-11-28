@@ -8,6 +8,8 @@ import { ReformTimeline, InvoiceExperience, OpportunityMonitor } from '@/compone
 import { CommercialPlans, RetailScope, PrismaFAQ } from '@/components/commercial-sections';
 import { FinalCTA } from '@/components/final-cta';
 import { Footer } from '@/components/footer';
+import { LandingMotion } from '@/components/landing-motion';
+import { SectionTransition } from '@/components/vendor/foundations/transitions/SectionTransition';
 
 import './art-direction.css';
 import './tax-product.css';
@@ -15,5 +17,5 @@ import './commercial-sections.css';
 import './refinement.css';
 
 export default function Home() {
-  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><FinancialDemo/><OpportunityMonitor/><HowItWorks/><CommercialPlans/><RetailScope/><PrismaFAQ/><FinalCTA/></main><Footer/></>;
+  return <LandingMotion><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><SectionTransition mode="soft-fade" height="0px" className="landing-surface-seam"/><FinancialDemo/><OpportunityMonitor/><HowItWorks/><CommercialPlans/><RetailScope/><PrismaFAQ/><FinalCTA/></main><Footer/></LandingMotion>;
 }

@@ -1,0 +1,36 @@
+/* Everything in this file belongs to the public landing, never the app shell. */
+.prisma-landing { --landing-value-highlight: #0657f91a; }
+[data-theme='dark'] .prisma-landing { --landing-value-highlight: #8ebcff26; }
+.prisma-landing .landing-value { border-radius: 3px; padding-inline: 2px; margin-inline: -2px; box-decoration-break: clone; }
+.prisma-landing .composition-track >span,.prisma-landing .supplier-cost-track >span { transform-origin: left center; }
+.prisma-landing .ambient-particles canvas { transform: translate3d(0,var(--landing-ambient-depth,0px),0) scale(1.045); }
+.prisma-landing .final-cta-surface::before { transform: translate3d(0,var(--landing-closing-depth,0px),0); }
+.prisma-landing .landing-surface-seam { position: relative; z-index: 1; min-height: 0; height: 0; overflow: visible; --transition-from: #071b37; --transition-to: var(--surface); }
+.prisma-landing .landing-surface-seam::after { content: ''; position: absolute; inset-inline: 0; top: -24px; height: 48px; background: inherit; pointer-events: none; }
+[data-theme='dark'] .prisma-landing .landing-surface-seam { --transition-from: #0b1d36; }
+.prisma-landing .prisma-nav { --floating-pill-surface: color-mix(in srgb,var(--surface) 89%,transparent); --floating-pill-glass-blur: 8px; }
+.prisma-landing .prisma-nav[data-scrolled='true'] { --floating-pill-surface: color-mix(in srgb,var(--surface) 96%,transparent); --floating-pill-shadow: 0 7px 22px #07152f0b; }
+[data-theme='dark'] .prisma-landing .prisma-nav[data-scrolled='true'] { --floating-pill-shadow: 0 7px 22px #00000024; }
+.prisma-landing .prisma-nav >div { transition: background-color 280ms var(--ease),border-color 280ms var(--ease),box-shadow 280ms var(--ease); }
+.prisma-landing :is(.invoice-workspace,.product-analysis,.monitor-preview) { transition: border-color 220ms var(--ease),box-shadow 220ms var(--ease); }
+.prisma-landing :is(.invoice-workspace,.product-analysis):focus-within { border-color: color-mix(in srgb,var(--accent) 50%,var(--line)); }
+.prisma-landing :is(.supplier-offer,.supplier-offer >strong) { transition: background-color 260ms var(--ease),border-color 260ms var(--ease),color 260ms var(--ease); }
+.prisma-landing :is(.pricing-inputs input,.supplier-settings select) { transition: border-color 180ms var(--ease),background-color 180ms var(--ease),box-shadow 180ms var(--ease); }
+.prisma-landing .pricing-inputs input:hover { border-color: color-mix(in srgb,var(--muted) 60%,var(--line)); }
+.prisma-landing :is(.pricing-inputs input,.supplier-settings select):focus-visible { outline-width: 2px; outline-offset: 3px; }
+.prisma-landing :is(.button-primary,.inline-action) >svg { transition: transform 220ms var(--ease); }
+@media(hover:hover) and (pointer:fine) {
+  .prisma-landing :is(.button-primary,.inline-action):hover >svg { transform: translateX(2px); }
+}
+@media(max-width:1024px),(pointer:coarse) {
+  .prisma-landing .ambient-particles canvas,.prisma-landing .final-cta-surface::before { transform: none; }
+  .prisma-landing .landing-surface-seam::after { top: -16px; height: 32px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .prisma-landing .ambient-particles canvas,.prisma-landing .final-cta-surface::before { transform: none; }
+  .prisma-landing :is(.prisma-nav >div,.button-primary >svg,.inline-action >svg,.supplier-offer,.supplier-offer >strong,.pricing-inputs input,.supplier-settings select,.invoice-workspace,.product-analysis,.monitor-preview) { transition: none; }
+}
+@media print {
+  .prisma-landing .landing-surface-seam { display: none; }
+  .prisma-landing .final-cta-surface::before { transform: none; }
+}
