@@ -1,11 +1,13 @@
 # Sistema visual vigente
 
-Identidade e composições anteriores preservadas: Manrope local; navy, azul elétrico, ciano e branco suave; wordmark sólido e símbolo interativo. Temas, navbar, partículas globais, HeroComposition, BackgroundSurface, Reveal, AnimatedBeam, ProcessSequence, CTAComposition e FooterComposition mantidos.
+Identidade aprovada preservada: Manrope local; navy, azul elétrico, ciano e branco suave; wordmark sólido e símbolo interativo. Navbar, temas, partículas ambientais, HeroComposition, BackgroundSurface, Reveal, AnimatedBeam, ProcessSequence, CTAComposition e FooterComposition mantidos.
 
-Pivot de conteúdo para varejo de moda, sem transformação em e-commerce. Hero com a comunicação aprovada; demonstração de promoção com blusa neutra e slider de desconto; ciclo editorial com foto de arara e timeline; capital comprometido editável; reforma e fornecedores; jornada de três momentos e CTA de convergência.
+Modo: Persuade. Narrativa: curiosidade no hero → reconhecimento em situações comerciais → impacto econômico → mecanismo Prisma → dimensões tributária e de produtos → jornada proposta → diagnóstico final.
 
-Fotografias existentes da web contextualizam os problemas econômicos. Assets gerados experimentalmente foram descartados da entrega. Origens em `docs/assets-moda.md`.
+Hero com a pergunta aprovada e símbolo interativo. Identificação editorial: quatro situações selecionáveis, explicação curta e link que escolhe o modo correspondente do diagnóstico. Sem fichas de personas.
 
-O ciclo não representa curva de demanda, percentual de desvalorização ou prazo universal. Capital em mercadorias não é dinheiro perdido. Os detalhes técnicos continuam expansíveis.
+Diagnóstico em duas colunas, três modos e barras proporcionais. Controles avançados expansíveis; diferenças por unidade, mês e ano. Notas de premissas e demanda junto aos resultados. Comparação de suplementos por dose ou embalagem, com tabela técnica progressiva. Pote transparente existente recuperado do histórico, sem produção de novo asset.
 
-Tokens, componentes aprovados e física original não foram redesenhados. `art-direction.css` acrescenta estilos locais para slider, timeline e capital. DPR/densidade, pausa por visibilidade, preferência de movimento reduzido e temas seguem a implementação anterior.
+Rótulos, números tabulares, foco e contrastes seguem os tokens. Em telas estreitas, fotos compactas e controles reorganizados. Sol/lua original, persistência e preferência inicial do sistema preservados. Movimento reduzido e suspensão por visibilidade continuam ativos.
+
+`art-direction.css` adapta a composição vigente. Física, densidade, repulsão e reconstrução das partículas e regras fiscais não foram alteradas. Impeccable aplicada pela leitura direta de referências e inspeção no navegador; não houve execução de sua engine.
