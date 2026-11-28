@@ -6,10 +6,12 @@ import { TaxSection } from '@/components/tax-section';
 import { SupplierDemo } from '@/components/supplier-demo';
 import { SupplementValue } from '@/components/supplement-value';
 import { HowItWorks } from '@/components/how-it-works';
-import { Difference } from '@/components/difference';
+import { Mechanism } from '@/components/mechanism';
 import { FinalCTA } from '@/components/final-cta';
 import { Footer } from '@/components/footer';
 
+import './art-direction.css';
+
 export default function Home() {
-  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><TaxSection/><SupplierDemo/><SupplementValue/><HowItWorks/><Difference/><FinalCTA/></main><Footer/></>;
+  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><Mechanism/><TaxSection/><SupplierDemo/><SupplementValue/><HowItWorks/><FinalCTA/></main><Footer/></>;
 }
