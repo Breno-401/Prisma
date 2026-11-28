@@ -101,6 +101,8 @@
   list-style: none;
 }
 
+.actions { display: flex; align-items: center; gap: 6px; position: relative; z-index: 3; }
+
 .links li {
   position: relative;
   z-index: 1;
@@ -428,6 +430,10 @@
     min-block-size: 2.75rem;
     padding-inline: 0.7rem;
   }
+
+  .actions { display: grid; grid-template-columns: 44px 44px minmax(0, 1fr); gap: 6px; align-items: center; padding-top: 16px; }
+  .actions .themeToggle { inline-size: 44px; block-size: 44px; justify-content: center; padding: 0; }
+  .actions .primaryAction { min-inline-size: 0; padding-inline: 8px; white-space: normal; }
 
   .menuButton {
     display: inline-flex;

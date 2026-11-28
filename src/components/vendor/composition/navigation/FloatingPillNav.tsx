@@ -31,12 +31,15 @@ export interface FloatingPillNavItem {
 export interface FloatingPillNavTheme {
   enabled?: boolean;
   storageKey?: string;
+  lightLabel?: string;
+  darkLabel?: string;
 }
 
 export interface FloatingPillNavProps {
   brand: FloatingPillNavBrand;
   navItems: readonly FloatingPillNavItem[];
   primaryAction?: FloatingPillNavItem;
+  utilities?: ReactNode;
   theme?: false | FloatingPillNavTheme;
   /** Set an explicit item href to control the active item; null clears it. */
   activeHref?: string | null;
@@ -100,7 +103,7 @@ function withSafeRel(target?: string, rel?: string): string | undefined {
     .join(' ');
 }
 
-function ThemeToggle({ theme, onToggle }: { theme: SiteTheme; onToggle: () => void }) {
+function ThemeToggle({ theme, onToggle, lightLabel, darkLabel }: { theme: SiteTheme; onToggle: () => void; lightLabel?: string; darkLabel?: string }) {
   const nextTheme = theme === 'dark' ? 'light' : 'dark';
 
   return (
@@ -108,7 +111,7 @@ function ThemeToggle({ theme, onToggle }: { theme: SiteTheme; onToggle: () => vo
       className={styles.themeToggle}
       type="button"
       data-theme-mode={theme}
-      aria-label={`Mudar para o tema ${nextTheme === 'light' ? 'claro' : 'escuro'}`}
+      aria-label={nextTheme === 'light' ? (lightLabel ?? 'Mudar para o tema claro') : (darkLabel ?? 'Mudar para o tema escuro')}
       aria-pressed={theme === 'light'}
       onClick={onToggle}
     >
@@ -142,6 +145,7 @@ export function FloatingPillNav({
   brand,
   navItems,
   primaryAction,
+  utilities,
   theme,
   activeHref,
   trackActiveSections = true,
@@ -426,6 +430,9 @@ export function FloatingPillNav({
               {navItems.map((item) => <li key={item.href}>{renderLink(item)}</li>)}
             </ul>
 
+            <div className={styles.actions}>
+            {utilities}
+            {themeEnabled && <ThemeToggle theme={currentTheme} onToggle={changeTheme} lightLabel={typeof theme === 'object' ? theme.lightLabel : undefined} darkLabel={typeof theme === 'object' ? theme.darkLabel : undefined}/>}
             {primaryAction && (
               <a
                 href={primaryAction.href}
@@ -438,7 +445,7 @@ export function FloatingPillNav({
               </a>
             )}
 
-            {themeEnabled && <ThemeToggle theme={currentTheme} onToggle={changeTheme} />}
+            </div>
           </div>
         </nav>
 

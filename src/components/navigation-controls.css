@@ -1,0 +1,20 @@
+.prisma-nav .prisma-language-switcher {
+  --language-surface: var(--surface);
+  --language-text: var(--ink);
+  --language-muted: var(--muted);
+  --language-border: var(--line);
+  --language-selected: var(--soft);
+  --language-hover: var(--soft);
+  --language-focus: var(--accent);
+  --mono: var(--font-sans);
+}
+
+@media (max-width: 64rem) {
+  .prisma-nav .prisma-language-switcher [role='menu'] {
+    top: auto;
+    bottom: calc(100% + 8px);
+    right: auto;
+    left: 0;
+    transform-origin: bottom left;
+  }
+}
