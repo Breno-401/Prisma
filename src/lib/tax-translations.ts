@@ -1,5 +1,6 @@
 // Public tax and pricing proposal. These translations do not define fiscal rules.
 export const taxTranslations: Record<string, readonly [string, string]> = {
+  'Cenário de referência: custo e preço-alvo permanecem iguais. As demais premissas são mantidas.': ['Reference scenario: cost and target price remain unchanged. The other assumptions are maintained.', 'Escenario de referencia: el costo y el precio objetivo permanecen iguales. Se mantienen las demás premisas.'],
   'Despesas variáveis': ['Variable expenses', 'Gastos variables'],
   'Compare preço mínimo, preço-alvo e uma referência de mercado. Ajuste custos e despesas para entender cada resultado.': ['Compare the minimum price, target price and a market reference. Adjust costs and expenses to understand each result.', 'Compara el precio mínimo, el precio objetivo y una referencia de mercado. Ajusta costos y gastos para entender cada resultado.'],
   'INTELIGÊNCIA TRIBUTÁRIA E PRECIFICAÇÃO PARA O VAREJO': ['TAX AND PRICING INTELLIGENCE FOR RETAIL', 'INTELIGENCIA TRIBUTARIA Y DE PRECIOS PARA EL COMERCIO'],
