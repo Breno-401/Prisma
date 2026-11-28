@@ -31,8 +31,9 @@ export function comparePrices(input: PricingInputs) {
     : Math.abs(unitDifference) < 1e-9 ? 'unchanged'
     : unitDifference > 0 ? 'reduced' : 'improved';
   // Full precision first, then round units upward. Never divide by zero/loss.
-  const requiredUnits = current.monthly > 0 && comparison.contribution > 0
+  const candidate = current.monthly > 0 && comparison.contribution > 0
     ? Math.ceil(current.monthly / comparison.contribution - 1e-9) : null;
+  const requiredUnits = candidate !== null && Number.isSafeInteger(candidate) ? candidate : null;
   return {
     valid: true, current, comparison, kind, unitDifference,
     monthlyDifference: current.monthly - comparison.monthly,

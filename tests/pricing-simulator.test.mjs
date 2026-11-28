@@ -35,3 +35,11 @@ test('zero vendas, taxa máxima e entradas inválidas têm resultados finitos', 
     assert.equal(comparePrices({ ...defaultPricingInputs, ...patch }).valid, false);
   }
 });
+test('quantidade mensal escala a meta e volumes sem precisão segura são omitidos', () => {
+  const doubled = comparePrices({ ...defaultPricingInputs, monthlyUnits: 200 });
+  assert.equal(doubled.requiredUnits, 664);
+  assert.equal(doubled.additionalUnits, 464);
+  const extreme = comparePrices({ currentPrice: 1_000_000, comparisonPrice: 0.0000002, acquisitionCost: 0, variableRate: 0.99, monthlyUnits: 1_000_000 });
+  assert.equal(extreme.valid, true);
+  assert.equal(extreme.requiredUnits, null);
+});
