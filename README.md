@@ -1,4 +1,4 @@
-# PRISMA — Inteligência tributária e precificação para o varejo
+# PRISMA | Inteligência tributária e precificação para o varejo
 
 Enxergue além do preço. Landing para micro e pequenos varejistas brasileiros: da nota fiscal à decisão de preço. Suplementação permanece como exemplo e nicho inicial de validação proposta.
 
@@ -37,3 +37,5 @@ Navbar, identidade, temas e partículas preservados. Controles de tema/idioma co
 Lint, TypeScript, 27 testes e build aprovados. Inspeção nos dois temas, três idiomas e larguras 1440, 1000, 390 e 319 px. Etapas, elegibilidade, cálculos, monitor e FAQ conferidos. Sem overflow horizontal da página observado. Emulação não substitui aparelho físico ou auditoria integral.
 
 Commits: Breno-401 <brenin401@gmail.com>. IA em CODEX_ASSISTANCE.md; histórico de autoria em docs/authorship-correction.md. Escopo, fontes e limites em docs/reposicionamento-tributario.md. Proveniência em docs/provenance.md. Documentos de pivôs anteriores permanecem como registros históricos.
+
+Refinamento visual posterior: triângulo interativo restaurado no CTA final; símbolos ampliados; XML sem fluxograma duplicado; resultados de preço antes das entradas, composição proporcional e restauração do exemplo. Planos com detalhes progressivos, ações e espaçamento refinados. Inspeção adicional em 1280/768 px e regras de impressão. Histórico e limites em docs/refinamento-ui.md.

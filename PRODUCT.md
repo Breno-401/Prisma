@@ -26,7 +26,7 @@ Contribuição não é lucro líquido. O mínimo cobre custos modelados; taxas e
 
 ## Brand Commitments
 
-Símbolo, wordmark, navy/azul/ciano, Manrope local, navbar, footer e controles originais preservados. Física das partículas, galáxia ambiental e convergência do CTA mantidas. Claro/escuro e PT/EN/ES persistidos, movimento reduzido e foco visível.
+Símbolo, wordmark, navy/azul/ciano, Manrope local, navbar, footer e controles originais preservados. Física das partículas, galáxia ambiental e triângulo Prisma no hero e encerramento. Claro/escuro e PT/EN/ES persistidos, movimento reduzido e foco visível.
 
 ## Evidence on Hand
 
