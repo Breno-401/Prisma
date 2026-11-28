@@ -9,7 +9,7 @@ export function FinalCTA() {
     className="prisma-final-cta"
     pattern="split"
     title="Enxergue além do preço."
-    description={<p>Transforme suas coleções em resultados e tome decisões comerciais com mais inteligência.</p>}
+    description={<p>Descubra oportunidades que os números da sua loja podem estar escondendo.</p>}
     actions={<div><ButtonLink href="#analise" variant="light">Começar meu diagnóstico</ButtonLink><p className="cta-note">Explore o diagnóstico ilustrativo.</p></div>}
     media={<PrismaParticles variant="convergence"/>}
   /></div></div>;

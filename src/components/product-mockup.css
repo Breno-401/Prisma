@@ -93,5 +93,5 @@
   .scenario-contribution { font-size: 22px; }
   .simulator-field input::-webkit-inner-spin-button,.simulator-field input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 }
-.garment-photo { display: block; flex: 0 0 72px; width: 72px; height: 104px; object-fit: contain; }
-@media(max-width:350px) { .garment-photo { flex-basis: 60px; width: 60px; height: 87px; } }
+.product-photo { display: block; flex: 0 0 72px; width: 72px; height: 104px; object-fit: contain; }
+@media(max-width:350px) { .product-photo { flex-basis: 60px; width: 60px; height: 87px; } }

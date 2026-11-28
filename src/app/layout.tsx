@@ -3,13 +3,13 @@ import '@fontsource-variable/manrope';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PRISMA — Inteligência de precificação para o varejo de moda',
-  description: 'Da chegada da coleção à última peça vendida. Inteligência de precificação para pequenos varejistas independentes de vestuário e acessórios da Grande Vitória, público em validação.',
+  title: 'PRISMA — Inteligência de precificação para o varejo de suplementos',
+  description: 'Quanto dinheiro sua loja está deixando na mesa? Inteligência econômica para lojas independentes de suplementos da Grande Vitória. Simulações de preços, compras e oportunidades.',
   applicationName: 'PRISMA',
   robots: { index: false, follow: false },
   openGraph: {
     title: 'PRISMA — Enxergue além do preço.',
-    description: 'Planeje preços, descontos e liquidações para suas coleções. Plataforma proposta para decisões comerciais no varejo de moda.',
+    description: 'Descubra oportunidades escondidas nos preços, produtos e fornecedores da sua loja de suplementos. Simulações ilustrativas, sem promessa de ganhos.',
     locale: 'pt_BR',
     type: 'website',
   },

@@ -14,11 +14,11 @@ export function Hero() {
       contentClassName="hero-copy"
       mediaClassName="hero-symbol"
       family="split-media"
-      eyebrow={<span className="hero-eyebrow">INTELIGÊNCIA DE PRECIFICAÇÃO PARA O VAREJO DE MODA</span>}
-      title={<>Preços competitivos. Estoque em movimento. <span>Margens protegidas.</span></>}
-      description={<p className="hero-description">Descubra quanto cobrar pelas suas peças, planeje descontos e transforme suas coleções em resultados.</p>}
-      actions={<><ButtonLink href="#analise">Analisar meus preços</ButtonLink><ButtonLink href="#demonstracao" variant="secondary"><Play size={14} aria-hidden="true"/>Ver demonstração</ButtonLink></>}
-      proof={<p className="hero-product-status">Vestuário e acessórios · Grande Vitória.<br/>Público em validação. Plataforma em desenvolvimento.</p>}
+      eyebrow={<span className="hero-eyebrow">INTELIGÊNCIA DE PRECIFICAÇÃO PARA LOJAS DE SUPLEMENTOS</span>}
+      title={<>Quanto dinheiro sua loja está <span>deixando na mesa?</span></>}
+      description={<p className="hero-description">Descubra oportunidades escondidas nos seus preços, produtos e fornecedores. Tome decisões que fazem cada venda valer mais.</p>}
+      actions={<><ButtonLink href="#analise">Descobrir minhas oportunidades</ButtonLink><ButtonLink href="#demonstracao" variant="secondary"><Play size={14} aria-hidden="true"/>Ver demonstração</ButtonLink></>}
+      proof={<p className="hero-product-status">Lojas independentes de suplementos · Grande Vitória.<br/>Plataforma em desenvolvimento.</p>}
       media={<PrismaParticles/>}
       scrollCue={<HeroScroll/>}
     />
