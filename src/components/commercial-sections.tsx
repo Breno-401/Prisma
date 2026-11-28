@@ -27,6 +27,9 @@ const questions = [
  ['contador','A Prisma substitui meu contador?','Não. A Prisma transforma informações fiscais e financeiras em orientações comerciais. A apuração oficial e as decisões contábeis permanecem sob responsabilidade do profissional habilitado.'],
  ['gestao','Preciso trocar meu sistema de gestão?','Não é a proposta. A Prisma foi concebida como uma camada complementar de inteligência para decisões de compra e preço.'],
  ['planos','Qual é a diferença entre os planos?','O Essencial propõe inteligência sobre custos, impostos e preços da empresa. O Intelligence acrescenta análise de mercado. Ambos são propostas em validação.'],
+ ['dados','Como a Prisma trata os dados da minha empresa?','Nesta landing, os cenários são fictícios e os valores editados ficam na memória da página. Apenas tema e idioma são salvos no navegador. A operação com dados reais exigirá regras próprias, detalhadas na política preliminar.'],
+ ['compartilhamento','Minhas notas fiscais serão compartilhadas com outros comerciantes?','Esta demonstração não recebe nem compartilha notas reais. A futura inteligência regional deverá preservar notas, margens, fornecedores e estratégias privadas; suas regras e salvaguardas ainda precisam ser implementadas e validadas.'],
+ ['exclusao','Posso solicitar a exclusão dos meus dados pessoais?','A LGPD prevê direitos de acesso, correção e eliminação nas hipóteses aplicáveis, com exceções legais de retenção. Você já pode limpar as preferências locais na Política de Cookies. O canal para solicitações sobre a futura operação está pendente de definição.'],
 ];
 export function PrismaFAQ() {
   const { t } = useLocale();

@@ -1,0 +1,22 @@
+.prisma-landing .landing-privacy-note { display:flex; gap:14px; align-items:start; padding:22px; margin-block:28px; border:1px solid var(--line); border-radius:10px; background:var(--soft); color:var(--muted); font-size:13px; line-height:1.8; }
+.prisma-landing .landing-privacy-note >svg { flex:none; color:var(--accent); margin-top:3px; }
+.prisma-landing .landing-privacy-note strong { display:block; font-size:14px; color:var(--ink); margin-bottom:5px; }
+.prisma-landing .landing-privacy-note a { display:inline-block; margin-top:8px; color:var(--accent); text-underline-offset:4px; }
+.institutional-page { background:var(--paper); min-height:100vh; }
+.institutional-page .institutional-main { max-width:900px; padding-block:140px 80px; }
+.institutional-page .institutional-back { display:inline-flex; gap:9px; align-items:center; color:var(--accent); margin-bottom:38px; font-size:14px; text-decoration:none; }
+.institutional-page .institutional-main >header { display:grid; gap:16px; }
+.institutional-page .institutional-main >header p { font-size:13px; color:var(--muted); }
+.institutional-page h1 { font-size:clamp(34px,5vw,54px); line-height:1.15; letter-spacing:-.04em; font-weight:600; }
+.institutional-page h2 { font-size:23px; line-height:1.4; font-weight:600; letter-spacing:-.02em; margin-bottom:16px; }
+.institutional-page .institutional-toc { display:flex; flex-wrap:wrap; gap:12px 24px; padding-block:26px; border-block:1px solid var(--line); }
+.institutional-page .institutional-toc a { font-size:13px; color:var(--accent); text-underline-offset:5px; }
+.institutional-page :is(article >section,.institutional-preferences,.institutional-sources) { padding-block:35px; border-bottom:1px solid var(--line); scroll-margin-top:100px; }
+.institutional-page :is(article,.institutional-preferences) p { font-size:16px; line-height:1.9; color:var(--muted); max-width:75ch; }
+.institutional-page .institutional-preferences .button { margin-top:22px; white-space:normal; }
+.institutional-page .institutional-preferences [role='status'] p { font-size:13px; margin-top:20px; }
+.institutional-page .institutional-preferences .inline-action { margin-top:14px; }
+.institutional-page .institutional-sources { display:grid; justify-items:start; gap:12px; }
+.institutional-page .institutional-sources a { color:var(--accent); text-underline-offset:4px; }
+.institutional-page .footer-surface { border-top:1px solid var(--line); }
+@media(max-width:600px) { .institutional-page .institutional-main { padding-block:110px 45px; } .institutional-page .institutional-main >header { gap:12px; } .prisma-landing .landing-privacy-note { padding:17px; gap:11px; } .institutional-page h2 { font-size:21px; } .institutional-page :is(article,.institutional-preferences) p { font-size:15px; } }

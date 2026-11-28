@@ -8,7 +8,7 @@ import './landing-motion.css';
 const entrances = [
   '.tax-section-heading >h2,.diagnosis-intro >h2,.monitor-layout >div:first-child >h2,.supplier-meaning >h2,.retail-scope h2,.journey-moment h2,.discovery-market >h3,.prisma-faq >h2',
   '.tax-section-heading >p,.diagnosis-intro >p,.monitor-layout >div:first-child >p,.supplier-meaning >p,.retail-scope p,.discovery-market >p',
-  '.invoice-workspace,.monitor-preview,.product-analysis,.price-references,.price-composition,.supplier-controls,.supplier-context',
+  '.invoice-workspace,.monitor-preview,.product-analysis,.price-references,.price-composition,.supplier-controls,.supplier-context,.landing-privacy-note',
   '.supplier-offer,.reform-timeline li,.prisma-process li,.plan-comparison >article,.prisma-faq details',
   '.roi-composition >div:first-child >h2,.roi-composition >div:first-child >div >p,.roi-controls,.roi-statement',
   '.prisma-final-cta >div',

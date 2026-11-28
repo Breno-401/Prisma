@@ -5,6 +5,7 @@ import { FileCode2, ArrowRight, BellRing } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { ProcessSequence } from './vendor/composition/process/ProcessSequence';
 import { PrismaMark } from './brand';
+import { PrivacyNote } from './privacy-note';
 import { LandingValue } from './landing-value';
 import { pricingReferences, invoiceExample as invoice, invoiceUnitCost } from '@/lib/pricing-references';
 
@@ -36,6 +37,7 @@ export function InvoiceExperience() {
   const stages = ['Importação','Inteligência tributária','Inteligência econômica'];
   return <section id="prisma" className="section-pad invoice-section" aria-labelledby="invoice-title"><div className="container">
     <div className="tax-section-heading"><h2 id="invoice-title">{t('Sua nota fiscal sabe mais sobre seu negócio do que você imagina.')}</h2><p>{t('Da nota fiscal à decisão de preço.')}</p></div>
+    <PrivacyNote/>
     <div className="invoice-workspace" id="invoice-workspace" data-particle-quiet>
       <div className="workspace-toolbar"><span><PrismaMark/> PRISMA / XML</span><span>{t('Simulação ilustrativa')}</span></div>
       <p className="invoice-guide">{t('Escolha uma etapa e acompanhe como a informação da compra vira uma referência de preço.')}</p><div className="invoice-steps" role="group" aria-label={t('Etapas da demonstração')}>{stages.map((label,index)=><button type="button" key={label} aria-pressed={stage===index} onClick={()=>setStage(index)}><span>0{index+1}</span>{t(label)}</button>)}</div>

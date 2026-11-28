@@ -7,19 +7,19 @@ import { FloatingPillNav } from './vendor/composition/navigation/FloatingPillNav
 import { LanguageSwitcher } from './language-switcher';
 import './navigation-controls.css';
 
-export function Navigation() {
+export function Navigation({homePath=""}:{homePath?:string}) {
   const { t } = useLocale();
   return <FloatingPillNav
     className="prisma-nav"
-    brand={{ href: '#inicio', ariaLabel: t("Prisma — início"), content: <Brand/> }}
+    brand={{ href: homePath+'#inicio', ariaLabel: t("Prisma — início"), content: <Brand/> }}
     navItems={[
-      { label: t('Início'), href: '#inicio' },
-      { label: t('Soluções'), href: '#prisma' },
-      { label: t("Como funciona"), href: '#como-funciona' },
-      { label: t('Planos'), href: '#planos' },
-      { label: 'FAQ', href: '#faq' },
+      { label: t('Início'), href: homePath+'#inicio' },
+      { label: t('Soluções'), href: homePath+'#prisma' },
+      { label: t("Como funciona"), href: homePath+'#como-funciona' },
+      { label: t('Planos'), href: homePath+'#planos' },
+      { label: 'FAQ', href: homePath+'#faq' },
     ]}
-    primaryAction={{ label: t('Começar'), href: '#analise' }}
+    primaryAction={{ label: t('Começar'), href: homePath+'#analise' }}
     utilities={<LanguageSwitcher/>}
     theme={{ enabled: true, storageKey: 'prisma-theme', lightLabel: t("Mudar para o tema claro"), darkLabel: t("Mudar para o tema escuro") }}
     skipLinkHref="#main-content"
