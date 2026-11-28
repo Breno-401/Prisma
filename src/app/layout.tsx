@@ -4,12 +4,12 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'PRISMA — Inteligência de precificação para lojas de suplementos',
-  description: 'Suplementos competitivos. Margens inteligentes. Inteligência de precificação para lojas independentes de suplementos da Grande Vitória.',
+  description: 'Precifique seus suplementos com inteligência. Proteja sua margem antes de competir no preço. Para lojas independentes de suplementos da Grande Vitória.',
   applicationName: 'PRISMA',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'PRISMA — Suplementos competitivos. Margens inteligentes.',
-    description: 'Descubra quanto cobrar pelos seus suplementos, compreenda os preços do mercado e tome decisões comerciais que protegem sua rentabilidade.',
+    title: 'PRISMA — Precifique seus suplementos com inteligência.',
+    description: 'A Prisma ajuda varejistas de suplementação a calcular preços sustentáveis, comparar o mercado e tomar decisões comerciais mais inteligentes.',
     locale: 'pt_BR',
     type: 'website',
   },

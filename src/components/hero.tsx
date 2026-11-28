@@ -1,6 +1,7 @@
 import { CircleCheck, Play } from 'lucide-react';
 import { ButtonLink } from './ui';
 import { PrismaParticles } from './prisma-particles';
+import { ProductMockup } from './product-mockup';
 import './hero.css';
 
 export function Hero() {
@@ -20,11 +21,7 @@ export function Hero() {
       </div>
       <div className="hero-visual" id="produto">
         <PrismaParticles/>
-        <div id="analise" className="mockup-slot" tabIndex={-1}>
-          <p className="mockup-slot-title">Enxergue além do preço.</p>
-          <p>O impacto de uma decisão de preço, em uma única perspectiva.</p>
-          <div id="demonstracao"/>
-        </div>
+        <ProductMockup/>
       </div>
     </div>
   </section>;
