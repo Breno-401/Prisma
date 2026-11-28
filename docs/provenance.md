@@ -16,9 +16,11 @@ A biblioteca identifica FloatingPillNav como implementação própria derivada d
 Fonte: https://github.com/Breno-401/breno-web
 Arquivos inspecionados: `src/components/Hero.tsx`, `ConnectaParticleLab.tsx`, `connectaParticleModel.ts`, `ParticleArchitectureLayer.tsx`.
 
-Hero original usa ConnectaParticleField, Canvas 2D, requestAnimationFrame, projeção de pontos e mola de dispersão. A adaptação Prisma está planejada, mas ainda não implementada. Pretende preservar a arquitetura de mola e substituir a amostragem pela geometria das facetas, com toque, pausa e movimento reduzido. Não há cópia da composição ou textos do site original.
+Hero original usa ConnectaParticleField, Canvas 2D, requestAnimationFrame, projeção de pontos e mola de dispersão. A adaptação Prisma reutiliza `applyPointerSpring` em `src/lib/particle-model.ts`; amostragem, renderer e ciclo de vida foram adaptados às facetas da marca, ao toque e à pausa. Não há cópia da composição ou textos do site original.
 
-Toggle original da FloatingPillNav preservado com remoção do texto visível “Claro/Escuro”, conforme pedido. Ícones, animação, aria-label, aria-pressed e persistência originais mantidos. Script no layout define o tema antes da pintura. Indicador animado de scroll específico não encontrado na árvore completa da main e na busca de código consultada; nenhuma alternativa foi desenvolvida.
+Toggle original da FloatingPillNav preservado com remoção do texto visível “Claro/Escuro”, conforme pedido. Ícones, animação, aria-label, aria-pressed e persistência originais mantidos. Script no layout define o tema antes da pintura.
+
+Indicador específico não encontrado na árvore main e na busca de código da biblioteca. Limitação informada antes da implementação. Chevron `m6 9 6 6 6-6` reutilizado de `breno-web/src/components/Icon.tsx`, como no `Hero.tsx` original. `hero-stress-test.css` possui tamanho, cor e alvo de 44px, mas nenhuma animação desse chevron; movimento vertical discreto foi adicionado localmente e desativado com reduced motion.
 
 ## Marca e fontes
 
