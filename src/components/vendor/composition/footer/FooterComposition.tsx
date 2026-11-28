@@ -28,6 +28,7 @@ export interface FooterCompositionProps {
   legal?: ReactNode;
   pattern?: FooterPattern;
   className?: string;
+  navigationAriaLabel?: string;
 }
 
 export function FooterComposition({
@@ -39,6 +40,7 @@ export function FooterComposition({
   legal,
   pattern = 'minimal',
   className,
+  navigationAriaLabel = 'Navegação do rodapé',
 }: FooterCompositionProps) {
   return (
     <footer
@@ -50,7 +52,7 @@ export function FooterComposition({
       {contact != null && <div className={styles.contact}>{contact}</div>}
 
       {groups?.length ? (
-        <nav className={styles.groups} aria-label="Navegação do rodapé">
+        <nav className={styles.groups} aria-label={navigationAriaLabel}>
           {groups.map((group, groupIndex) => (
             <div key={groupIndex} className={styles.group}>
               {group.title != null && <div className={styles.groupTitle}>{group.title}</div>}

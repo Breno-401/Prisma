@@ -1,3 +1,7 @@
+'use client';
+
+import { useLocale } from './locale-provider';
+
 import { useId } from 'react';
 
 export function PrismaMark({ className = '' }: { className?: string }) {
@@ -19,5 +23,6 @@ export function PrismaMark({ className = '' }: { className?: string }) {
 }
 
 export function Brand({ signature = false }: { signature?: boolean }) {
-  return <span className="brand"><PrismaMark/><span className="brand-text"><span className="wordmark">PRISMA</span>{signature && <span className="brand-signature">inteligência de precificação</span>}</span></span>;
+  const { t } = useLocale();
+  return <span className="brand"><PrismaMark/><span className="brand-text"><span className="wordmark">PRISMA</span>{signature && <span className="brand-signature">{t("inteligência de precificação")}</span>}</span></span>;
 }

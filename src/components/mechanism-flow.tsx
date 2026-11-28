@@ -1,5 +1,7 @@
 'use client';
 
+import { useLocale } from './locale-provider';
+
 import { useRef, type RefObject } from 'react';
 import { useInView, useReducedMotion } from 'motion/react';
 import { FileCode2, ReceiptText, Store, Package, ScanLine } from 'lucide-react';
@@ -15,6 +17,7 @@ const dimensions = [
 
 // Reuses the existing fiscal diagram's AnimatedBeam, visibility and motion model.
 export function MechanismFlow() {
+  const { t } = useLocale();
   const container = useRef<HTMLDivElement>(null);
   const center = useRef<HTMLDivElement>(null);
   const first = useRef<HTMLDivElement>(null);
@@ -37,14 +40,15 @@ export function MechanismFlow() {
 <MechanismSource nodeRef={third} index={2}/>
 <MechanismSource nodeRef={fourth} index={3}/>
 <MechanismSource nodeRef={fifth} index={4}/>
-      <div className="mechanism-core" ref={center}><svg viewBox="0 0 240 210" fill="none" aria-hidden="true"><path d="M120 6 233 202H7Z" fill="var(--mechanism-core)" stroke="#319cf4"/><path d="M120 6v127l113 69M120 133 7 202" stroke="#49adf4" opacity=".35"/></svg><div><strong>PRISMA</strong><span>Informação que vira<br/>decisão comercial.</span></div></div>
-      <div className="mechanism-outcomes"><span>Preço sustentável</span><span>Fornecedor econômico</span><span>Oferta competitiva</span></div>
+      <div className="mechanism-core" ref={center}><svg viewBox="0 0 240 210" fill="none" aria-hidden="true"><path d="M120 6 233 202H7Z" fill="var(--mechanism-core)" stroke="#319cf4"/><path d="M120 6v127l113 69M120 133 7 202" stroke="#49adf4" opacity=".35"/></svg><div><strong>PRISMA</strong><span>{t("Informação que vira")}<br/>{t("decisão comercial.")}</span></div></div>
+      <div className="mechanism-outcomes"><span>{t("Preço sustentável")}</span><span>{t("Fornecedor econômico")}</span><span>{t("Oferta competitiva")}</span></div>
     </div>
-    <figcaption>Uma visão do conjunto. Para enxergar o que o preço sozinho não mostra.</figcaption>
+    <figcaption>{t("Uma visão do conjunto. Para enxergar o que o preço sozinho não mostra.")}</figcaption>
   </figure>;
 }
 
 function MechanismSource({ nodeRef, index }: { nodeRef: RefObject<HTMLDivElement | null>; index: number }) {
+  const { t } = useLocale();
   const { title, detail, icon: Icon } = dimensions[index];
-  return <div className={`mechanism-source mechanism-source-${index}`} ref={nodeRef}><Icon size={20} aria-hidden="true"/><strong>{title}</strong><span>{detail}</span></div>;
+  return <div className={`mechanism-source mechanism-source-${index}`} ref={nodeRef}><Icon size={20} aria-hidden="true"/><strong>{t(title)}</strong><span>{t(detail)}</span></div>;
 }

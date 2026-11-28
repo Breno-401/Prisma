@@ -94,4 +94,3 @@ export function LanguagePopover({ options, value, onChange, ariaLabel, className
     </div>
   )
 }
-

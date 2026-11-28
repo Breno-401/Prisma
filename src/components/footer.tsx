@@ -1,16 +1,22 @@
+'use client';
+
+import { useLocale } from './locale-provider';
+
 import { Brand } from './brand';
 import { FooterComposition } from './vendor/composition/footer/FooterComposition';
 
 export function Footer() {
+  const { t } = useLocale();
   return <div className="footer-surface"><FooterComposition
     className="prisma-footer container"
     pattern="split-footer"
-    brand={<a href="#inicio" aria-label="Prisma — voltar ao início"><Brand signature/></a>}
-    statement={<div><p>Inteligência econômica para as decisões da sua loja.</p><p className="footer-location">Lojas independentes de suplementos · Grande Vitória</p></div>}
+    navigationAriaLabel={t('Navegação do rodapé')}
+    brand={<a href="#inicio" aria-label={t("Prisma — voltar ao início")}><Brand signature/></a>}
+    statement={<div><p>{t("Inteligência econômica para as decisões da sua loja.")}</p><p className="footer-location">{t("Lojas independentes de suplementos · Grande Vitória")}</p></div>}
     groups={[
-      {title:'Explore a Prisma',links:[{label:'Demonstração',href:'#demonstracao'},{label:'Inteligência tributária',href:'#reforma'},{label:'Fornecedores',href:'#fornecedores'}]},
-      {title:'Conheça a proposta',links:[{label:'Especialização',href:'#para-sua-loja'},{label:'Como funciona',href:'#como-funciona'},{label:'Diferencial',href:'#prisma'}]},
+      {title:t("Explore a Prisma"),links:[{label:t("Demonstração"),href:'#demonstracao'},{label:t("Inteligência tributária"),href:'#reforma'},{label:t("Fornecedores"),href:'#fornecedores'}]},
+      {title:t("Conheça a proposta"),links:[{label:t("Especialização"),href:'#para-sua-loja'},{label:t("Como funciona"),href:'#como-funciona'},{label:t("Diferencial"),href:'#prisma'}]},
     ]}
-    legal={<div className="footer-bottom"><span>© 2026 PRISMA · Enxergue além do preço.</span><span>Desenvolvida durante o Hackathon do Varejo 2026.<br/>Projeto independente em desenvolvimento.</span></div>}
+    legal={<div className="footer-bottom"><span>{t("© 2026 PRISMA · Enxergue além do preço.")}</span><span>{t("Desenvolvida durante o Hackathon do Varejo 2026.")}<br/>{t("Projeto independente em desenvolvimento.")}</span></div>}
   /></div>;
 }
