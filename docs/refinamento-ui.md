@@ -38,3 +38,13 @@ Lint, TypeScript, 27 testes e build estático executados. Sem medição de FPS e
 Foco por Tab confirmado no primeiro campo do simulador. Entradas com taxas totais de 100% recebem aria-invalid e mensagem de recuperação; contribuição negativa possui explicação explícita. Pares principais da paleta: CTA branco/azul 5,62:1, texto claro 5,83:1, texto escuro 9,07:1 e texto dos fornecedores 8,45:1. Esses pares atendem ao contraste AA para texto normal; não constituem certificação integral da página.
 
 Título solicitado padronizado em aba, Open Graph e Twitter: “PRISMA | Inteligência tributária e precificação para o varejo”. Uma constante compartilhada evita divergência entre títulos; Twitter herda o Open Graph pelo Next. Valores confirmados no DOM. Favicon e arquivos de marca não foram modificados.
+
+## Navegação e FAQ
+
+Estrutura: Início (#inicio), Soluções (#prisma), Como funciona (#como-funciona), Planos (#planos), FAQ (#faq). CTA Começar aponta ao diagnóstico (#analise). Footer e menu mobile usam os mesmos nomes e destinos. Design flutuante, logotipo, controles de idioma/tema e seus tamanhos foram preservados.
+
+A indicação ativa da FloatingPillNav agora acompanha uma linha de leitura abaixo da barra, com scroll passivo, uma medição por frame e atualização após mudanças de tamanho. Evita o viés de proporção do observer anterior em seções curtas. Estilos globais de rolagem suave foram mantidos; os alvos possuem margem adicional de 18 px, somada à compensação global de 88 px. Destinos medidos em aproximadamente 106 px do topo no navegador.
+
+FAQ imediatamente antes do CTA final: eyebrow solicitado, headline “Tudo o que você precisa saber.” e oito respostas breves sobre produto, público, reforma, regime, XML, contador, gestão e planos. Reutiliza o FAQ nativo da biblioteca com slot opcional de indicador; Plus vem da Lucide existente. Linhas divisórias, transição nativa quando suportada e fallback imediato nos demais navegadores. Sem cards por pergunta, garantia de economia ou crédito automático.
+
+Conferidos Enter/Espaço, expansão, tradução em inglês, claro/escuro, fechamento do menu mobile ao navegar, aria-current, compensação dos destinos e ausência de overflow em desktop/mobile. O antigo alvo #duvidas permanece como alias do wrapper. Esta rodada altera somente navegação, footer, FAQ, suas traduções e documentação.

@@ -39,3 +39,5 @@ Lint, TypeScript, 27 testes e build aprovados. Inspeção nos dois temas, três 
 Commits: Breno-401 <brenin401@gmail.com>. IA em CODEX_ASSISTANCE.md; histórico de autoria em docs/authorship-correction.md. Escopo, fontes e limites em docs/reposicionamento-tributario.md. Proveniência em docs/provenance.md. Documentos de pivôs anteriores permanecem como registros históricos.
 
 Refinamento visual posterior: triângulo interativo restaurado no CTA final; símbolos ampliados; XML sem fluxograma duplicado; resultados de preço antes das entradas, composição proporcional e restauração do exemplo. Planos com detalhes progressivos, ações e espaçamento refinados. Inspeção adicional em 1280/768 px e regras de impressão. Histórico e limites em docs/refinamento-ui.md.
+
+Navegação atual: Início, Soluções, Como funciona, Planos e FAQ; CTA Começar. Menu mobile e footer consistentes, acompanhamento da seção ativa e destinos compensados. FAQ com oito respostas, expansão por teclado e traduções, imediatamente antes do encerramento.

@@ -63,3 +63,5 @@ LanguageSwitcher e LanguagePopover originais de `Breno-401/breno-web/src/compone
 FAQ reutilizado de https://github.com/Breno-401/breno-web-library/tree/main/library/sections/faq em 28/11/2026, mantendo FAQ.tsx, FAQ.module.css, README e LICENSE. Componente nativo adaptado pela biblioteca a partir de Leopoldo Miranda, MIT, copyright 2024. Arquivos em src/components/vendor/sections/faq.
 
 Timeline reutiliza ProcessSequence; XML reutiliza TaxFlow/AnimatedBeam. Composições e física aprovadas preservadas. Fontes oficiais atualizadas e limites em reposicionamento-tributario.md; referências anteriores acima permanecem como registros históricos. Nenhuma imagem ou dependência nova.
+
+Refinamento posterior: o fluxograma TaxFlow duplicado saiu da rota; seu código histórico permanece. FAQ recebeu slot opcional de indicador para o Plus da Lucide existente, mantendo interação nativa e licença. FloatingPillNav recebeu acompanhamento ativo por linha de leitura, preservando forma, controles e indicador. Modificações e verificações em refinamento-ui.md.
