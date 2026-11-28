@@ -15,10 +15,12 @@ export interface FAQProps {
   className?: string;
   headingAs?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
   id?: string;
+  /** Optional consumer-provided disclosure icon; native keyboard behavior is preserved. */
+  indicator?: ReactNode;
 }
 
 export function FAQ({
-  title, description, items, className, headingAs: Heading = 'h2', id,
+  title, description, items, className, headingAs: Heading = 'h2', id, indicator,
 }: FAQProps) {
   const titleId = useId();
   const hasTitle = title != null && title !== false && title !== '';
@@ -29,7 +31,7 @@ export function FAQ({
       <div className={styles.items}>
         {items.map((item) => (
           <details key={item.id} className={styles.item}>
-            <summary className={styles.question}>{item.question}</summary>
+            <summary className={styles.question}>{item.question}{indicator != null && <span aria-hidden="true">{indicator}</span>}</summary>
             <div className={styles.answer}>{item.answer}</div>
           </details>
         ))}

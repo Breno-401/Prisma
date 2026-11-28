@@ -1,0 +1,33 @@
+/* Scoped to the FAQ and navigation targets; the existing floating pill is unchanged. */
+#inicio,#prisma,#como-funciona,#planos,#faq { scroll-margin-top: 18px; }
+main .prisma-faq { --faq-gap: 0; --faq-answer-gap: 0; grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr); gap: 80px; align-items: start; }
+main .prisma-faq h2 { max-width: 12ch; font-size: clamp(32px,3.5vw,46px); line-height: 1.15; }
+.faq-eyebrow { display: block; margin-bottom: 20px; font-size: 11px; font-weight: 700; letter-spacing: .1em; color: var(--accent); }
+main .prisma-faq details { padding: 0; border-bottom: 1px solid var(--line); }
+main .prisma-faq details:first-child { border-top: 1px solid var(--line); }
+main .prisma-faq summary { display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 22px 0; min-height: 70px; list-style: none; font-size: 15px; font-weight: 600; line-height: 1.6; cursor: pointer; }
+main .prisma-faq summary::-webkit-details-marker { display: none; }
+main .prisma-faq summary >span { color: var(--muted); flex: none; transition: transform .22s var(--ease),color .22s var(--ease); }
+main .prisma-faq summary:hover { color: var(--accent); }
+main .prisma-faq details[open] summary >span { transform: rotate(45deg); color: var(--accent); }
+main .prisma-faq details p { font-size: 14px; line-height: 1.9; color: var(--muted); max-width: 65ch; padding: 0 35px 24px 0; margin: 0; }
+@supports (interpolate-size: allow-keywords) {
+  main .prisma-faq details { interpolate-size: allow-keywords; }
+  main .prisma-faq details::details-content { block-size: 0; overflow: clip; transition: block-size .24s var(--ease),content-visibility .24s allow-discrete; }
+  main .prisma-faq details[open]::details-content { block-size: auto; }
+}
+@media(max-width:900px) {
+  main .prisma-faq { grid-template-columns: 1fr; gap: 28px; }
+  main .prisma-faq h2 { max-width: 22ch; }
+  .faq-eyebrow { margin-bottom: 15px; }
+}
+@media(max-width:600px) {
+  main .prisma-faq summary { font-size: 14px; padding-block: 20px; min-height: 66px; }
+  main .prisma-faq details p { font-size: 13px; padding-right: 12px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  main .prisma-faq details::details-content,main .prisma-faq summary >span { transition: none; }
+}
+@media print {
+  main .prisma-faq details::details-content { block-size: auto !important; content-visibility: visible !important; }
+}
