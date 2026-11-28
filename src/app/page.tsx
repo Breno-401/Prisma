@@ -3,7 +3,6 @@ import { Navigation } from '@/components/navigation';
 import { Hero } from '@/components/hero';
 import { FinancialDemo } from '@/components/financial-demo';
 import { TaxSection } from '@/components/tax-section';
-import { SupplierDemo } from '@/components/supplier-demo';
 import { SupplementValue } from '@/components/supplement-value';
 import { HowItWorks } from '@/components/how-it-works';
 import { Mechanism } from '@/components/mechanism';
@@ -13,5 +12,5 @@ import { Footer } from '@/components/footer';
 import './art-direction.css';
 
 export default function Home() {
-  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><Mechanism/><TaxSection/><SupplierDemo/><SupplementValue/><HowItWorks/><FinalCTA/></main><Footer/></>;
+  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><Mechanism/><TaxSection/><SupplementValue/><HowItWorks/><FinalCTA/></main><Footer/></>;
 }
