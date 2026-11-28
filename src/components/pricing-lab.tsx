@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { pricingReferences } from '@/lib/pricing-references';
+import { LandingValue } from './landing-value';
 
 const initial = { cost: '80', expenses: '8', tax: '0', margin: '30', price: '129.90' };
 const fields = [
@@ -25,12 +26,12 @@ export function PricingLab() {
     <header className="analysis-toolbar"><strong>PRISMA / {t('Precificação')}</strong><span>{t('Simulação ilustrativa')}</span></header>
     {result.valid ? <div className="analysis-results" aria-live="polite">
       <div className="price-references">
-        <div className="target-reference"><span>{t('Preço-alvo')}</span><strong>{result.target===null?'—':money(result.target)}</strong><p>{t('Contribuição desejada: {value}%',{value:units(numbers.margin)})}</p></div>
-        <div><span>{t('Preço mínimo')}</span><strong>{money(result.minimum)}</strong><p>{t('Custos e despesas variáveis')}</p></div>
+        <div className="target-reference"><span>{t('Preço-alvo')}</span><strong><LandingValue>{result.target===null?'—':money(result.target)}</LandingValue></strong><p>{t('Contribuição desejada: {value}%',{value:units(numbers.margin)})}</p></div>
+        <div><span>{t('Preço mínimo')}</span><strong><LandingValue>{money(result.minimum)}</LandingValue></strong><p>{t('Custos e despesas variáveis')}</p></div>
         <div><span>{t('Referência de mercado')}</span><strong>{money(99.9)}</strong><p>{t('Concorrente hipotético, sem pesquisa real')}</p></div>
       </div>
       <div className="price-composition">
-        <div className="contribution-value"><span>{t('Contribuição atual por unidade')}</span><strong>{money(result.contribution)}</strong><span>{result.currentMargin===null?'—':`${units(Number((result.currentMargin*100).toFixed(1)))}%`} {t('do preço atual')}</span></div>
+        <div className="contribution-value"><span>{t('Contribuição atual por unidade')}</span><strong><LandingValue>{money(result.contribution)}</LandingValue></strong><span>{result.currentMargin===null?'—':`${units(Number((result.currentMargin*100).toFixed(1)))}%`} {t('do preço atual')}</span></div>
         <div className="composition-detail"><h3>{t('Para onde vai cada venda')}</h3><div className="composition-track" aria-hidden="true">
           <span className="cost-part" style={{width:`${numbers.cost/basis*100}%`}}/>
           <span className="expense-part" style={{width:`${variableCost/basis*100}%`}}/>
