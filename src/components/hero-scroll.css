@@ -1,0 +1,6 @@
+.hero-scroll { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 28px; text-decoration: none; color: var(--muted); font-size: 12px; }
+.scroll-glyph { display: grid; place-items: center; width: 23px; height: 35px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.scroll-glyph svg { width: 16px; height: 16px; color: var(--accent); animation: scroll-cue 2.5s cubic-bezier(.16,1,.3,1) infinite; }
+.hero-scroll:hover { color: var(--accent); }
+@keyframes scroll-cue { 0%,100% { transform: translateY(-3px); opacity: .65; } 50% { transform: translateY(4px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scroll-glyph svg { animation: none; } }

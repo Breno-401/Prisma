@@ -2,6 +2,7 @@ import { CircleCheck, Play } from 'lucide-react';
 import { ButtonLink } from './ui';
 import { PrismaParticles } from './prisma-particles';
 import { ProductMockup } from './product-mockup';
+import { HeroScroll } from './hero-scroll';
 import './hero.css';
 
 export function Hero() {
@@ -18,6 +19,7 @@ export function Hero() {
         </div>
         <p className="hero-disclosure"><CircleCheck size={15} aria-hidden="true"/>Explore uma simulação. Sem cadastro.</p>
         <p className="hero-audience" id="para-sua-loja">Feita para lojas independentes de suplementos da <strong>Grande Vitória.</strong></p>
+        <HeroScroll/>
       </div>
       <div className="hero-visual" id="produto">
         <PrismaParticles/>
