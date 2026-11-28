@@ -61,9 +61,8 @@ export function ConnectaParticleField({
   const rootRef = useRef<HTMLDivElement>(null)
   const starsRef = useRef<HTMLCanvasElement>(null)
   const shapeRef = useRef<HTMLCanvasElement>(null)
-  const [viewportWidth, setViewportWidth] = useState(
-    () => typeof window === 'undefined' ? 0 : window.innerWidth,
-  )
+  // Match the server's first render; synchronize the original density on mount.
+  const [viewportWidth, setViewportWidth] = useState(0)
   const starCount = getStarCount(viewportWidth)
   const shapeInitiallyEnabled = prismaMask || presentation === 'closing' || viewportWidth >= 900
 
@@ -72,6 +71,7 @@ export function ConnectaParticleField({
       const nextWidth = window.innerWidth
       setViewportWidth(currentWidth => currentWidth === nextWidth ? currentWidth : nextWidth)
     }
+    updateViewportWidth()
     window.addEventListener('resize', updateViewportWidth, { passive: true })
     return () => window.removeEventListener('resize', updateViewportWidth)
   }, [])
