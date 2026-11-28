@@ -6,6 +6,7 @@ import './final-cta.css';
 import { PrismaParticles } from './prisma-particles';
 import { ButtonLink } from './ui';
 import { CTAComposition } from './vendor/composition/cta/CTAComposition';
+import { ArrowUpRight } from 'lucide-react';
 
 export function FinalCTA() {
   const { t } = useLocale();
@@ -13,9 +14,9 @@ export function FinalCTA() {
     id="comecar"
     className="prisma-final-cta"
     pattern="split"
-    title={t("O futuro do varejo exige mais do que bons preços.")}
-    description={<p>{t("Entenda seus impostos, conheça seus custos e descubra novas oportunidades para sua empresa.")}</p>}
-    actions={<div><ButtonLink href="#analise" variant="light">{t("Começar meu diagnóstico")}</ButtonLink><p className="cta-note">{t("PRISMA | Enxergue além do preço.")}</p></div>}
-    media={<PrismaParticles variant="convergence"/>}
+    title={t('Grandes decisões começam com uma nota fiscal.')}
+    description={<p>{t('Entenda seus custos, prepare-se para as mudanças tributárias e descubra quais preços merecem atenção.')}</p>}
+    actions={<div><ButtonLink href="#analise">{t("Começar meu diagnóstico")}<ArrowUpRight size={18} aria-hidden="true"/></ButtonLink><p className="cta-note">{t("PRISMA | Enxergue além do preço.")}</p></div>}
+    media={<PrismaParticles variant="signature"/>}
   /></div></div>;
 }
