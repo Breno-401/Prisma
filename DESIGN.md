@@ -1,6 +1,6 @@
 # Sistema visual da PRISMA
 
-Landing de produto especializada em suplementação. Palavra PRISMA sólida, sem intervenção no A; símbolo facetado reconstruído da referência. Manrope Variable local.
+Identidade preservada: wordmark PRISMA sólido, símbolo facetado, Manrope Variable local, navy, azul elétrico, ciano e branco suave. Sem detalhes gráficos no A.
 
 ## Tokens
 
@@ -12,22 +12,21 @@ Landing de produto especializada em suplementação. Palavra PRISMA sólida, sem
 | `--muted` | `#53617A` | `#A4B4CE` |
 | `--accent` | `#0657F9` | `#8EBCFF` |
 | `--line` | `#D9E1ED` | `#293A54` |
-| `--soft` | `#EAF0FF` | `#172C4C` |
 
-Azul elétrico para ações e núcleo do fluxo; ciano nas conexões; âmbar apenas no alerta da simulação. Seção tributária navy nos dois temas para preservar sua hierarquia. Conteúdo máximo 1248px, margens responsivas e alvos de ação com pelo menos 44px.
+## Direção vigente
 
-## Composição
+Seis momentos com composições distintas: benefício imediato no hero; produto interativo no diagnóstico; convergência triangular no mecanismo; fornecedores dentro da superfície tributária navy; comparação comercial de suplementos e jornada de três passos; fechamento azul com formação de partículas própria. Cabeçalhos editoriais dividem espaço com conteúdo visual. As antigas seções independentes de perdas e diferencial foram incorporadas à narrativa principal.
 
-HeroComposition split-media dentro de BackgroundSurface clean: proposta, ações e símbolo interativo. Sem mockup, paleta exposta ou legenda. Diagnóstico ocupa seção própria; a narrativa alterna demonstrações, fluxo navy, comparação econômica, acordeão editorial, tabela de suplementos, jornada conectada e convergência das cinco dimensões. CTA final usa azul e geometria da marca, seguido de rodapé institucional.
+O diagnóstico prioriza duas sobras por venda, dinheiro perdido e potes adicionais. Custos, taxas e quantidade mensal são editáveis em área expansível. Recomendações, perdas invisíveis e detalhes do cálculo permanecem acessíveis sem dominar a leitura inicial. Fornecedores e suplementos mostram a consequência econômica antes das tabelas.
 
-FloatingPillNav compacta preserva menu, foco e animações da biblioteca. Toggle somente sol/lua; tema salvo em `prisma-theme`, preferência do sistema quando ausente e script anterior à pintura. SectionTransition conecta o diagnóstico à seção tributária; Reveal pontual evita animar toda a página.
+Pote fotográfico fornecido pelo usuário com fundo transparente, otimizado em WebP de 16 KB. Imagens de produtos são ilustrativas, sem alegações de mercado ou superioridade nutricional.
 
-## Partículas e movimento
+`src/app/art-direction.css` organiza os layouts e o ritmo. Conteúdo máximo de 1248px, títulos fluidos, alvos de ação de pelo menos 44px e valores monetários tabulares. Navbar FloatingPillNav e toggle originais preservados; preferência em localStorage e tema do sistema antes da pintura.
 
-ConnectaParticleField original, modelo físico sem alterações: 1050 pontos da forma, 260 estrelas desktop/130 mobile, raio de repulsão 150px, DPR máximo 2, rotação e reconstrução originais. Adaptador amostra contornos, facetas e superfície do SVG com suas cores. Tema escuro realça a face navy sem alterar a geometria. Forma habilitada no mobile com toque e rolagem vertical.
+## Movimento
 
-Sem botão de pausa. Movimento reduzido apresenta SVG estático. Documento oculto ou campo fora do viewport suspende o motor. Feixes do fluxo ficam estáticos em movimento reduzido ou fora da seção; o indicador de scroll também respeita a preferência.
+Um canvas ambiental fixo: 145 pontos desktop, 102 intermediário, 58 mobile; 30fps, DPR até 1,5, baixa opacidade e atenuação sobre conteúdo. Movimento lento multidirecional, sem queda vertical. Suspenso com documento oculto ou movimento reduzido.
 
-## Conteúdo
+Formações específicas reutilizam Connecta: modelo físico original intacto, 1320 pontos desktop e 1050 mobile; 90px extras de renderização com fade externo para dispersão. Hero mantém a marca; CTA apresenta fluxos convergindo em uma faceta. A formação final é montada por proximidade e ambas suspendem fora da viewport. Um publisher de pointer atende às duas. Toque preserva pan-y. Movimento reduzido mostra vetores estáticos.
 
-Demonstrações explicitam hipóteses, contribuição antes de custos fixos e créditos condicionais. XML, análise tributária e orientação automatizada são propostas do produto. Sem dashboard funcional, métricas comerciais inventadas, clientes fictícios ou endosso institucional.
+AnimatedBeam converge dados no mecanismo; animação pausa fora da seção ou com movimento reduzido. Não há botão de pausa visível. Partículas não bloqueiam controles. Temas recebem a mesma arquitetura e tratamento de contraste; a seção tributária preserva navy profundo nos dois.

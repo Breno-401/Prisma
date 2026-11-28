@@ -35,3 +35,13 @@ Créditos e custos dos fornecedores são hipóteses ilustrativas; não represent
 ## Impeccable
 
 Referências lidas no repositório oficial https://github.com/pbakaus/impeccable, versão 4.11.1, sem instalação global. Engine indisponível por restrição no cache padrão; aplicado fallback de leitura direta. Não houve execução de scanners da engine ou nova auditoria extensa.
+
+## Refinamento de continuidade
+
+Particles, de `vendor/backgrounds/particles` da mesma biblioteca e commit, agora integra um único canvas global. Licença MIT preservada. Distribuição, transparência e movimento multidirecional são derivados do original; lifecycle adaptado para 30fps, DPR 1,5, densidade por dispositivo, contraste por tema, atenuação no conteúdo e pausa por visibilidade/movimento reduzido.
+
+A física de Connecta continua inalterada. O renderer recebe máscara alternativa de convergência no CTA, densidade de 1320 pontos desktop/1050 mobile e margem de renderização de 90px com fade externo para dispersão. Um publisher de pointer compartilhado atende às duas formações.
+
+`MechanismFlow` reaproveita o AnimatedBeam e o modelo de visibilidade do diagrama tributário; o diagrama original é preservado no código. As seções independentes de perdas e diferencial saem da rota; seus conceitos entram na descoberta e no mecanismo.
+
+Pote fornecido pelo usuário: fundo removido com image_gen, transparência preservada na otimização WebP. Não representa referência comercial de preço, peso ou fabricante. Referências de qualidade consultadas: https://stripe.com/ e https://linear.app/; sem cópia de interface ou assets dessas empresas.
