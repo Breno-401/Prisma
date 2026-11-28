@@ -1,4 +1,5 @@
-import { PrismaMark } from './brand';
+import './final-cta.css';
+import { PrismaParticles } from './prisma-particles';
 import { ButtonLink } from './ui';
 import { CTAComposition } from './vendor/composition/cta/CTAComposition';
 
@@ -10,5 +11,6 @@ export function FinalCTA() {
     title="Enxergue além do preço."
     description={<p>Transforme custos, tributos e informações de mercado em decisões que fortalecem sua loja.</p>}
     actions={<div><ButtonLink href="#analise" variant="light">Começar meu diagnóstico</ButtonLink><p className="cta-note">Explore o diagnóstico ilustrativo.</p></div>}
-  /><div className="cta-brand-facet" aria-hidden="true"><PrismaMark/></div></div></div>;
+    media={<PrismaParticles variant="convergence"/>}
+  /></div></div>;
 }
