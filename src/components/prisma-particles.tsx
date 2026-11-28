@@ -45,7 +45,8 @@ export function PrismaParticles() {
 
     function readColors() {
       const style = getComputedStyle(host);
-      colors = ['--particle-left', '--particle-right', '--particle-base', '--particle-inner'].map(name => style.getPropertyValue(name).trim());
+      const fallback = ['#063e9d', '#0786fa', '#0657f9', '#8ccfff'];
+      colors = ['--particle-left', '--particle-right', '--particle-base', '--particle-inner'].map((name, index) => style.getPropertyValue(name).trim() || fallback[index]);
     }
 
     function stop() {
@@ -110,6 +111,7 @@ export function PrismaParticles() {
     }
 
     function resize() {
+      readColors();
       const bounds = host.getBoundingClientRect();
       width = Math.max(1, bounds.width);
       height = Math.max(1, bounds.height);
