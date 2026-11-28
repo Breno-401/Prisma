@@ -1,0 +1,11 @@
+.prisma-particle-stage .particle-field { position: absolute; inset: 0; }
+.prisma-particle-stage .particle-static { position: absolute; inset: 0; display: grid; place-items: center; opacity: 1; transition: opacity .28s ease; pointer-events: none; }
+.prisma-particle-stage .particle-static > svg { width: 68.4%; height: auto; }
+.prisma-particle-stage .connecta-particle-field { opacity: 0; }
+.prisma-particle-stage .connecta-particle-field[data-shape-source] { opacity: 1; }
+.prisma-particle-stage:has(.connecta-particle-field[data-shape-source]) .particle-static { opacity: 0; }
+.particle-composition.prisma-particle-stage .connecta-particle-field canvas[data-layer='shapeCanvas'] { display: block; pointer-events: auto; touch-action: pan-y; }
+@media (prefers-reduced-motion: reduce) {
+  .prisma-particle-stage .connecta-particle-field { display: none; }
+  .prisma-particle-stage .particle-static { opacity: 1 !important; transition: none; }
+}
