@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compareSuppliers, investedCapital } from '../src/lib/commercial-scenarios.ts';
+import { compareSuppliers, investedCapital, supplementComparison } from '../src/lib/commercial-scenarios.ts';
 
 test('Simples tradicional never deducts IBS/CBS purchase credits',()=>{
   const result=compareSuppliers('simples',true);
@@ -21,4 +21,14 @@ test('capital investido não é perda e valida entradas',()=>{
   assert.equal(investedCapital(-1,60),null);
   assert.equal(investedCapital(1.5,60),null);
   assert.equal(investedCapital(50,NaN),null);
+});
+
+test('comparação de whey distingue embalagem, rendimento e contribuição', () => {
+  const [a, b] = supplementComparison();
+  assert.deepEqual([a.servings, b.servings], [20, 30]);
+  assert.deepEqual([a.pricePerServing, b.pricePerServing], [4.5, 4]);
+  assert.equal(a.pricePerProteinGram, 0.25);
+  assert.ok(Math.abs(b.pricePerProteinGram - 1 / 6) < 1e-10);
+  assert.ok(Math.abs(a.contribution - 27.8) < 1e-10);
+  assert.ok(Math.abs(b.contribution - 32.4) < 1e-10);
 });
