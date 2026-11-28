@@ -1,19 +1,17 @@
 # PRISMA
 
-Landing institucional em desenvolvimento para lojas independentes de suplementos alimentares da Grande Vitória.
+Landing page de inteligência econômica de precificação para lojas independentes de suplementos da Grande Vitória. Next.js App Router, React e TypeScript, com exportação estática, Manrope local e temas claro/escuro.
 
-Estado mais recente: **Etapa 01 de auditoria concluída, aguardando aprovação para corrigir as partículas**. O frontend continua exibindo a versão auditada. Relatório e plano de reaproveitamento em `docs/audits/2026-11-28-hero-particles.md`. O novo briefing determina separar o diagnóstico do hero após a correção do efeito.
+## Executar
 
-## Executar localmente
-
-Requer Node.js 24+ e npm, incluindo execução nativa de TypeScript nos testes.
+Requer Node.js 24+ e npm. Sem variáveis de ambiente ou serviços externos.
 
 ```powershell
 npm ci
 npm run dev
 ```
 
-Abrir http://127.0.0.1:3000. Não há necessidade de variáveis de ambiente ou serviços externos.
+Acesse http://127.0.0.1:3000.
 
 ```powershell
 npm run lint
@@ -22,48 +20,32 @@ npm test
 npm run build
 ```
 
-O build gera `out/` para hospedagem estática. `next start` não se aplica ao modo de exportação. O projeto ainda não foi publicado; não houve push.
+O build produz `out/`; publique essa pasta em um servidor estático. `next start` não se aplica à exportação estática.
 
-## Estado da entrega
+## Entrega
 
-Etapa 01: estrutura, tokens, Manrope auto-hospedada, marca SVG e metadados.
-
-Etapa 02: FloatingPillNav da biblioteca oficial, menu mobile, seletor original com apenas sol/lua, persistência e preferência inicial do sistema. Tokens claros e escuros.
-
-Etapa 03, após correção de direção: hero de produto com proposta de valor especializada, marca limpa, partículas interativas e mockup conceitual. Paleta retirada da interface. Navbar compacta. CTAs e indicador de scroll levam à simulação dentro do hero.
-
-O mockup apresenta o exemplo de whey fornecido pelo usuário, com cenários predefinidos. Radios alteram a explicação, sem análise de produtos reais ou consulta ao mercado. Valores identificados como simulação ilustrativa. As demais seções não foram iniciadas: aguardar aprovação do hero.
-
-Nenhum MVP funcional, autenticação, backend ou banco foi implementado.
+- Navbar compacta da biblioteca BrenoWeb; toggle original somente com ícones, preferência do sistema e persistência em localStorage antes da pintura.
+- Hero com HeroComposition e BackgroundSurface; partículas do ConnectaParticleField original, formação, rotação, mola e reconstrução preservadas. Sem botão de pausa ou legenda. Movimento reduzido exibe o símbolo estático.
+- Diagnóstico independente do hero: whey de R$ 129,90 versus concorrente hipotético de R$ 99,90, contribuição e volume compensatório.
+- Fluxo tributário conceitual com AnimatedBeam e transição de seção; comparação interativa de fornecedores com elegibilidade explícita.
+- Prejuízo invisível em acordeão editorial; comparação fictícia de suplementos por embalagem e rendimento.
+- Jornada proposta com ProcessSequence, diferencial, CTAComposition e FooterComposition.
 
 ## Estrutura
 
-- `src/app/`: página, layout, metadados, favicon e tokens CSS.
-- `src/components/brand.tsx`: símbolo e assinatura.
-- `src/components/navigation.tsx`: configuração da navbar.
-- `src/components/hero.tsx` e `hero.css`: composição do hero.
-- `src/components/prisma-particles.tsx`: Canvas, interação e pausa.
-- `src/components/product-mockup.tsx`: demonstração com cenários fixos.
-- `src/lib/particle-model.ts`: facetas e mola reutilizada.
-- `src/lib/pricing-example.ts`: dados e contas do exemplo ilustrativo.
-- `src/components/vendor/`: componentes reutilizados da biblioteca.
-- `src/components/ui.tsx`: links de ação e títulos.
-- `PRODUCT.md`: posicionamento e fatos aprovados.
-- `DESIGN.md`: sistema visual implementado.
-- `docs/implementation-plan.md`: etapas e pendências.
-- `docs/provenance.md`: fontes e adaptações.
+- `src/app/`: página, layout, metadados, tokens e composição visual.
+- `src/components/`: marca, navegação, hero, simulações e narrativa.
+- `src/components/vendor/`: implementações originais reutilizadas; proveniência em `docs/provenance.md`.
+- `src/lib/prisma-mask.ts`: adaptador de geometria e cores; física original em `vendor/brenoweb/connectaParticleModel.ts`.
+- `src/lib/pricing-example.ts` e `commercial-scenarios.ts`: contas determinísticas das simulações.
+- `tests/`: física original, geometria, contribuição, fornecedores e rendimento.
 
-## Verificação desta etapa
+## Escopo e limites
 
-Lint sem erros/avisos e TypeScript aprovados. Build estático aprovado. Revisão no navegador em 1440px, 390px e viewport estreito de aproximadamente 319px; sem overflow horizontal observado. Menu abre/fecha, Escape devolve foco, links fecham o painel, tema persiste após reload. Console sem erros nas interações verificadas. Inspeção com viewport emulado, sem teste em dispositivo físico ou auditoria WCAG completa.
+Frontend institucional, sem autenticação, backend, banco, consulta real de mercado ou integração fiscal. Importação de XML e consultoria automatizada são capacidades propostas. Simulações identificadas como ilustrativas; valores de créditos não são alíquotas oficiais nem créditos efetivamente apropriados. O Simples tradicional não desconta créditos nesta demonstração; o cenário regular exige hipótese explícita de elegibilidade. Contribuição não é lucro líquido. Produtos fictícios não estabelecem superioridade nutricional.
 
-Quatro testes automatizados verificam amostragem e orçamento de partículas, dispersão/retorno da mola e valores/volume compensatório da simulação. A revisão estática independente foi restrita aos quatro arquivos do Canvas/modelo/mockup/cálculo e não identificou questão material. Não equivale a auditoria integral de acessibilidade ou performance.
+Marca reconstruída da referência raster; poderá ser substituída por um SVG oficial. Chevron reutilizado do hero original BrenoWeb com animação discreta local, pois não foi localizado um indicador animado independente. Sem endosso institucional. A prévia mantém `noindex`; push do código não publica automaticamente o site.
 
-## Limitações conhecidas
+## Validação
 
-- Marca vetorial reconstruída da imagem; substituir pelo SVG oficial se fornecido.
-- Indicador específico de scroll não encontrado na biblioteca. Chevron do hero original breno-web reutilizado, com animação local discreta, conforme limitação informada.
-- Interação mobile implementada com Pointer Events; não testada em dispositivo físico.
-- Impeccable 4.11.1 consultada diretamente; engine indisponível por restrição no cache padrão. Não alegar execução de seus scanners.
-- Prévia com `noindex` até concluir o conteúdo e confirmar a publicação.
-- MVP depende da aprovação explícita da landing atualizada.
+Lint, TypeScript, nove testes e build estático. Inspeção em navegador nos temas claro e escuro, em 1440, 1000, 390 e 319px, incluindo menu, temas e simulações. Sem overflow horizontal de página observado. Emulação não substitui dispositivo físico ou auditoria integral de acessibilidade/performance. Impeccable consultada diretamente; sua engine não foi executada.

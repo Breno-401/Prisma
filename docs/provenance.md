@@ -1,31 +1,37 @@
 # Componentes e proveniência
 
-## Biblioteca oficial
+## Biblioteca BrenoWeb
 
-Fonte: https://github.com/Breno-401/breno-web-library
-Branch: main, commit `07103a8384e1761e9cb7d2c32bbd1a0bff91ad57`.
+Fonte: https://github.com/Breno-401/breno-web-library, main no commit `07103a8384e1761e9cb7d2c32bbd1a0bff91ad57`.
 
-- `FloatingPillNav.tsx` e CSS: reutilizados com lógica original; import de SkipLink apontado diretamente ao arquivo, sem transportar barrel e componentes não utilizados.
-- `useNavigationScrollState`, `SkipLink` e CSS: dependências originais preservadas.
-- `Reveal.tsx` e CSS foram consultados para etapas futuras; ainda não integram o código entregue.
+Reutilizados em `src/components/vendor/`: FloatingPillNav, useNavigationScrollState, SkipLink, HeroComposition, BackgroundSurface, Reveal, SectionTransition, ProcessSequence, CTAComposition, FooterComposition e AnimatedBeam. CSS original acompanha cada implementação; aplicação Prisma usa classes, slots e variáveis. Import de SkipLink foi apontado diretamente ao arquivo. Nome acessível do rodapé traduzido. AnimatedBeam é distribuído pela biblioteca com origem MagicUI e licença MIT preservada junto ao código. O wrapper pausa os feixes fora da seção e em movimento reduzido.
 
-A biblioteca identifica FloatingPillNav como implementação própria derivada do projeto Kapitalis. Reveal é reimplementação nativa, não integra os componentes derivados de cosmic-landing. Cores e proporções da navbar alteradas via custom properties, mantendo a lógica original.
+Toggle original da FloatingPillNav preserva animações e microinterações, com apenas ícones sol/lua conforme pedido. Nome acessível e aria-pressed preservados. Script no head aplica `prisma-theme` ou preferência do sistema antes da pintura.
 
-## Partículas
+## Partículas originais
 
-Fonte: https://github.com/Breno-401/breno-web
-Arquivos inspecionados: `src/components/Hero.tsx`, `ConnectaParticleLab.tsx`, `connectaParticleModel.ts`, `ParticleArchitectureLayer.tsx`.
+Fonte: https://github.com/Breno-401/breno-web, commit `d112693cb595ed205339a65a1236790b29406095`.
 
-Hero original usa ConnectaParticleField, Canvas 2D, requestAnimationFrame, projeção de pontos e mola de dispersão. A adaptação Prisma reutiliza `applyPointerSpring` em `src/lib/particle-model.ts`; amostragem, renderer e ciclo de vida foram adaptados às facetas da marca, ao toque e à pausa. Não há cópia da composição ou textos do site original.
+`ConnectaParticleLab.tsx`, `connectaParticleModel.ts`, `sharedPointerPosition.ts` e `connecta-particle-lab.css` foram transportados diretamente para `vendor/brenoweb`. O modelo está byte a byte preservado (Git blob `45fe6b8b8a5e28811a1ac82234f45b4793c4a92f`). Renderer preserva formação, rotação, projeção, densidade de 1050 pontos, repulsão de 150px, mola e reconstrução, estrelas, DPR máximo 2 e suspensão por visibilidade/documento oculto.
 
-Toggle original da FloatingPillNav preservado com remoção do texto visível “Claro/Escuro”, conforme pedido. Ícones, animação, aria-label, aria-pressed e persistência originais mantidos. Script no layout define o tema antes da pintura.
+Adaptações: máscara SVG Prisma em cores com maior resolução de amostragem e facetas; enquadramento local; contraste por tema; nome acessível; remoção de dependência de idioma; ativação da forma no mobile; toque com rolagem vertical; sincronização de viewport após hidratação. Geometria e cores isoladas em `src/lib/prisma-mask.ts`. Sem controle visível de pausa; reduced motion mantém alternativa estática.
 
-Indicador específico não encontrado na árvore main e na busca de código da biblioteca. Limitação informada antes da implementação. Chevron `m6 9 6 6 6-6` reutilizado de `breno-web/src/components/Icon.tsx`, como no `Hero.tsx` original. `hero-stress-test.css` possui tamanho, cor e alvo de 44px, mas nenhuma animação desse chevron; movimento vertical discreto foi adicionado localmente e desativado com reduced motion.
+Chevron `m6 9 6 6 6-6` reutilizado de `breno-web/src/components/Icon.tsx`, como no Hero original. Não foi encontrado um indicador animado independente na biblioteca ou no projeto original. Animação vertical discreta local, desativada com movimento reduzido.
 
-## Marca e fontes
+## Marca e tipografia
 
-Marca SVG reconstruída geometricamente da referência raster fornecida pelo usuário; não existe arquivo vetorial oficial fornecido. Manrope Variable distribuída por @fontsource-variable/manrope, com licença OFL no pacote. Lucide distribuído sob ISC. Nenhuma imagem de terceiros é necessária à interface.
+Símbolo SVG reconstruído da referência raster fornecida pelo usuário. Wordmark PRISMA sem intervenção no A. Manrope Variable via Fontsource, licença OFL no pacote. Lucide sob ISC. Nenhuma imagem de terceiros necessária à interface.
+
+## Conteúdo tributário
+
+Fontes oficiais consultadas em 28/11/2026:
+
+- Receita Federal: https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda
+- Ministério da Fazenda: https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/perguntas-e-respostas
+- CGSN: https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/agosto/cgsn-atualiza-regras-do-simples-nacional-para-adequacao-a-reforma-tributaria-do-consumo
+
+Créditos e custos dos fornecedores são hipóteses ilustrativas; não representam alíquotas oficiais. Sem crédito automático por categoria do suplemento. Tributo informado, crédito potencial, apropriável e utilizado são apresentados como etapas distintas.
 
 ## Impeccable
 
-Referências consultadas na cópia de trabalho do repositório oficial https://github.com/pbakaus/impeccable (versão 4.11.1). Skill não instalada globalmente. Launcher de contexto falhou por ausência da engine e restrição de escrita no cache; usado o fallback de leitura direta. A revisão não deve ser descrita como execução da engine.
+Referências lidas no repositório oficial https://github.com/pbakaus/impeccable, versão 4.11.1, sem instalação global. Engine indisponível por restrição no cache padrão; aplicado fallback de leitura direta. Não houve execução de scanners da engine ou nova auditoria extensa.
