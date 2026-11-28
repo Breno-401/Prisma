@@ -5,7 +5,7 @@ export function compareSuppliers(regime: TaxScenario, assumeEligible: boolean) {
   const useCredits = regime === 'regular' && assumeEligible;
   const suppliers = [
     { id: 'A', purchase: 1000, potentialCredit: 30 },
-    { id: 'B', purchase: 1050, potentialCredit: 100 },
+    { id: 'B', purchase: 1050, potentialCredit: 120 },
   ].map(supplier => {
     const consideredCredit = useCredits ? supplier.potentialCredit : 0;
     return { ...supplier, consideredCredit, netCost: supplier.purchase - consideredCredit };

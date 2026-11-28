@@ -11,9 +11,9 @@ test('Simples tradicional never deducts IBS/CBS purchase credits',()=>{
 test('regular regime requires the explicit eligibility hypothesis',()=>{
   assert.deepEqual(compareSuppliers('regular',false).suppliers.map(s=>s.netCost),[1000,1050]);
   const result=compareSuppliers('regular',true);
-  assert.deepEqual(result.suppliers.map(s=>s.netCost),[970,950]);
+  assert.deepEqual(result.suppliers.map(s=>s.netCost),[970,930]);
   assert.equal(result.preferred,'B');
-  assert.equal(result.difference,20);
+  assert.equal(result.difference,40);
 });
 test('capital investido não é perda e valida entradas',()=>{
   assert.equal(investedCapital(50,60),3000);
