@@ -1,0 +1,51 @@
+.root {
+  --reveal-x: 0px;
+  --reveal-y: 0px;
+  --reveal-scale: 1;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition:
+    opacity var(--reveal-duration, var(--motion-duration-base, 280ms)) var(--motion-ease-enter, cubic-bezier(0.16, 1, 0.3, 1)) var(--reveal-delay, 0s),
+    transform var(--reveal-duration, var(--motion-duration-base, 280ms)) var(--motion-ease-enter, cubic-bezier(0.16, 1, 0.3, 1)) var(--reveal-delay, 0s),
+    clip-path var(--reveal-duration, var(--motion-duration-base, 280ms)) var(--motion-ease-enter, cubic-bezier(0.16, 1, 0.3, 1)) var(--reveal-delay, 0s);
+}
+
+.root[data-active='false'] {
+  opacity: 0;
+  transform: translate3d(var(--reveal-x), var(--reveal-y), 0) scale(var(--reveal-scale));
+}
+
+.root[data-direction='up'] { --reveal-y: var(--reveal-distance, 24px); }
+.root[data-direction='down'] { --reveal-y: calc(0px - var(--reveal-distance, 24px)); }
+.root[data-direction='left'] { --reveal-x: var(--reveal-distance, 24px); }
+.root[data-direction='right'] { --reveal-x: calc(0px - var(--reveal-distance, 24px)); }
+.root[data-direction='none'] { --reveal-x: 0px; --reveal-y: 0px; }
+
+.root[data-variant='fade'] {
+  --reveal-x: 0px;
+  --reveal-y: 0px;
+}
+
+.root[data-variant='scale'][data-active='false'] {
+  --reveal-scale: 0.97;
+}
+
+.root[data-variant='media'] {
+  clip-path: inset(0 0 0 0);
+}
+
+.root[data-variant='media'][data-active='false'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 12% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .root[data-active='false'] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}

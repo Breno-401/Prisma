@@ -1,0 +1,162 @@
+.surface {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--background-base, transparent);
+}
+
+.decoration,
+.media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.media {
+  z-index: -2;
+}
+
+.media :where(img, video, picture) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.content {
+  position: relative;
+  min-width: 0;
+}
+
+.surface[data-background='clean'] .decoration {
+  display: none;
+}
+
+.surface[data-background='solid-editorial'] {
+  background: var(--background-solid, Canvas);
+}
+
+.surface[data-background='atmospheric'] .decoration {
+  background:
+    radial-gradient(circle at 20% 10%, var(--background-accent-a, transparent), transparent 45%),
+    radial-gradient(circle at 80% 75%, var(--background-accent-b, transparent), transparent 50%);
+}
+
+.surface[data-background='radial'] .decoration {
+  background: radial-gradient(
+    circle at var(--background-origin, 65% 25%),
+    var(--background-accent-a, transparent),
+    transparent var(--background-stop, 68%)
+  );
+}
+
+.surface[data-background='linear'] .decoration {
+  background: linear-gradient(
+    var(--background-angle, 145deg),
+    var(--background-accent-a, transparent),
+    var(--background-accent-b, transparent)
+  );
+}
+
+.surface[data-background='grid'] .decoration {
+  background-image:
+    linear-gradient(to right, var(--background-grid-line, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--background-grid-line, transparent) 1px, transparent 1px);
+  background-size: var(--background-grid-size, 3rem) var(--background-grid-size, 3rem);
+}
+
+.surface[data-background='noise'] .decoration {
+  opacity: var(--background-noise-opacity, 0.12);
+  background-image:
+    repeating-radial-gradient(circle at 20% 30%, currentColor 0 0.4px, transparent 0.6px 3px);
+  background-size: 7px 7px;
+}
+
+.surface[data-background='layered'] .decoration {
+  background:
+    linear-gradient(var(--background-angle, 135deg), var(--background-accent-a, transparent), transparent 48%),
+    radial-gradient(circle at 80% 20%, var(--background-accent-b, transparent), transparent 48%);
+}
+
+.surface[data-background='vignette'] .decoration {
+  background: radial-gradient(
+    ellipse at center,
+    transparent var(--background-vignette-clear, 40%),
+    var(--background-vignette, rgb(0 0 0 / 0.14)) 100%
+  );
+}
+
+.surface[data-background='spotlight'] .decoration {
+  background: radial-gradient(
+    ellipse at var(--background-origin, 50% 0%),
+    var(--background-accent-a, transparent),
+    transparent var(--background-stop, 58%)
+  );
+}
+
+.surface[data-background='mesh'] .decoration {
+  background:
+    radial-gradient(circle at 15% 25%, var(--background-accent-a, transparent), transparent 38%),
+    radial-gradient(circle at 75% 20%, var(--background-accent-b, transparent), transparent 42%),
+    radial-gradient(circle at 55% 85%, var(--background-accent-c, transparent), transparent 45%);
+  filter: blur(var(--background-mesh-blur, 28px));
+  transform: scale(1.04);
+}
+
+.surface[data-background='edge-glow'] .decoration {
+  background:
+    linear-gradient(
+      90deg,
+      var(--background-accent-a, transparent),
+      transparent var(--background-edge-clear, 18%),
+      transparent calc(100% - var(--background-edge-clear, 18%)),
+      var(--background-accent-b, transparent)
+    );
+  opacity: var(--background-edge-opacity, 0.7);
+}
+
+.surface[data-background='directional-light'] .decoration {
+  background:
+    linear-gradient(
+      var(--background-angle, 120deg),
+      var(--background-accent-a, transparent) 0%,
+      transparent var(--background-stop, 58%)
+    );
+  mask-image: linear-gradient(to bottom, #000, transparent 92%);
+}
+
+.surface[data-background='soft-blur-fields'] .decoration {
+  background:
+    radial-gradient(circle at 22% 35%, var(--background-accent-a, transparent), transparent 32%),
+    radial-gradient(circle at 78% 58%, var(--background-accent-b, transparent), transparent 36%);
+  filter: blur(var(--background-field-blur, 56px));
+  transform: scale(1.12);
+  opacity: var(--background-field-opacity, 0.8);
+}
+
+.surface[data-background='media-backed'] .media {
+  display: block;
+}
+
+.surface[data-background='media-backed'] .media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(
+    --background-media-overlay,
+    linear-gradient(to bottom, rgb(0 0 0 / 0.08), rgb(0 0 0 / 0.42))
+  );
+}
+
+.surface:not([data-background='media-backed']) .media {
+  opacity: var(--background-media-opacity, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .decoration,
+  .media {
+    transform: none;
+    filter: none;
+  }
+}

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { FlaskConical, Package, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { PrismaMark } from './brand';
 import { getIllustrativeComparison, pricingExample } from '@/lib/pricing-example';
+import './product-mockup.css';
 
 const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const comparison = getIllustrativeComparison();
@@ -22,7 +23,7 @@ export function ProductMockup() {
         <div><dt>Custo de aquisição</dt><dd>{money(pricingExample.acquisitionCost)}</dd></div>
         <div><dt>Despesas variáveis</dt><dd>{pricingExample.variableRate * 100}% <span>sobre a venda</span></dd></div>
       </dl>
-      <fieldset className="price-scenarios" id="demonstracao">
+      <fieldset className="price-scenarios">
         <legend>Compare os cenários</legend>
         <div className="scenario-grid">
           <label className="price-scenario" data-selected={!isComparison}>
