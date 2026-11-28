@@ -6,7 +6,7 @@ export function Footer() {
     className="prisma-footer container"
     pattern="split-footer"
     brand={<a href="#inicio" aria-label="Prisma — voltar ao início"><Brand signature/></a>}
-    statement={<div><p>Inteligência econômica para as decisões da sua loja.</p><p className="footer-location">Lojas independentes de suplementos · Grande Vitória</p></div>}
+    statement={<div><p>Inteligência econômica para as decisões da sua loja.</p><p className="footer-location">Vestuário e acessórios independentes · Grande Vitória</p></div>}
     groups={[
       {title:'Explore a Prisma',links:[{label:'Demonstração',href:'#demonstracao'},{label:'Inteligência tributária',href:'#reforma'},{label:'Fornecedores',href:'#fornecedores'}]},
       {title:'Conheça a proposta',links:[{label:'Especialização',href:'#para-sua-loja'},{label:'Como funciona',href:'#como-funciona'},{label:'Diferencial',href:'#prisma'}]},

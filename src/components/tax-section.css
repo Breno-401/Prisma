@@ -1,3 +1,6 @@
 .tax-credit-details { margin-top: 50px; border-top: 1px solid #294362; padding-top: 15px; }
 .tax-credit-details summary { width: fit-content; padding-block: 15px; cursor: pointer; font-size: 15px; font-weight: 650; color: #d5e8ff; }
 .tax-credit-details .tax-stages { margin-top: 15px; border-top: 0; padding-top: 12px; }
+.fiscal-flow-details { margin-top: 20px; }
+.fiscal-flow-details summary { padding-block: 15px; color: #b9ddff; font-size: 13px; cursor: pointer; }
+.fiscal-flow-details .tax-flow-figure { max-width: 650px; margin: 20px auto 40px; }

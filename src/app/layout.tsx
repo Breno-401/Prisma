@@ -3,13 +3,13 @@ import '@fontsource-variable/manrope';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'PRISMA — Inteligência de precificação para lojas de suplementos',
-  description: 'Precifique seus suplementos com inteligência. Proteja sua margem antes de competir no preço. Para lojas independentes de suplementos da Grande Vitória.',
+  title: 'PRISMA — Inteligência de precificação para o varejo de moda',
+  description: 'Da chegada da coleção à última peça vendida. Inteligência de precificação para pequenos varejistas independentes de vestuário e acessórios da Grande Vitória, público em validação.',
   applicationName: 'PRISMA',
   robots: { index: false, follow: false },
   openGraph: {
-    title: 'PRISMA — Precifique seus suplementos com inteligência.',
-    description: 'A Prisma ajuda varejistas de suplementação a calcular preços sustentáveis, comparar o mercado e tomar decisões comerciais mais inteligentes.',
+    title: 'PRISMA — Enxergue além do preço.',
+    description: 'Planeje preços, descontos e liquidações para suas coleções. Plataforma proposta para decisões comerciais no varejo de moda.',
     locale: 'pt_BR',
     type: 'website',
   },
