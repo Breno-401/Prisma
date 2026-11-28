@@ -3,18 +3,22 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import './landing-motion.css';
 
-type Entrance = { selector: string; distance: number; duration: number; stagger?: number };
+type Entrance = { selector: string; distance: number; duration: number; stagger?: number; delay?: number };
 // Timing follows the library's Reveal/RevealGroup. This landing-only controller
 // leaves the initial DOM visible and never changes the shared component.
 const entrances: Entrance[] = [
-  { selector: '.tax-section-heading,.diagnosis-intro,.monitor-layout >div:first-child', distance: 12, duration: 560 },
-  { selector: '.supplier-meaning,.retail-scope h2', distance: 0, duration: 500 },
-  { selector: '.invoice-workspace,.product-analysis', distance: 18, duration: 620 },
-  { selector: '.supplier-interaction,.monitor-preview', distance: 16, duration: 580 },
-  { selector: '.reform-timeline li', distance: 12, duration: 480, stagger: 45 },
-  { selector: '.prisma-process li', distance: 16, duration: 540, stagger: 60 },
-  { selector: '.plan-comparison >article', distance: 18, duration: 600, stagger: 75 },
-  { selector: '.prisma-faq >h2,.prisma-faq >div', distance: 0, duration: 520 },
+  { selector: '.tax-section-heading >h2,.diagnosis-intro >h2,.monitor-layout >div:first-child >h2,.supplier-meaning >h2,.retail-scope h2,.journey-moment h2,.discovery-market >h3', distance: 24, duration: 640 },
+  { selector: '.tax-section-heading >p,.diagnosis-intro >p,.monitor-layout >div:first-child >p,.supplier-meaning >p,.retail-scope p,.discovery-market >p', distance: 18, duration: 600, delay: 80 },
+  { selector: '.invoice-workspace,.monitor-preview', distance: 24, duration: 680 },
+  { selector: '.product-chrome,.product-heading,.diagnostic-modes,.scenario-grid', distance: 18, duration: 620 },
+  { selector: '.supplier-controls,.analysis-toolbar,.analysis-controls', distance: 18, duration: 580 },
+  { selector: '.supplier-offer,.price-references >div,.scenario-results >div,.monthly-opportunity >div', distance: 22, duration: 650, stagger: 80 },
+  { selector: '.price-composition,.supplier-context', distance: 16, duration: 600 },
+  { selector: '.reform-timeline li', distance: 20, duration: 560, stagger: 80 },
+  { selector: '.prisma-process li', distance: 24, duration: 620, stagger: 90 },
+  { selector: '.plan-comparison >article', distance: 26, duration: 680, stagger: 100 },
+  { selector: '.prisma-faq >h2', distance: 22, duration: 620 },
+  { selector: '.prisma-faq details', distance: 12, duration: 560, stagger: 60 },
 ];
 
 export function LandingMotion({ children }: { children: ReactNode }) {
@@ -37,18 +41,19 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       }
     }
 
-    function animate(element: Element, distance: number, duration: number, delay = 0, bar = false) {
+    function animate(element: Element, distance: number, duration: number, delay = 0, bar = false, feedback = false) {
       if (reduced.matches || document.hidden || !element.animate || element.contains(document.activeElement)) return;
       const compact = window.innerWidth < 768 || constrained;
-      const travel = compact ? Math.min(distance,12) : distance;
+      const travel = compact ? Math.min(distance,16) : distance;
+      const finalBarTransform = bar ? getComputedStyle(element).transform : 'none';
       const keyframes: Keyframe[] = bar
-        ? [{ transform: 'scaleX(.35)', opacity: .75 }, { transform: 'scaleX(1)', opacity: 1 }]
-        : [{ transform: `translate3d(0,${travel}px,0)`, opacity: .72 }, { transform: 'translate3d(0,0,0)', opacity: 1 }];
+        ? [{ transform: 'scaleX(.08)', opacity: .4 }, { transform: finalBarTransform === 'none' ? 'scaleX(1)' : finalBarTransform, opacity: 1 }]
+        : [{ transform: `translate3d(0,${travel}px,0)`, opacity: feedback ? 1 : .18 }, { transform: 'translate3d(0,0,0)', opacity: 1 }];
       const animation = element.animate(keyframes, {
-        duration: compact ? Math.min(duration,520) : duration,
-        delay: compact ? Math.min(delay,60) : delay,
+        duration: compact ? Math.min(duration,600) : duration,
+        delay: compact ? Math.min(delay,80) : delay,
         easing: 'cubic-bezier(.16,1,.3,1)',
-        fill: 'none',
+        fill: 'backwards',
       });
       active.add(animation);
       const release = () => active.delete(animation);
@@ -58,7 +63,9 @@ export function LandingMotion({ children }: { children: ReactNode }) {
 
     for (const entrance of entrances) {
       surface.querySelectorAll(entrance.selector).forEach((element,index) => {
-        recipes.set(element,{ ...entrance, delay: Math.min(index*(entrance.stagger??0),150) });
+        const siblings = element.parentElement ? Array.from(element.parentElement.children).filter(sibling => sibling.matches(entrance.selector)) : [];
+        const groupIndex = siblings.length ? siblings.indexOf(element) : index;
+        recipes.set(element,{ ...entrance, delay: (entrance.delay??0)+Math.min(groupIndex*(entrance.stagger??0),240) });
       });
     }
     const closing = surface.querySelector('.final-cta-surface');
@@ -78,13 +85,15 @@ export function LandingMotion({ children }: { children: ReactNode }) {
           if (recipe) animate(entry.target,recipe.distance,recipe.duration,recipe.delay);
         }
       }
-    },{ rootMargin: '0px 0px 32px 0px', threshold: .01 });
+    },{ rootMargin: '0px 0px -24px 0px', threshold: .12 });
     recipes.forEach((_recipe,element) => observer?.observe(element));
     tracks.forEach(track => observer?.observe(track));
     if (closing) observer?.observe(closing);
-    const insight = surface.querySelector('.invoice-insight');
-    const stages = insight ? new MutationObserver(() => animate(insight,8,260)) : null;
-    if (insight) stages?.observe(insight,{ attributes: true,attributeFilter: ['data-stage'] });
+    const stateSurfaces = surface.querySelectorAll('.invoice-insight,.supplier-context,.monitor-preview');
+    const stages = stateSurfaces.length ? new MutationObserver(records => {
+      new Set(records.map(record => record.target)).forEach(element => animate(element as Element,6,300,0,false,true));
+    }) : null;
+    stateSurfaces.forEach(element => stages?.observe(element,{ attributes: true,attributeFilter: ['data-stage','data-result','data-changed'] }));
 
     function measureDepth() {
       frame = null;

@@ -1,7 +1,7 @@
 /* Everything in this file belongs to the public landing, never the app shell. */
 .prisma-landing { --landing-value-highlight: #0657f91a; }
 [data-theme='dark'] .prisma-landing { --landing-value-highlight: #8ebcff26; }
-.prisma-landing .landing-value { border-radius: 3px; padding-inline: 2px; margin-inline: -2px; box-decoration-break: clone; }
+.prisma-landing .landing-value { display:inline-block; border-radius: 3px; padding-inline: 2px; margin-inline: -2px; box-decoration-break: clone; }
 .prisma-landing .composition-track >span,.prisma-landing .supplier-cost-track >span { transform-origin: left center; }
 .prisma-landing .ambient-particles canvas { transform: translate3d(0,var(--landing-ambient-depth,0px),0) scale(1.045); }
 .prisma-landing .final-cta-surface::before { transform: translate3d(0,var(--landing-closing-depth,0px),0); }
