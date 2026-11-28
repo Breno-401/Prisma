@@ -5,7 +5,7 @@ export function PrismaMark({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 100 84" fill="none" className={className} aria-hidden="true" focusable="false">
       <defs>
-        <linearGradient id={`${id}-a`} x1="51" y1="0" x2="16" y2="84" gradientUnits="userSpaceOnUse"><stop stopColor="#073D9E"/><stop offset="1" stopColor="#07152F"/></linearGradient>
+        <linearGradient id={`${id}-a`} x1="51" y1="0" x2="16" y2="84" gradientUnits="userSpaceOnUse"><stop stopColor="var(--mark-left-top, #073D9E)"/><stop offset="1" stopColor="var(--mark-left-bottom, #07152F)"/></linearGradient>
         <linearGradient id={`${id}-b`} x1="51" y1="20" x2="100" y2="78" gradientUnits="userSpaceOnUse"><stop stopColor="#06B6F0"/><stop offset="1" stopColor="#0657F9"/></linearGradient>
         <linearGradient id={`${id}-c`} x1="0" y1="84" x2="100" y2="78" gradientUnits="userSpaceOnUse"><stop stopColor="#0648F6"/><stop offset="1" stopColor="#06B6F0"/></linearGradient>
       </defs>
