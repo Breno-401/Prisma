@@ -85,11 +85,18 @@ export function ConnectaParticleField({
     const starCanvas = starsRef.current
     const shapeCanvas = shapeRef.current
     if (!root || !starCanvas || !shapeCanvas) return
+    root.dataset.particleState = 'loading'
+    delete root.dataset.shapeSource
+    const showFallback = () => { root.dataset.particleState = 'fallback' }
     const initialRect = root.getBoundingClientRect()
     if (initialRect.width <= 0 || initialRect.height <= 0) return
-    const starContext = starCanvas?.getContext('2d')
-    const shapeContext = shapeCanvas?.getContext('2d')
-    if (!starContext || !shapeContext) return
+    let starContext: CanvasRenderingContext2D | null
+    let shapeContext: CanvasRenderingContext2D | null
+    try {
+      starContext = starCanvas.getContext('2d')
+      shapeContext = shapeCanvas.getContext('2d')
+    } catch { showFallback(); return }
+    if (!starContext || !shapeContext) { showFallback(); return }
 
     let width = 0
     let height = 0
@@ -186,6 +193,8 @@ export function ConnectaParticleField({
 
     const drawShape = () => {
       if (!shapeInitiallyEnabled || !fieldVisible || width <= 0 || height <= 0) return
+      // Do not advance formation or rotation behind an invisible, still-loading mask.
+      if (prismaMask && !iconReady) return
       const baseRadius = Math.min(width * 0.21, height * 0.34)
       const shapeScale = prismaMask
         ? Math.min((width - renderPadding * 2) * 0.36, (height - renderPadding * 2) * 0.4) / baseRadius * framingScale
@@ -260,6 +269,7 @@ export function ConnectaParticleField({
         shapeContext.fillRect(x - size / 2, y - size / 2, size, size)
       }
       shapeContext.globalAlpha = 1
+      root.dataset.particleState = 'ready'
       if (physics) {
         settled = !near && !moving
         if (settled) {
@@ -282,52 +292,59 @@ export function ConnectaParticleField({
       symbolRequest = new AbortController()
       try {
         const response = await fetch(silhouetteSrc, { signal: symbolRequest.signal })
-        if (!response.ok) return
+        if (!response.ok) { showFallback(); return }
         const svgSource = await response.text()
         const maskSvg = prismaMask ? preparePrismaMaskSvg(svgSource) : prepareSilhouetteMaskSvg(svgSource)
-        if (!maskSvg || symbolRequest.signal.aborted) return
+        if (symbolRequest.signal.aborted) return
+        if (!maskSvg) { showFallback(); return }
 
         symbolObjectUrl = URL.createObjectURL(new Blob([maskSvg], { type: 'image/svg+xml' }))
         const image = new Image()
         image.onload = () => {
           if (symbolRequest?.signal.aborted) return
-          const sampleWidth = prismaMask ? 256 : 110
-          const sampleHeight = Math.max(1, Math.round(sampleWidth * image.naturalHeight / image.naturalWidth))
-          const sampleCanvas = document.createElement('canvas')
-          sampleCanvas.width = sampleWidth
-          sampleCanvas.height = sampleHeight
-          const sampleContext = sampleCanvas.getContext('2d', { willReadFrequently: true })
-          if (!sampleContext) return
-          sampleContext.drawImage(image, 0, 0, sampleWidth, sampleHeight)
-          const pixels = sampleContext.getImageData(0, 0, sampleWidth, sampleHeight).data
-          const silhouetteTargets = prismaMask
-            ? createPrismaMaskTargets(pixels, sampleWidth, sampleHeight, pointCount)
-            : createSilhouetteTargets(pixels, sampleWidth, sampleHeight, pointCount)
-          if (!silhouetteTargets) return
-          for (let index = 0; index < shapeParticles.length; index += 1) {
-            shapeParticles[index].target = silhouetteTargets[index]
-            if (prismaMask) {
-              const target = silhouetteTargets[index] as PrismaMaskTarget
-              shapeParticles[index].color = target.color
-              shapeParticles[index].darkColor = target.darkColor
+          try {
+            const sampleWidth = prismaMask ? 256 : 110
+            const sampleHeight = Math.max(1, Math.round(sampleWidth * image.naturalHeight / image.naturalWidth))
+            const sampleCanvas = document.createElement('canvas')
+            sampleCanvas.width = sampleWidth
+            sampleCanvas.height = sampleHeight
+            const sampleContext = sampleCanvas.getContext('2d', { willReadFrequently: true })
+            if (!sampleContext) { showFallback(); return }
+            sampleContext.drawImage(image, 0, 0, sampleWidth, sampleHeight)
+            const pixels = sampleContext.getImageData(0, 0, sampleWidth, sampleHeight).data
+            const silhouetteTargets = prismaMask
+              ? createPrismaMaskTargets(pixels, sampleWidth, sampleHeight, pointCount)
+              : createSilhouetteTargets(pixels, sampleWidth, sampleHeight, pointCount)
+            if (!silhouetteTargets) { showFallback(); return }
+            for (let index = 0; index < shapeParticles.length; index += 1) {
+              shapeParticles[index].target = silhouetteTargets[index]
+              if (prismaMask) {
+                const target = silhouetteTargets[index] as PrismaMaskTarget
+                shapeParticles[index].color = target.color
+                shapeParticles[index].darkColor = target.darkColor
+              }
             }
+            iconReady = true
+            root.dataset.shapeSource = silhouetteSrc
+            // Visibility follows the first rendered frame, not a timer or fetch alone.
+            syncAnimation()
+          } catch { showFallback() }
+          finally {
+            if (symbolObjectUrl) URL.revokeObjectURL(symbolObjectUrl)
+            symbolObjectUrl = undefined
           }
-          iconReady = true
-          root.dataset.shapeSource = silhouetteSrc
-          if (symbolObjectUrl) URL.revokeObjectURL(symbolObjectUrl)
-          symbolObjectUrl = undefined
-          if (reduced) draw(0)
         }
         image.onerror = () => {
+          if (!symbolRequest?.signal.aborted) showFallback()
           if (symbolObjectUrl) URL.revokeObjectURL(symbolObjectUrl)
           symbolObjectUrl = undefined
         }
         image.src = symbolObjectUrl
       } catch {
-        // Keep the measured source fallback when an optional silhouette cannot be read.
+        if (!symbolRequest?.signal.aborted) showFallback()
       }
     }
-    const shouldAnimate = () => !reduced && !document.hidden && fieldVisible
+    const shouldAnimate = () => !reduced && !document.hidden && fieldVisible && (!prismaMask || iconReady)
     const loop = (time: number) => {
       animationFrame = 0
       draw(time)
@@ -463,6 +480,8 @@ export function ConnectaParticleField({
       window.removeEventListener('blur', onWindowBlur)
       symbolRequest?.abort()
       if (symbolObjectUrl) URL.revokeObjectURL(symbolObjectUrl)
+      root.dataset.particleState = 'loading'
+      delete root.dataset.shapeSource
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', updateDocumentVisibility)
       if (presentation === 'lab') {
@@ -488,6 +507,7 @@ export function ConnectaParticleField({
       className={`connecta-particle-field connecta-particle-field--${presentation}`}
       data-testid={presentation === 'lab' ? 'connecta-particle-lab' : undefined}
       data-presentation={presentation}
+      data-particle-state="loading"
       data-shape-enabled={shapeInitiallyEnabled}
       aria-hidden={presentation === 'hero' || presentation === 'closing' ? 'true' : undefined}
       role={presentation === 'lab' ? 'img' : undefined}
