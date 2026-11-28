@@ -14,6 +14,7 @@ export function Navigation() {
       { label: 'Para quem', href: '#para-quem' },
     ]}
     primaryAction={{ label: 'Começar', href: '#demonstracao' }}
+    theme={{ enabled: true, storageKey: 'prisma-theme' }}
     skipLinkHref="#main-content"
   />;
 }
