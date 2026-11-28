@@ -24,7 +24,7 @@ export function createPrismaMaskTargets(pixels: ArrayLike<number>, width: number
   if (!filled.length || !boundary.length) return null;
   return Array.from({ length: count }, (_, index) => {
     // Retain a defined outline and every internal facet, with surface points too.
-    const pool = index % 3 === 2 ? filled : boundary;
+    const pool = index % 3 === 0 ? boundary : filled;
     const pixel = pool[(index * 7919) % pool.length];
     const x = pixel % width;
     const y = Math.floor(pixel / width);

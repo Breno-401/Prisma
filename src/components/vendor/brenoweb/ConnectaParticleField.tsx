@@ -42,7 +42,7 @@ type FormationParticle = {
 const INK = '240, 239, 236'
 const BRAND_SYMBOL_SOURCE = '/favicon.svg'
 
-type ConnectaParticleLabProps = { silhouetteSrc?: string; prismaMask?: boolean }
+type ConnectaParticleLabProps = { silhouetteSrc?: string; prismaMask?: boolean; ambient?: boolean; renderPadding?: number }
 type ConnectaParticleFieldProps = ConnectaParticleLabProps & { presentation: 'lab' | 'hero' | 'closing' }
 
 export function ConnectaParticleLab(props: ConnectaParticleLabProps) {
@@ -57,13 +57,16 @@ export function ConnectaParticleField({
   silhouetteSrc = BRAND_SYMBOL_SOURCE,
   presentation,
   prismaMask = false,
+  ambient = true,
+  renderPadding = 0,
 }: ConnectaParticleFieldProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const starsRef = useRef<HTMLCanvasElement>(null)
   const shapeRef = useRef<HTMLCanvasElement>(null)
   // Match the server's first render; synchronize the original density on mount.
   const [viewportWidth, setViewportWidth] = useState(0)
-  const starCount = getStarCount(viewportWidth)
+  const starCount = ambient ? getStarCount(viewportWidth) : 0
+  const pointCount = prismaMask && viewportWidth >= 900 ? 1320 : SHAPE_POINT_COUNT
   const shapeInitiallyEnabled = prismaMask || presentation === 'closing' || viewportWidth >= 900
 
   useEffect(() => {
@@ -116,8 +119,8 @@ export function ConnectaParticleField({
     const targets = !shapeInitiallyEnabled
       ? []
       : presentation === 'closing'
-        ? createGalaxyTargets(SHAPE_POINT_COUNT)
-        : createTorusTargets(SHAPE_POINT_COUNT)
+        ? createGalaxyTargets(pointCount)
+        : createTorusTargets(pointCount)
     const shapeParticles: FormationParticle[] = shapeInitiallyEnabled
       ? targets.map(target => ({
           point: createInitialPoint(),
@@ -132,7 +135,7 @@ export function ConnectaParticleField({
 
     const setCanvasBuffersVisible = (visible: boolean) => {
       for (const canvas of [starCanvas, shapeCanvas]) {
-        const layerVisible = visible && (canvas !== shapeCanvas || shapeInitiallyEnabled)
+        const layerVisible = visible && (canvas === starCanvas ? ambient : shapeInitiallyEnabled)
         const backingWidth = layerVisible ? Math.max(1, Math.round(width * dpr)) : 1
         const backingHeight = layerVisible ? Math.max(1, Math.round(height * dpr)) : 1
         if (canvas.width !== backingWidth) canvas.width = backingWidth
@@ -156,7 +159,7 @@ export function ConnectaParticleField({
     }
 
     const drawStars = (time: number) => {
-      if (!fieldVisible || width <= 0 || height <= 0) return
+      if (!ambient || !fieldVisible || width <= 0 || height <= 0) return
       starContext.clearRect(0, 0, width, height)
       starContext.font = "12px 'Geist Mono', monospace"
       starContext.textAlign = 'center'
@@ -184,7 +187,7 @@ export function ConnectaParticleField({
       if (!shapeInitiallyEnabled || !fieldVisible || width <= 0 || height <= 0) return
       const baseRadius = Math.min(width * 0.21, height * 0.34)
       const shapeScale = prismaMask
-        ? Math.min(width * 0.36, height * 0.4) / baseRadius
+        ? Math.min((width - renderPadding * 2) * 0.36, (height - renderPadding * 2) * 0.4) / baseRadius
         : presentation === 'hero'
         ? 1.15
         : presentation === 'closing'
@@ -249,7 +252,9 @@ export function ConnectaParticleField({
         const alpha = getShapeAlpha(projected.perspective, iconReady || presentation === 'closing', detachedAlphaFactor)
         const size = getShapeSize(projected.perspective)
           * (presentation === 'hero' ? 1.1 : presentation === 'closing' ? 1.18 : 1)
-        shapeContext.globalAlpha = alpha
+        // Extra drawing room fades only displaced points near the outer canvas edge.
+        const edgeFade = renderPadding ? Math.min(1, Math.max(0, Math.min(x, width - x, y, height - y) / 50)) : 1
+        shapeContext.globalAlpha = alpha * edgeFade
         if (particle.color) shapeContext.fillStyle = darkTheme ? particle.darkColor! : particle.color
         shapeContext.fillRect(x - size / 2, y - size / 2, size, size)
       }
@@ -295,8 +300,8 @@ export function ConnectaParticleField({
           sampleContext.drawImage(image, 0, 0, sampleWidth, sampleHeight)
           const pixels = sampleContext.getImageData(0, 0, sampleWidth, sampleHeight).data
           const silhouetteTargets = prismaMask
-            ? createPrismaMaskTargets(pixels, sampleWidth, sampleHeight, SHAPE_POINT_COUNT)
-            : createSilhouetteTargets(pixels, sampleWidth, sampleHeight, SHAPE_POINT_COUNT)
+            ? createPrismaMaskTargets(pixels, sampleWidth, sampleHeight, pointCount)
+            : createSilhouetteTargets(pixels, sampleWidth, sampleHeight, pointCount)
           if (!silhouetteTargets) return
           for (let index = 0; index < shapeParticles.length; index += 1) {
             shapeParticles[index].target = silhouetteTargets[index]
@@ -474,7 +479,7 @@ export function ConnectaParticleField({
       reducedMedia.removeEventListener?.('change', updateReducedMotion)
       observer?.disconnect()
     }
-  }, [presentation, shapeInitiallyEnabled, silhouetteSrc, starCount, prismaMask])
+  }, [presentation, shapeInitiallyEnabled, silhouetteSrc, starCount, prismaMask, pointCount, ambient, renderPadding])
 
   return (
     <div
@@ -489,6 +494,7 @@ export function ConnectaParticleField({
     >
       <canvas
         ref={starsRef}
+        hidden={!ambient}
         data-layer="heroCanvas"
         data-point-count={starCount}
         aria-hidden="true"
@@ -496,7 +502,7 @@ export function ConnectaParticleField({
       <canvas
         ref={shapeRef}
         data-layer="shapeCanvas"
-        data-point-count={shapeInitiallyEnabled ? SHAPE_POINT_COUNT : 0}
+        data-point-count={shapeInitiallyEnabled ? pointCount : 0}
         aria-hidden="true"
       />
     </div>
