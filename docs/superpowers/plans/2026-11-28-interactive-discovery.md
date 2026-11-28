@@ -30,4 +30,3 @@ Créditos desabilitados no Simples; hipótese híbrida explícita. Trocas rápid
 - [x] Refinar landing-motion.tsx e landing-value.tsx: cobertura de headings/painéis/indicadores/FAQ, viewport real, entradas únicas e feedback interrompível. Testar observer e preferência reduzida; commit lógico.
 - [x] Percorrer a página nos dois temas e mobile, capturar depois, testar interações e CTAs, aplicar segunda rodada e revisão independente Impeccable dentro das ferramentas disponíveis.
 - [x] Lint, typecheck, testes, build, diff completo, verificação de escopo, documentação de proveniência/IA e commits finais. Sem publicação automática.
-
