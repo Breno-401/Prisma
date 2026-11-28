@@ -38,6 +38,10 @@ git push --force-with-lease=refs/heads/main:bfc8ab67a33702b061c76fa5e246a60f033b
 
 A proteção de branch do GitHub também pode impedir essa atualização e deve ser respeitada. O comando publica somente os commits de `main`; as alterações locais pendentes da landing não entram no push. A atribuição exibida no GitHub só poderá refletir o novo histórico depois de sua publicação; a associação depende do e-mail verificado na conta, confirmado pelo participante.
 
+### Publicação autorizada posteriormente
+
+Após receber o resumo e autorizar explicitamente o push, o participante autorizou a atualização remota. Em 28/11/2026, o comando acima foi executado com sucesso: `main` passou de `bfc8ab67a33702b061c76fa5e246a60f033bbc2e` para `b325a94cfc04a908f4f8fc1e7fd1bcfa4a6f9f25`. O lease explícito foi mantido. Os backups não foram publicados e as alterações pendentes da landing não foram incluídas. A consulta inicial ao GitHub confirmou a ponta esperada antes do envio. A execução exigiu o contexto do usuário Windows e confiança restrita ao caminho deste repositório, aplicada somente durante o comando; nenhuma exceção global de diretório seguro foi configurada.
+
 ## Assistência de IA
 
 O uso do Codex permanece declarado separadamente em `CODEX_ASSISTANCE.md`. Corrigir a identidade Git não elimina essa declaração nem substitui a responsabilidade de revisão do participante. O edital não foi fornecido: não se afirma conformidade com requisitos não examinados, sendo necessário confrontar a declaração com o edital aplicável antes da submissão.
