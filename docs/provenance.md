@@ -57,3 +57,9 @@ Verificação: lint, tipos, 20 testes e build; navegador nos dois temas e em 144
 ## Idiomas
 
 LanguageSwitcher e LanguagePopover originais de `Breno-401/breno-web/src/components/`, incluindo CSS do popover, reutilizados para PT/EN/ES. A busca no catálogo e nas áreas de navegação da biblioteca não encontrou exportação equivalente; a origem foi informada ao usuário antes da adaptação. A implementação do menu permanece original; o wrapper usa a store Prisma, e as cores recebem tokens locais. FloatingPillNav preservada, com slot de utilitários, agrupamento à esquerda do CTA e rótulos traduzíveis. Detalhes, caminhos e verificações em `idiomas.md`.
+
+## Reposicionamento tributário
+
+FAQ reutilizado de https://github.com/Breno-401/breno-web-library/tree/main/library/sections/faq em 28/11/2026, mantendo FAQ.tsx, FAQ.module.css, README e LICENSE. Componente nativo adaptado pela biblioteca a partir de Leopoldo Miranda, MIT, copyright 2024. Arquivos em src/components/vendor/sections/faq.
+
+Timeline reutiliza ProcessSequence; XML reutiliza TaxFlow/AnimatedBeam. Composições e física aprovadas preservadas. Fontes oficiais atualizadas e limites em reposicionamento-tributario.md; referências anteriores acima permanecem como registros históricos. Nenhuma imagem ou dependência nova.

@@ -1,6 +1,6 @@
-# PRISMA — Inteligência econômica para lojas de suplementos
+# PRISMA — Inteligência tributária e precificação para o varejo
 
-Quanto dinheiro sua loja está deixando na mesa? Landing para pequenos varejistas independentes de suplementos da Grande Vitória, focada em oportunidades nas decisões de preço, produto e fornecedor. Público proposto, sem validação comercial alegada.
+Enxergue além do preço. Landing para micro e pequenos varejistas brasileiros: da nota fiscal à decisão de preço. Suplementação permanece como exemplo e nicho inicial de validação proposta.
 
 ## Executar
 
@@ -20,23 +20,20 @@ npm test
 npm run build
 ```
 
-Build estático em `out/`. Sem backend, banco, autenticação ou integrações fiscais ativas. XML e orientação automatizada são funcionalidades propostas.
+Exportação estática em out/. Sem backend, banco, autenticação ou integrações fiscais ativas.
 
 ## Experiência
 
-- Hero de descoberta com partículas originais; quatro situações comerciais selecionáveis levam ao diagnóstico.
-- Diagnóstico de preço, compra ou desconto. Preços, aquisição, taxas e volume editáveis; diferenças por unidade, mês e ano sob as mesmas premissas. Precisão integral antes da exibição.
-- Whey: R$ 129,90 versus R$ 99,90, compra R$ 80, taxas 8%. Sobras R$ 39,51/R$ 11,91; redução R$ 27,60 (69,9%); 332 unidades para alcançar a contribuição de 100 vendas. Não é lucro líquido nem previsão de demanda.
-- Comparação de whey de R$ 90/R$ 120 por embalagem, doses, proteína declarada, aquisição e contribuição. Ilustrativa, sem recomendações nutricionais.
-- Reforma tributária, diagrama e fornecedores preservados: Simples sem dedução e regime regular condicionado à elegibilidade. Nenhum crédito garantido.
-- Jornada de custos, mercado e estratégia; slogan e convergência de partículas no CTA.
+- Hero com símbolo interativo e timeline selecionável abaixo, com fonte oficial.
+- XML didático: importação, contextualização e referências econômicas. Perfil da empresa complementa o XML; sem upload real.
+- Fornecedores: Simples sem dedução; híbrido exige hipótese explícita de elegibilidade. Custos R$ 970/R$ 930 nesse cenário, sem confundir crédito com caixa imediato.
+- Preço mínimo, alvo e concorrente hipotético com entradas editáveis. Diagnóstico anterior preservado em expansão.
+- Monitor conceitual, jornada em três etapas, propostas Essencial/Intelligence e FAQ. Sem pagamentos.
 
-Navbar, temas, marca, tipografia e componentes BrenoWeb preservados. Pote fornecido pelo participante, com recorte transparente já existente no histórico. Nenhum novo asset gerado nesta rodada. Fontes em `docs/provenance.md`. Documentos anteriores são registros históricos.
+Navbar, identidade, temas e partículas preservados. Controles de tema/idioma com tamanho igual. PT/EN/ES persistidos, BRL e estado preservados; SEO estático em português. Detalhes em docs/idiomas.md.
 
 ## Verificação e autoria
 
-Lint, TypeScript, 20 testes e build aprovados. Navegador nos dois temas e larguras 1440, 1000, 390 e 319 px. Menu, situações, modos, cálculos, comparação e imagens conferidos. Refinamento posterior: símbolo do hero 12% maior e estrelas globais com expansão, órbita e cintilação, conferidas em 1440/1000/390px. Sem overflow horizontal ou erros de console observados. Emulação não substitui aparelho físico ou auditoria integral.
+Lint, TypeScript, 27 testes e build aprovados. Inspeção nos dois temas, três idiomas e larguras 1440, 1000, 390 e 319 px. Etapas, elegibilidade, cálculos, monitor e FAQ conferidos. Sem overflow horizontal da página observado. Emulação não substitui aparelho físico ou auditoria integral.
 
-Idiomas: português, inglês e espanhol, com preferência salva e troca sem perder a simulação editada. LanguagePopover original BrenoWeb e toggle ficam à esquerda do CTA, dentro da navbar. Valores continuam em BRL, com formatação local. Lint, tipos, 24 testes e build aprovados após essa integração. Detalhes e limites de renderização estática em `docs/idiomas.md`.
-
-Commits: `Breno-401 <brenin401@gmail.com>`. IA em `CODEX_ASSISTANCE.md`; autoria e publicação autorizada em `docs/authorship-correction.md`. Entrega em `docs/oportunidades-suplementos.md`.
+Commits: Breno-401 <brenin401@gmail.com>. IA em CODEX_ASSISTANCE.md; histórico de autoria em docs/authorship-correction.md. Escopo, fontes e limites em docs/reposicionamento-tributario.md. Proveniência em docs/provenance.md. Documentos de pivôs anteriores permanecem como registros históricos.
