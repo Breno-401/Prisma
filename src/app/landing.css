@@ -228,5 +228,5 @@
   .prisma-footer >nav { margin-top: 14px; }
   .footer-bottom { flex-direction: column; gap: 15px; }
 }
-@media (max-width: 350px) { .hero-copy h1 { font-size: 36px; } .hero-copy .button { width: 100%; } .hero-symbol .particle-composition { height: 300px; } .flow-core span { font-size: 12px; } }
+@media (max-width: 350px) { .hero-copy h1 { font-size: 36px; } .hero-copy .button { width: 100%; } .hero-symbol .particle-composition { height: 300px; } .flow-core span { font-size: 12px; } .value-readout strong { font-size: 28px; } }
 @media (prefers-reduced-motion: reduce) { .loss-list summary >span::after { transition: none; } }

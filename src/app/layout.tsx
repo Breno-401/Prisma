@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/manrope';
 import './globals.css';
+import './art-direction.css';
 
 export const metadata: Metadata = {
   title: 'PRISMA — Inteligência de precificação para lojas de suplementos',
