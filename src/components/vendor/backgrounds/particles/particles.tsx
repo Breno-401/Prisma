@@ -1,15 +1,18 @@
 'use client';
 
 // Particles from breno-web-library @ 07103a8 (Magic UI, MIT).
-// Original circle distribution, edge fading and multidirectional drift retained.
+// Original renderer/lifecycle reused with BrenoWeb's star depth and twinkle.
+// Ambient drift now expands and orbits; the logo's physical model is unchanged.
 // Lifecycle adapted for one global layer: 30fps, bounded DPR/density, quiet areas,
 // theme updates, reduced motion and document visibility without React mouse renders.
 import { useEffect, useRef, type ComponentPropsWithoutRef } from 'react';
+import { createStar, getStarVisual, type StarPoint } from '../../brenoweb/connectaParticleModel';
+import { advanceAmbientStar } from '@/lib/ambient-particle-motion';
 
-type Circle = { x: number; y: number; size: number; alpha: number; targetAlpha: number; dx: number; dy: number };
+type Circle = StarPoint & { visibility: number };
 interface ParticlesProps extends ComponentPropsWithoutRef<'div'> { quantity?: number; size?: number; color?: string }
 
-export function Particles({ className = '', quantity = 145, size = 0.45, color = '#4797f5', ...props }: ParticlesProps) {
+export function Particles({ className = '', quantity = 260, size = 0.8, color = '#4797f5', ...props }: ParticlesProps) {
   const container = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -23,12 +26,10 @@ export function Particles({ className = '', quantity = 145, size = 0.45, color =
     let ink = color;
     let measure = true;
     let quiet: DOMRect[] = [];
-    const circleParams = (): Circle => ({
-      x: Math.random() * width, y: Math.random() * height,
-      size: Math.floor(Math.random() * 2) * 0.55 + size,
-      alpha: 0, targetAlpha: Math.random() * 0.45 + 0.1,
-      dx: (Math.random() - 0.5) * 0.1, dy: (Math.random() - 0.5) * 0.1,
-    });
+    const circleParams = (recycle = false): Circle => {
+      const star = createStar();
+      return { ...star, x: recycle ? 0.18 + star.x * 0.64 : star.x, y: recycle ? 0.18 + star.y * 0.64 : star.y, visibility: 0 };
+    };
     const updateColor = () => { ink = getComputedStyle(root).getPropertyValue('--ambient-color').trim() || color; };
     const resize = () => {
       const rect = root.getBoundingClientRect();
@@ -36,9 +37,10 @@ export function Particles({ className = '', quantity = 145, size = 0.45, color =
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       surface.width = Math.round(width * dpr); surface.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(quantity * (width < 600 ? 0.4 : width < 1000 ? 0.7 : 1));
-      circles = Array.from({ length: count }, circleParams);
+      const count = Math.round(quantity * (width < 600 ? 0.5 : width < 1000 ? 0.7 : 1));
+      circles = Array.from({ length: count }, () => circleParams());
       root.dataset.pointCount = String(count);
+      root.dataset.motion = 'outward-orbit';
       measure = true;
     };
     const markMeasure = () => { measure = true; };
@@ -46,7 +48,7 @@ export function Particles({ className = '', quantity = 145, size = 0.45, color =
       frame = 0;
       if (document.hidden || motion.matches) { sync(); return; }
       if (time - lastTime >= 1000 / 30) {
-        const step = Math.min((time - lastTime) / (1000 / 60), 3);
+        const elapsed = Math.min(time - lastTime, 64);
         lastTime = time;
         if (measure) {
           quiet = Array.from(document.querySelectorAll('h1,h2,h3,p,label,button,table,.tax-flow,.volume-comparison,[data-particle-quiet]'))
@@ -56,18 +58,21 @@ export function Particles({ className = '', quantity = 145, size = 0.45, color =
         ctx.clearRect(0, 0, width, height);
         ctx.fillStyle = ink;
         circles.forEach((circle, index) => {
-          const edge = Math.min(circle.x - circle.size, width - circle.x - circle.size, circle.y - circle.size, height - circle.y - circle.size);
-          circle.alpha = Math.min(circle.targetAlpha, circle.alpha + 0.02 * step);
+          const visual = getStarVisual(circle, time, width, height);
+          const radius = visual.size * size;
+          const edge = Math.min(visual.x - radius, width - visual.x - radius, visual.y - radius, height - visual.y - radius);
+          circle.visibility = Math.min(1, circle.visibility + elapsed / 900);
           let attenuation = 1;
           for (const rect of quiet) {
-            const dx = Math.max(rect.left - circle.x, 0, circle.x - rect.right);
-            const dy = Math.max(rect.top - circle.y, 0, circle.y - rect.bottom);
+            const dx = Math.max(rect.left - visual.x, 0, visual.x - rect.right);
+            const dy = Math.max(rect.top - visual.y, 0, visual.y - rect.bottom);
             attenuation = Math.min(attenuation, 0.12 + Math.min(1, Math.hypot(dx, dy) / 70) * 0.88);
           }
-          ctx.globalAlpha = circle.alpha * Math.max(0, Math.min(edge / 35, 1)) * attenuation;
-          ctx.beginPath(); ctx.arc(circle.x, circle.y, circle.size, 0, Math.PI * 2); ctx.fill();
-          circle.x += circle.dx * step; circle.y += circle.dy * step;
-          if (circle.x < -circle.size || circle.x > width + circle.size || circle.y < -circle.size || circle.y > height + circle.size) circles[index] = circleParams();
+          ctx.globalAlpha = circle.visibility * visual.alpha * Math.max(0, Math.min(edge / 35, 1)) * attenuation;
+          ctx.beginPath(); ctx.arc(visual.x, visual.y, radius, 0, Math.PI * 2); ctx.fill();
+          const next = advanceAmbientStar(circle, elapsed, width, height);
+          circle.x = next.x; circle.y = next.y;
+          if (circle.x < -0.02 || circle.x > 1.02 || circle.y < -0.02 || circle.y > 1.02) circles[index] = circleParams(true);
         });
         ctx.globalAlpha = 1;
       }
