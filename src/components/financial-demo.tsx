@@ -4,7 +4,7 @@ import { useLocale } from './locale-provider';
 
 import { ProductMockup } from './product-mockup';
 import { Reveal } from './vendor/animations/reveal/Reveal';
-import { PricingLab } from './tax-product-sections';
+import { PricingLab } from './pricing-lab';
 
 export function FinancialDemo() {
   const { t } = useLocale();

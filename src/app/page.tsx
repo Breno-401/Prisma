@@ -12,6 +12,7 @@ import { Footer } from '@/components/footer';
 import './art-direction.css';
 import './tax-product.css';
 import './commercial-sections.css';
+import './refinement.css';
 
 export default function Home() {
   return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><FinancialDemo/><OpportunityMonitor/><HowItWorks/><CommercialPlans/><RetailScope/><PrismaFAQ/><FinalCTA/></main><Footer/></>;

@@ -1,0 +1,180 @@
+/* Product surfaces retain Prisma's tokens. Hero layout and particle physics are untouched. */
+main .section-pad { padding-block: clamp(60px,6.2vw,84px); }
+main .tax-section-heading { gap: 56px; margin-bottom: 32px; }
+main .tax-section-heading h2,main .monitor-layout h2,main .retail-scope h2 { font-size: clamp(30px,3.2vw,45px); }
+main .tax-section-heading p { line-height: 1.8; }
+.button { transition: background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease); }
+.button-primary { box-shadow: 0 3px 8px #0657f91a; border-color: #0657f9; }
+.button-secondary { background: var(--surface); border-color: color-mix(in srgb,var(--muted) 40%,var(--surface)); }
+.button:active { transform: translateY(1px); box-shadow: none; }
+.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.button[aria-disabled='true'],.button[aria-busy='true'] { opacity: .6; box-shadow: none; cursor: not-allowed; transform: none; }
+.inline-action { border-radius: 3px; text-decoration: none; }
+.inline-action:hover { text-decoration: underline; text-underline-offset: 5px; }
+.inline-action:active { transform: translateY(1px); }
+input { caret-color: var(--accent); accent-color: var(--blue); }
+input[aria-invalid='true'] { border-color: #c63145; }
+.pricing-error { padding: 20px 28px; color: #a22237; line-height: 1.8; font-size: 14px; }
+[data-theme='dark'] .pricing-error { color: #ffabb7; }
+
+/* One compact transition. The underlying dates and source remain unchanged. */
+main .reform-section { padding-block: 58px; border-block: 1px solid var(--line); }
+.reform-timeline button { min-height: 95px; position: relative; border-top-width: 1px; padding-block: 18px; }
+.reform-timeline button[aria-pressed='true'] { background: linear-gradient(180deg,var(--soft),transparent); padding-left: 18px; border-top: 2px solid var(--accent); }
+.reform-timeline button strong { font-size: clamp(23px,2.6vw,36px); }
+.reform-timeline button[aria-pressed='true'] strong { font-weight: 750; }
+.reform-detail { padding-top: 17px; gap: 20px; }
+.reform-detail p { font-size: 13px; }
+
+/* A single product demonstration replaces the duplicate corporate diagram. */
+.invoice-workspace { box-shadow: 0 16px 40px #07152f08; }
+.workspace-toolbar { background: var(--surface); padding-block: 17px; }
+.workspace-toolbar >span:first-child >svg { width: 25px; height: 23px; }
+.invoice-steps button { min-height: 62px; border-bottom: 2px solid transparent; }
+.invoice-steps button[aria-pressed='true'] { border-bottom-color: var(--accent); background: var(--soft); }
+.invoice-layout { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); padding: 30px; gap: 40px; }
+.invoice-insight .data-ledger >div { padding-block: 9px; }
+.invoice-insight .financial-ledger >div { padding-block: 14px; }
+.invoice-insight .inline-action { margin-right: 20px; }
+.invoice-document { border: 1px solid #274669; box-shadow: 0 12px 28px #07152f12; }
+.workspace-note { border-top: 1px solid var(--line); padding-block: 17px; }
+
+/* Results first; assumptions are available without making the visitor complete a form. */
+.product-analysis { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 16px 44px #07152f09; }
+.analysis-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 30px; border-bottom: 1px solid var(--line); font-size: 12px; }
+.analysis-toolbar >span { color: var(--muted); }
+.analysis-results { padding: 30px; }
+.product-analysis .price-references { padding: 0; border: 0; grid-template-columns: 1.3fr 1fr 1fr; gap: 24px; align-items: center; }
+.product-analysis .price-references >div { padding: 6px 0; gap: 9px; }
+.product-analysis .price-references .target-reference { padding: 23px; border: 1px solid color-mix(in srgb,var(--accent) 26%,var(--line)); background: var(--soft); border-radius: 9px; }
+.product-analysis .price-references strong { color: var(--ink); font-size: clamp(25px,3vw,38px); }
+.product-analysis .target-reference strong { color: var(--accent); font-size: clamp(34px,4vw,50px); }
+.product-analysis .price-references >div:not(.target-reference) strong { color: var(--ink); }
+.price-composition { display: grid; grid-template-columns: .8fr 1.2fr; gap: 45px; margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.contribution-value { display: grid; align-content: start; gap: 10px; font-size: 12px; color: var(--muted); }
+.contribution-value strong { font-size: 31px; font-weight: 650; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.composition-detail h3 { font-size: 13px; font-weight: 600; }
+.composition-track { display: flex; height: 12px; border-radius: 4px; overflow: hidden; margin-block: 18px; background: var(--line); }
+.composition-track span { height: 100%; transition: width .25s var(--ease); }
+.cost-part { background: #7890b5; }
+.expense-part { background: #06b6f0; }
+.tax-part { background: #244dc1; }
+.contribution-part { background: #0657f9; }
+.composition-legend { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; margin: 0; font-size: 11px; line-height: 1.7; }
+.composition-legend dt { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.composition-legend i { width: 7px; height: 7px; flex: none; border-radius: 2px; }
+.composition-legend dd { margin: 5px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.analysis-controls { padding: 0 30px; border-top: 1px solid var(--line); background: var(--surface); }
+.analysis-controls summary { display: flex; align-items: center; gap: 10px; min-height: 60px; font-size: 13px; font-weight: 650; color: var(--accent); cursor: pointer; list-style: none; }
+.analysis-controls summary::after { content: '+'; margin-left: auto; font-size: 20px; font-weight: 400; }
+.analysis-controls[open] summary::after { content: '−'; }
+.analysis-controls summary::-webkit-details-marker { display: none; }
+.analysis-controls .pricing-inputs { gap: 22px; margin: 15px 0 0; }
+.analysis-controls .pricing-inputs input { font-size: 23px; border: 1px solid var(--line); padding: 9px 10px; border-radius: 5px; background: var(--paper); }
+.restore-example { margin-block: 18px 22px; }
+.product-analysis .analysis-note { padding: 19px 30px; border-top: 1px solid var(--line); margin: 0; font-size: 11px; line-height: 1.85; color: var(--muted); }
+
+/* Purchasing comparison has a distinct cash / credit / economic hierarchy. */
+.supplier-experience { padding-block: 0; border: 0; grid-template-columns: .85fr 1.15fr; gap: 65px; }
+.supplier-options { gap: 18px; }
+.supplier-offer { padding: 23px 20px; border: 1px solid #365375; border-radius: 9px; background: #102642; }
+.supplier-offer[data-preferred='true'] { background: #123156; border-color: #6eb9ff; }
+.supplier-offer >p { margin-top: 3px; line-height: 1.65; }
+.supplier-offer >strong { margin-top: 12px; }
+.supplier-offer >span:first-child { color: #eff6ff; font-size: 16px; }
+.supplier-cash { display: grid; gap: 4px; margin-block: 10px 7px; color: #bed0e9; font-size: 11px; }
+.supplier-cash strong { font-size: 19px; font-weight: 600; color: #eff6ff; font-variant-numeric: tabular-nums; }
+.supplier-settings { margin-top: 22px; }
+.supplier-settings .comparison-table { margin-top: 15px; }
+.supplier-context p { line-height: 1.8; }
+.supplier-context { padding-top: 22px; border-top: 1px solid #294362; }
+.supplier-context >strong { color: #fff; }
+
+/* Planned monitoring looks like a product notification rather than a promotional card. */
+.monitor-preview { box-shadow: 0 16px 44px #07152f08; }
+.monitor-preview header >span:last-child { padding: 3px 8px; border: 1px solid var(--line); border-radius: 4px; font-size: 10px; }
+.monitor-preview .data-ledger >div { padding-block: 10px; }
+.monitor-layout { gap: 65px; }
+.monitor-preview h3 { font-size: 19px; }
+.journey-moment { padding-block: 22px 65px; }
+.journey-difference { display: none; }
+main .plan-comparison { gap: 22px; border: 0; }
+main .plan-comparison article,main .plan-comparison article+article { padding: 30px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+main .plan-comparison h3 { font-size: 25px; }
+.plan-preview { width: 100%; display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 2px 0 24px; padding-block: 20px; border-block: 1px solid var(--line); font-size: 13px; }
+.plan-preview >span { color: var(--muted); }
+.plan-preview >strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.plan-details { width: 100%; margin-bottom: 24px; }
+.plan-details summary { cursor: pointer; min-height: 44px; color: var(--accent); font-size: 12px; }
+.plan-comparison .plan-details ul { margin-top: 15px; gap: 10px; }
+.plan-comparison .plan-details li { font-size: 12px; }
+.plan-comparison .button { width: 100%; }
+.retail-scope p { max-width: 80ch; }
+@media(max-width:1000px) {
+  .invoice-layout { gap: 26px; }
+  .price-composition { gap: 28px; }
+  .supplier-experience { gap: 32px; grid-template-columns: .8fr 1.2fr; }
+  .supplier-offer { padding: 20px 15px; }
+  .supplier-offer >strong { font-size: 28px; }
+}
+@media(max-width:800px) {
+  main .tax-section-heading,.diagnosis-intro { grid-template-columns: 1fr; gap: 20px; }
+  .invoice-layout { grid-template-columns: 1fr 1.1fr; padding: 22px; gap: 22px; }
+  .product-analysis .price-references { grid-template-columns: 1fr 1fr; }
+  .product-analysis .price-references .target-reference { grid-column: 1/-1; display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+  .product-analysis .price-references .target-reference p { grid-column: 1/-1; }
+  .price-composition { grid-template-columns: 1fr; gap: 24px; }
+  .contribution-value { grid-template-columns: 1fr auto; align-items: baseline; }
+  .contribution-value >span:last-child { grid-column: 1/-1; }
+  .supplier-experience { grid-template-columns: 1fr; gap: 26px; }
+  .supplier-meaning h2 { max-width: 650px; }
+  .supplier-meaning >p { display: block; max-width: 65ch; }
+  .supplier-context { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin-top: 20px; padding-top: 18px; }
+  .supplier-context >span { width: 100%; }
+}
+@media(max-width:600px) {
+  main .section-pad { padding-block: 58px; }
+  main .reform-section { padding-block: 44px; }
+  main .tax-section-heading h2,main .monitor-layout h2,main .retail-scope h2 { font-size: 32px; }
+  .invoice-layout { grid-template-columns: 1fr; padding: 20px; }
+  .invoice-document pre { margin-block: 20px 16px; }
+  .invoice-document { padding: 20px; }
+  .invoice-insight .financial-ledger dd { font-size: 20px; }
+  .analysis-toolbar { padding: 17px 20px; font-size: 11px; }
+  .analysis-results { padding: 20px; }
+  .product-analysis .price-references { gap: 22px 18px; }
+  .product-analysis .price-references >div { display: block; }
+  .product-analysis .price-references >div >span { display: block; margin-bottom: 8px; font-size: 12px; }
+  .product-analysis .price-references strong { font-size: 25px; text-align: left; }
+  .product-analysis .price-references p { font-size: 11px; margin-top: 8px; }
+  .product-analysis .price-references .target-reference { display: block; padding: 20px; }
+  .product-analysis .target-reference strong { font-size: 42px; }
+  .price-composition { margin-top: 24px; padding-top: 22px; }
+  .contribution-value { grid-template-columns: 1fr; gap: 7px; }
+  .contribution-value strong { font-size: 30px; }
+  .composition-legend { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 11px; gap: 12px; }
+  .analysis-controls { padding-inline: 20px; }
+  .product-analysis .analysis-note { padding: 17px 20px; }
+  .supplier-options { gap: 12px; }
+  .supplier-offer { padding: 18px 13px; }
+  .supplier-offer >strong { font-size: 26px; }
+  main .plan-comparison { gap: 18px; }
+  main .plan-comparison article,main .plan-comparison article+article { padding: 25px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .composition-track span,.button,.inline-action { transition: none; }
+}
+@media print {
+  :root[data-theme] { --ink: #07152f; --muted: #53617a; --surface: white; --paper: white; --accent: #0657f9; --line: #d9e1ed; color-scheme: light; }
+  html,body { background: white !important; color: #07152f !important; }
+  nav,.prisma-nav,.ambient-particles,.hero-scroll,.connecta-particle-field,.diagram-beams { display: none !important; }
+  [data-active='false'] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  .particle-static { opacity: 1 !important; }
+  main .section-pad,.final-cta-surface .prisma-final-cta[data-pattern='split'] { padding-block: 28px; }
+  .product-analysis,.invoice-workspace,.plan-comparison article { box-shadow: none; break-inside: avoid; }
+  details:not([open]) >:not(summary) { display: block !important; }
+  .invoice-document,.tax-section { print-color-adjust: exact; }
+  .final-cta-surface::before { display: none; }
+  .button { print-color-adjust: exact; }
+  .supplier-experience { break-inside: avoid; }
+}
