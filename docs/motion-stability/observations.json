@@ -1,0 +1,43 @@
+{
+  "environment": "IAB / Next dev / local temporary PerformanceObserver + requestAnimationFrame probe",
+  "limitations": [
+    "Automation input acknowledgements timed out; commands often took seconds.",
+    "Samples near 1000ms occurred in both old and corrected controllers. This measurement cannot establish production FPS, causality or a performance gain.",
+    "No filmstrip, physical-device benchmark or reduced-motion browser recording is available."
+  ],
+  "baseline": {
+    "viewport": 1280,
+    "parallaxOff": false,
+    "scrolls": 4,
+    "frames": 4,
+    "meanFrameMs": 1008.225,
+    "p95FrameMs": 1016.3,
+    "over50ms": 4,
+    "cls": 0.0001480259933644348,
+    "longTasks": 7,
+    "longDurationMs": 6068
+  },
+  "corrected": {
+    "viewport": 1280,
+    "parallaxOff": false,
+    "scrolls": 4,
+    "frames": 4,
+    "meanFrameMs": 1008.275,
+    "p95FrameMs": 1016.5,
+    "over50ms": 4,
+    "cls": 0.0001480259933644348,
+    "longTasks": 6,
+    "longDurationMs": 6037
+  },
+  "correctedParallaxDisabled": {
+    "viewport": 1280,
+    "parallaxOff": true,
+    "scrolls": 1,
+    "frames": 1,
+    "meanFrameMs": 1000.4,
+    "p95FrameMs": 1000.4,
+    "cls": 0,
+    "longTasks": 5,
+    "longDurationMs": 4971
+  }
+}
