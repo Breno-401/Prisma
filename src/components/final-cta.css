@@ -8,7 +8,7 @@ main .final-cta-surface::before { content: ''; position: absolute; inset: 0; poi
 .final-cta-surface .prisma-final-cta h2 { font-size: clamp(38px,4.25vw,60px); line-height: 1.1; max-width: 12ch; }
 .final-cta-surface .prisma-final-cta p:not(.cta-note) { color: var(--muted); font-size: 16px; line-height: 1.85; max-width: 43ch; }
 .final-cta-surface .prisma-final-cta .particle-composition { position: relative; height: 460px; width: 100%; pointer-events: none; }
-.final-cta-surface .particle-signature .particle-static >svg { width: 73%; }
+.final-cta-surface .particle-signature .particle-static >svg { width: 80.3%; }
 .final-cta-surface .prisma-final-cta .cta-note { text-align: left; color: var(--muted); font-size: 12px; margin-top: 20px; }
 .final-cta-surface .prisma-final-cta .button { white-space: normal; text-align: center; }
 @media(max-width:900px) {
