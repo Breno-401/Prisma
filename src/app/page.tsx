@@ -7,7 +7,8 @@ import { SupplierDemo } from '@/components/supplier-demo';
 import { InvisibleLoss } from '@/components/invisible-loss';
 import { SupplementValue } from '@/components/supplement-value';
 import { HowItWorks } from '@/components/how-it-works';
+import { Difference } from '@/components/difference';
 
 export default function Home() {
-  return <><Navigation/><main id="main-content"><Hero/><FinancialDemo/><SectionTransition mode="soft-fade" height="48px" className="tax-chapter-transition"/><TaxSection/><SupplierDemo/><InvisibleLoss/><SupplementValue/><HowItWorks/></main></>;
+  return <><Navigation/><main id="main-content"><Hero/><FinancialDemo/><SectionTransition mode="soft-fade" height="48px" className="tax-chapter-transition"/><TaxSection/><SupplierDemo/><InvisibleLoss/><SupplementValue/><HowItWorks/><Difference/></main></>;
 }
