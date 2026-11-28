@@ -13,3 +13,5 @@ Rótulos, números tabulares, foco e contrastes seguem os tokens. Em telas estre
 `art-direction.css` adapta a composição vigente. Física, densidade, repulsão e reconstrução das partículas e regras fiscais não foram alteradas. Impeccable aplicada pela leitura direta de referências e inspeção no navegador; não houve execução de sua engine.
 
 Refinamento de movimento: símbolo do hero 12% maior por enquadramento antes da projeção, com fallback na mesma proporção; CTA permanece na escala anterior. Fundo com estrelas em expansão e órbita discreta, profundidade e cintilação derivadas da BrenoWeb. Campo contínuo, atenuado perto do conteúdo, 30fps e DPR1,5, com 260/182/130 pontos conforme a largura. Movimento reduzido oculta a decoração e preserva o símbolo estático.
+
+Navbar: grupo interno idioma → tema → Meu diagnóstico. LanguagePopover original da BrenoWeb, circular com código PT/EN/ES, cores Prisma e opções nativas de cada idioma. Tema somente sol/lua. No mobile, controles e CTA compartilham uma linha; o popover abre acima para evitar cortes. Tradução preserva hierarquia, valores e estado dos controles; exemplos financeiros continuam em reais.

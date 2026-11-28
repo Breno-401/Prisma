@@ -53,3 +53,7 @@ A referência pública https://brenoweb.com.br/ e o componente original https://
 O símbolo do hero usa enquadramento 1,12, incluindo fallback estático. A escala é passada ao renderer antes da projeção, mantendo coordenadas de interação corretas; nenhuma transformação CSS altera os eventos. A formação do CTA mantém escala1. Física, densidade, repulsão e reconstrução de `connectaParticleModel.ts` permanecem byte a byte intactas no blob acima.
 
 Verificação: lint, tipos, 20 testes e build; navegador nos dois temas e em 1440/1000/390px, sem overflow ou erros de console observados. Testes novos verificam expansão, profundidade, equivalência temporal 30/60fps e retomada sem saltos. Não houve captura pela engine Impeccable, medição de FPS em aparelho físico ou nova auditoria extensa.
+
+## Idiomas
+
+LanguageSwitcher e LanguagePopover originais de `Breno-401/breno-web/src/components/`, incluindo CSS do popover, reutilizados para PT/EN/ES. A busca no catálogo e nas áreas de navegação da biblioteca não encontrou exportação equivalente; a origem foi informada ao usuário antes da adaptação. A implementação do menu permanece original; o wrapper usa a store Prisma, e as cores recebem tokens locais. FloatingPillNav preservada, com slot de utilitários, agrupamento à esquerda do CTA e rótulos traduzíveis. Detalhes, caminhos e verificações em `idiomas.md`.
