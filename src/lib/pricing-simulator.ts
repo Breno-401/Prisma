@@ -1,0 +1,44 @@
+import { pricingExample } from './pricing-example.ts';
+
+export type PricingInputs = {
+  currentPrice: number;
+  comparisonPrice: number;
+  acquisitionCost: number;
+  variableRate: number;
+  monthlyUnits: number;
+};
+
+export const defaultPricingInputs: PricingInputs = { ...pricingExample, monthlyUnits: 100 };
+
+export function comparePrices(input: PricingInputs) {
+  const amounts = [input.currentPrice, input.comparisonPrice, input.acquisitionCost, input.monthlyUnits];
+  if (amounts.some(value => !Number.isFinite(value) || value < 0 || value > 1_000_000)
+    || !Number.isInteger(input.monthlyUnits) || !Number.isFinite(input.variableRate)
+    || input.variableRate < 0 || input.variableRate > 1) return { valid: false } as const;
+
+  const scenario = (price: number) => {
+    const fees = price * input.variableRate;
+    const raw = price - input.acquisitionCost - fees;
+    const contribution = Math.abs(raw) < 1e-9 ? 0 : raw;
+    return { price, fees, contribution, monthly: contribution * input.monthlyUnits };
+  };
+  const current = scenario(input.currentPrice);
+  const comparison = scenario(input.comparisonPrice);
+  const unitDifference = current.contribution - comparison.contribution;
+  const kind = comparison.contribution < 0 ? 'loss'
+    : comparison.contribution === 0 ? 'zero'
+    : current.contribution <= 0 ? 'baseline-loss'
+    : Math.abs(unitDifference) < 1e-9 ? 'unchanged'
+    : unitDifference > 0 ? 'reduced' : 'improved';
+  // Full precision first, then round units upward. Never divide by zero/loss.
+  const requiredUnits = current.monthly > 0 && comparison.contribution > 0
+    ? Math.ceil(current.monthly / comparison.contribution - 1e-9) : null;
+  return {
+    valid: true, current, comparison, kind, unitDifference,
+    monthlyDifference: current.monthly - comparison.monthly,
+    priceDifference: current.price - comparison.price,
+    contributionDrop: current.contribution > 0 ? unitDifference / current.contribution : null,
+    requiredUnits,
+    additionalUnits: requiredUnits === null ? null : Math.max(0, requiredUnits - input.monthlyUnits),
+  } as const;
+}
