@@ -11,3 +11,5 @@ Diagnóstico em duas colunas, três modos e barras proporcionais. Controles avan
 Rótulos, números tabulares, foco e contrastes seguem os tokens. Em telas estreitas, fotos compactas e controles reorganizados. Sol/lua original, persistência e preferência inicial do sistema preservados. Movimento reduzido e suspensão por visibilidade continuam ativos.
 
 `art-direction.css` adapta a composição vigente. Física, densidade, repulsão e reconstrução das partículas e regras fiscais não foram alteradas. Impeccable aplicada pela leitura direta de referências e inspeção no navegador; não houve execução de sua engine.
+
+Refinamento de movimento: símbolo do hero 12% maior por enquadramento antes da projeção, com fallback na mesma proporção; CTA permanece na escala anterior. Fundo com estrelas em expansão e órbita discreta, profundidade e cintilação derivadas da BrenoWeb. Campo contínuo, atenuado perto do conteúdo, 30fps e DPR1,5, com 260/182/130 pontos conforme a largura. Movimento reduzido oculta a decoração e preserva o símbolo estático.

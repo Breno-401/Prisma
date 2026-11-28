@@ -45,3 +45,11 @@ A física de Connecta continua inalterada. O renderer recebe máscara alternativ
 `MechanismFlow` reaproveita o AnimatedBeam e o modelo de visibilidade do diagrama tributário; o diagrama original é preservado no código. As seções independentes de perdas e diferencial saem da rota; seus conceitos entram na descoberta e no mecanismo.
 
 Pote fornecido pelo usuário: fundo removido com image_gen, transparência preservada na otimização WebP. Não representa referência comercial de preço, peso ou fabricante. Referências de qualidade consultadas: https://stripe.com/ e https://linear.app/; sem cópia de interface ou assets dessas empresas.
+
+## Movimento ambiental e escala — 28/11/2026
+
+A referência pública https://brenoweb.com.br/ e o componente original https://github.com/Breno-401/breno-web/blob/main/src/components/AmbientParticleLayer.tsx foram conferidos. A camada global Prisma mantém o renderer Particles da biblioteca e reutiliza `createStar`/`getStarVisual` do modelo BrenoWeb já incorporado: profundidade, tamanhos e cintilação. O deslocamento quase imóvel foi substituído por expansão com rotação suave, solicitada pelo usuário, em `ambient-particle-motion.ts`. Não se afirma cópia idêntica do deslocamento vertical original. Limites: 260/182/130 estrelas, 30fps e DPR1,5, pausa por visibilidade e movimento reduzido e atenuação perto do conteúdo.
+
+O símbolo do hero usa enquadramento 1,12, incluindo fallback estático. A escala é passada ao renderer antes da projeção, mantendo coordenadas de interação corretas; nenhuma transformação CSS altera os eventos. A formação do CTA mantém escala1. Física, densidade, repulsão e reconstrução de `connectaParticleModel.ts` permanecem byte a byte intactas no blob acima.
+
+Verificação: lint, tipos, 20 testes e build; navegador nos dois temas e em 1440/1000/390px, sem overflow ou erros de console observados. Testes novos verificam expansão, profundidade, equivalência temporal 30/60fps e retomada sem saltos. Não houve captura pela engine Impeccable, medição de FPS em aparelho físico ou nova auditoria extensa.

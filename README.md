@@ -35,6 +35,6 @@ Navbar, temas, marca, tipografia e componentes BrenoWeb preservados. Pote fornec
 
 ## Verificação e autoria
 
-Lint, TypeScript, 17 testes e build aprovados. Navegador nos dois temas e larguras 1440, 1000, 390 e 319 px. Menu, situações, modos, cálculos, comparação e imagens conferidos. Sem overflow horizontal ou erros de console observados. Emulação não substitui aparelho físico ou auditoria integral.
+Lint, TypeScript, 20 testes e build aprovados. Navegador nos dois temas e larguras 1440, 1000, 390 e 319 px. Menu, situações, modos, cálculos, comparação e imagens conferidos. Refinamento posterior: símbolo do hero 12% maior e estrelas globais com expansão, órbita e cintilação, conferidas em 1440/1000/390px. Sem overflow horizontal ou erros de console observados. Emulação não substitui aparelho físico ou auditoria integral.
 
 Commits: `Breno-401 <brenin401@gmail.com>`. IA em `CODEX_ASSISTANCE.md`; autoria e publicação autorizada em `docs/authorship-correction.md`. Entrega em `docs/oportunidades-suplementos.md`.
