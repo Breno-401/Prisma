@@ -1,11 +1,11 @@
 // Fixed, explicitly illustrative example supplied in the product brief.
 // This is not a pricing engine, market quotation, or demand forecast.
 export const pricingExample = {
-  product: 'Whey Protein 900g',
-  acquisitionCost: 80,
+  product: 'Blusa feminina',
+  acquisitionCost: 60,
   variableRate: 0.08,
-  currentPrice: 129.9,
-  comparisonPrice: 99.9,
+  currentPrice: 120,
+  comparisonPrice: 84,
 } as const;
 
 export function getIllustrativeComparison() {

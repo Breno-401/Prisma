@@ -43,3 +43,7 @@ export function comparePrices(input: PricingInputs) {
     additionalUnits: requiredUnits === null ? null : Math.max(0, requiredUnits - input.monthlyUnits),
   } as const;
 }
+
+export function promotionalPrice(price: number, discount: number) {
+  return Number.isFinite(price) && price >= 0 && Number.isFinite(discount) && discount >= 0 && discount <= 100 ? Math.round((price * (1 - discount / 100) + Number.EPSILON) * 100) / 100 : NaN;
+}
