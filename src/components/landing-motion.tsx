@@ -7,6 +7,10 @@ type Entrance = { selector: string; distance: number; duration: number; stagger?
 // Timing follows the library's Reveal/RevealGroup. This landing-only controller
 // leaves the initial DOM visible and never changes the shared component.
 const entrances: Entrance[] = [
+  { selector: '.roi-composition >div:first-child >h2', distance: 24, duration: 640 },
+  { selector: '.roi-composition >div:first-child >div >p', distance: 18, duration: 600, delay: 80 },
+  { selector: '.roi-controls', distance: 18, duration: 620 },
+  { selector: '.roi-statement', distance: 24, duration: 680 },
   { selector: '.tax-section-heading >h2,.diagnosis-intro >h2,.monitor-layout >div:first-child >h2,.supplier-meaning >h2,.retail-scope h2,.journey-moment h2,.discovery-market >h3', distance: 24, duration: 640 },
   { selector: '.tax-section-heading >p,.diagnosis-intro >p,.monitor-layout >div:first-child >p,.supplier-meaning >p,.retail-scope p,.discovery-market >p', distance: 18, duration: 600, delay: 80 },
   { selector: '.invoice-workspace,.monitor-preview', distance: 24, duration: 680 },
@@ -46,8 +50,9 @@ export function LandingMotion({ children }: { children: ReactNode }) {
       const compact = window.innerWidth < 768 || constrained;
       const travel = compact ? Math.min(distance,16) : distance;
       const finalBarTransform = bar ? getComputedStyle(element).transform : 'none';
+      const barStart = bar ? (element as HTMLElement).style?.getPropertyValue('--roi-start') : '';
       const keyframes: Keyframe[] = bar
-        ? [{ transform: 'scaleX(.08)', opacity: .4 }, { transform: finalBarTransform === 'none' ? 'scaleX(1)' : finalBarTransform, opacity: 1 }]
+        ? [{ transform: barStart ? `translateX(${barStart}) scaleX(0)` : 'scaleX(.08)', opacity: .4 }, { transform: finalBarTransform === 'none' ? 'scaleX(1)' : finalBarTransform, opacity: 1 }]
         : [{ transform: `translate3d(0,${travel}px,0)`, opacity: feedback ? 1 : .18 }, { transform: 'translate3d(0,0,0)', opacity: 1 }];
       const animation = element.animate(keyframes, {
         duration: compact ? Math.min(duration,600) : duration,

@@ -8,7 +8,7 @@ const source = ts.transpileModule(readFileSync(new URL('../src/components/landin
   compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.React,jsxFactory:'createElement'},
 }).outputText;
 
-function mount(reduce=false) {
+function mount(reduce=false,roiStart='') {
   const effects=[],animations=[],observed=[],preferences=new Map();
   let callback,options;
   function target(kind) { return { kind,parentElement:null,contains:()=>false,matches:selector=>kind==='track'&&selector.includes('track'),
@@ -17,6 +17,7 @@ function mount(reduce=false) {
       animations.push(animation); return animation;
     } }; }
   const heading=target('heading'),bar=target('bar'),track=target('track');
+  bar.style={getPropertyValue:()=>roiStart};
   track.querySelectorAll=()=>[bar];
   const surface={dataset:{},style:{setProperty(){},removeProperty(){}},addEventListener(){},removeEventListener(){},
     querySelector:()=>null,querySelectorAll:selector=>selector.includes('tax-section-heading')?[heading]:selector==='.composition-track,.supplier-cost-track'?[track]:[]};
@@ -47,4 +48,12 @@ test('crescimento da barra preserva a proporção calculada e movimento reduzido
   const ui=mount();ui.enter(ui.track);
   assert.equal(ui.animations[0].frames.at(-1).transform,'matrix(0.8, 0, 0, 1, 0, 0)');ui.cleanup();
   const reduced=mount(true);reduced.enter();assert.equal(reduced.animations.length,0);reduced.cleanup();
+});
+
+test('barra de retorno mantém o deslocamento da parcela desde o primeiro frame',()=>{
+  const ui=mount(false,'12.475%');ui.enter(ui.track);
+  assert.equal(ui.animations[0].frames[0].transform,'translateX(12.475%) scaleX(0)');
+  assert.equal(ui.animations[0].frames.at(-1).transform,'matrix(0.8, 0, 0, 1, 0, 0)');ui.cleanup();
+  const reduced=mount(true,'12.475%');reduced.enter(reduced.track);
+  assert.equal(reduced.animations.length,0);reduced.cleanup();
 });

@@ -1,5 +1,7 @@
 // Copy used only by the public landing demonstrations.
+import { roiTranslations } from './roi-translations.ts';
 export const discoveryTranslations: Record<string, readonly [string, string]> = {
+  ...roiTranslations,
   "Simples tradicional": [
     "Standard Simples",
     "Simples tradicional"
