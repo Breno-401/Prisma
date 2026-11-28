@@ -1,0 +1,29 @@
+.plans-section { background: var(--surface); }
+.plan-comparison { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--line); }
+.plan-comparison article { display: flex; flex-direction: column; align-items: start; padding: 34px 40px 34px 0; }
+.plan-comparison article+article { border-left: 1px solid var(--line); padding-left: 40px; padding-right: 0; }
+.plan-comparison h3 { font-size: 25px; font-weight: 650; letter-spacing: -.03em; }
+.plan-comparison article >p { color: var(--muted); font-size: 14px; line-height: 1.8; margin-block: 16px; max-width: 400px; }
+.plan-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-block: 10px 20px; }
+.plan-price strong { font-size: 39px; font-weight: 650; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.plan-price span { color: var(--muted); font-size: 12px; }
+.plan-comparison ul { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 14px; }
+.plan-comparison li { display: flex; align-items: start; gap: 12px; font-size: 14px; line-height: 1.6; }
+.plan-comparison li svg { flex: none; color: var(--accent); margin-top: 3px; }
+.plan-comparison .button { margin-top: auto; }
+.retail-scope h2 { max-width: 850px; margin-bottom: 24px; }
+.retail-scope ul { display: flex; gap: 22px 34px; flex-wrap: wrap; list-style: none; padding: 28px 0 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.retail-scope li { font-size: 17px; line-height: 1.6; color: var(--accent); }
+.faq-surface { background: var(--surface); }
+.prisma-faq { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; }
+.prisma-faq h2 { font-size: clamp(30px,3.2vw,44px); font-weight: 600; line-height: 1.18; letter-spacing: -.035em; }
+.prisma-faq details { border-bottom: 1px solid var(--line); padding-block: 8px 20px; }
+.prisma-faq summary { font-size: 15px; line-height: 1.7; min-height: 44px; padding-block: 10px; font-weight: 600; }
+.prisma-faq details p { color: var(--muted); font-size: 14px; line-height: 1.9; }
+@media(max-width:760px) {
+  .plan-comparison { grid-template-columns: 1fr; }
+  .plan-comparison article { padding: 28px 0; }
+  .plan-comparison article+article { border-left: 0; border-top: 1px solid var(--line); padding: 28px 0; }
+  .plan-price strong { font-size: 34px; }
+  .retail-scope ul { gap: 14px 24px; }
+}
