@@ -8,12 +8,11 @@ export function Navigation() {
     className="prisma-nav"
     brand={{ href: '#inicio', ariaLabel: 'Prisma — início', content: <Brand/> }}
     navItems={[
-      { label: 'Início', href: '#inicio' },
-      { label: 'Como funciona', href: '#como-funciona' },
-      { label: 'Benefícios', href: '#beneficios' },
-      { label: 'Para quem', href: '#para-quem' },
+      { label: 'A Prisma', href: '#inicio' },
+      { label: 'Demonstração', href: '#demonstracao' },
+      { label: 'Para sua loja', href: '#para-sua-loja' },
     ]}
-    primaryAction={{ label: 'Começar', href: '#demonstracao' }}
+    primaryAction={{ label: 'Analisar preços', href: '#analise' }}
     theme={{ enabled: true, storageKey: 'prisma-theme' }}
     skipLinkHref="#main-content"
   />;
