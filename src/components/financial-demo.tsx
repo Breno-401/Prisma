@@ -4,13 +4,15 @@ import { useLocale } from './locale-provider';
 
 import { ProductMockup } from './product-mockup';
 import { Reveal } from './vendor/animations/reveal/Reveal';
+import { PricingLab } from './tax-product-sections';
 
 export function FinancialDemo() {
   const { t } = useLocale();
   return <section id="demonstracao" className="section-pad demo-section" aria-labelledby="demo-title">
     <div className="container">
-      <Reveal variant="rise" distance={16}><div className="diagnosis-intro"><h2 id="demo-title">{t("Vale a pena baixar seu preço para ")}<span>{t("acompanhar a concorrência?")}</span></h2><p>{t("Explore preços, compras e descontos. Veja o impacto de cada hipótese no resultado da sua loja.")}</p></div></Reveal>
-      <ProductMockup/>
+      <Reveal variant="rise" distance={16}><div className="diagnosis-intro"><h2 id="demo-title">{t('Entenda quanto cobrar.')}<br/><span>{t('E por quê.')}</span></h2><p>{t('Compare preço mínimo, preço-alvo e uma referência de mercado. Ajuste custos e despesas para entender cada resultado.')}</p></div></Reveal>
+      <PricingLab/>
+      <details className="advanced-pricing"><summary>{t('Explorar concorrência, compras e descontos')}</summary><ProductMockup id="comparacao-avancada"/></details>
     </div>
   </section>;
 }

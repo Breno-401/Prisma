@@ -19,11 +19,11 @@ export function Hero() {
       contentClassName="hero-copy"
       mediaClassName="hero-symbol"
       family="split-media"
-      eyebrow={<span className="hero-eyebrow">{t("INTELIGÊNCIA DE PRECIFICAÇÃO PARA LOJAS DE SUPLEMENTOS")}</span>}
-      title={<>{t("Quanto dinheiro sua loja está ")}<span>{t("deixando na mesa?")}</span></>}
-      description={<p className="hero-description">{t("Descubra oportunidades escondidas nos seus preços, produtos e fornecedores. Tome decisões que fazem cada venda valer mais.")}</p>}
-      actions={<><ButtonLink href="#analise">{t("Descobrir minhas oportunidades")}</ButtonLink><ButtonLink href="#demonstracao" variant="secondary"><Play size={14} aria-hidden="true"/>{t("Ver demonstração")}</ButtonLink></>}
-      proof={<p className="hero-product-status">{t("Lojas independentes de suplementos · Grande Vitória.")}<br/>{t("Plataforma em desenvolvimento.")}</p>}
+      eyebrow={<span className="hero-eyebrow">{t("INTELIGÊNCIA TRIBUTÁRIA E PRECIFICAÇÃO PARA O VAREJO")}</span>}
+      title={<>{t("Os impostos mudam. ")}<span>{t("Sua rentabilidade não precisa diminuir.")}</span></>}
+      description={<p className="hero-description">{t("Transforme suas notas fiscais em inteligência de precificação. Entenda seus custos, avalie o impacto da Reforma Tributária e tome decisões comerciais com mais segurança.")}</p>}
+      actions={<><ButtonLink href="#prisma">{t("Analisar minhas notas fiscais")}</ButtonLink><ButtonLink href="#como-funciona" variant="secondary"><Play size={14} aria-hidden="true"/>{t("Entender como funciona")}</ButtonLink></>}
+      proof={<p className="hero-product-status">{t("Micro e pequenos varejistas brasileiros.")}<br/>{t("Plataforma em desenvolvimento.")}</p>}
       media={<PrismaParticles/>}
       scrollCue={<HeroScroll/>}
     />

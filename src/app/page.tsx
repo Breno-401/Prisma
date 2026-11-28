@@ -3,15 +3,14 @@ import { Navigation } from '@/components/navigation';
 import { Hero } from '@/components/hero';
 import { FinancialDemo } from '@/components/financial-demo';
 import { TaxSection } from '@/components/tax-section';
-import { SupplementValue } from '@/components/supplement-value';
-import { StoreSituations } from '@/components/store-situations';
 import { HowItWorks } from '@/components/how-it-works';
-import { Mechanism } from '@/components/mechanism';
+import { ReformTimeline, InvoiceExperience, OpportunityMonitor } from '@/components/tax-product-sections';
 import { FinalCTA } from '@/components/final-cta';
 import { Footer } from '@/components/footer';
 
 import './art-direction.css';
+import './tax-product.css';
 
 export default function Home() {
-  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><StoreSituations/><FinancialDemo/><Mechanism/><TaxSection/><div className="specialization-moment"><SupplementValue/><HowItWorks/></div><FinalCTA/></main><Footer/></>;
+  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><FinancialDemo/><OpportunityMonitor/><HowItWorks/><FinalCTA/></main><Footer/></>;
 }

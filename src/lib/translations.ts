@@ -1,5 +1,8 @@
+import { taxTranslations } from './tax-translations.ts';
+
 // Portuguese is the canonical product copy; entries are English and Spanish.
 export const translations: Record<string, readonly [string, string]> = {
+  ...taxTranslations,
   'Idioma': ['Language', 'Idioma'],
   'Mudar para o tema claro': ['Switch to light theme', 'Cambiar al tema claro'],
   'Mudar para o tema escuro': ['Switch to dark theme', 'Cambiar al tema oscuro'],

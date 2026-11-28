@@ -1,0 +1,91 @@
+.tax-section-heading { display: grid; grid-template-columns: 1.15fr .85fr; gap: 70px; align-items: end; margin-bottom: 38px; }
+.tax-section-heading h2,.monitor-layout h2,.retail-scope h2 { font-size: clamp(32px,3.4vw,49px); font-weight: 600; line-height: 1.14; letter-spacing: -.04em; }
+.tax-section-heading p,.monitor-layout >div >p,.retail-scope p { color: var(--muted); font-size: 15px; line-height: 1.85; max-width: 65ch; }
+.reform-section { background: var(--surface); }
+.reform-timeline { gap: 0; }
+.reform-timeline >header { display: none; }
+.reform-timeline ol { grid-template-columns: repeat(4,minmax(0,1fr)) !important; gap: 0 !important; }
+.reform-timeline li { padding: 0 !important; }
+.reform-timeline h3 { font-size: inherit; }
+.reform-timeline button { width: 100%; min-height: 110px; padding: 20px 12px 20px 0; display: grid; align-content: start; gap: 12px; border: 0; border-top: 2px solid var(--line); background: transparent; color: var(--muted); text-align: left; }
+.reform-timeline button strong { font-size: clamp(22px,2.4vw,33px); font-weight: 650; font-variant-numeric: tabular-nums; }
+.reform-timeline button span { font-size: 13px; line-height: 1.5; }
+.reform-timeline button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
+.reform-detail { display: flex; align-items: baseline; justify-content: space-between; gap: 30px; border-top: 1px solid var(--line); padding-top: 24px; }
+.reform-detail p { font-size: 15px; line-height: 1.8; }
+.reform-detail a,.fiscal-source { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 1.8; color: var(--accent); }
+.invoice-section { background: var(--paper); }
+.invoice-workspace { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); }
+.workspace-toolbar,.monitor-preview header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 26px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.workspace-toolbar >span:first-child,.monitor-preview header >span:first-child { display: inline-flex; gap: 9px; align-items: center; color: var(--ink); font-weight: 700; }
+.invoice-steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid var(--line); }
+.invoice-steps button { display: flex; align-items: center; gap: 10px; padding: 20px; border: 0; background: transparent; color: var(--muted); text-align: left; font-size: 13px; min-height: 64px; line-height: 1.5; }
+.invoice-steps button span { color: var(--accent); font-size: 11px; font-variant-numeric: tabular-nums; }
+.invoice-steps button[aria-pressed='true'] { background: var(--soft); color: var(--ink); font-weight: 650; }
+.invoice-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 44px; padding: 32px; align-items: start; }
+.invoice-document,.invoice-insight { min-width: 0; }
+.invoice-document { padding: 24px; background: var(--navy); color: var(--ice); border-radius: 9px; }
+.invoice-document >div { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.invoice-document pre { overflow: auto; margin: 28px 0 20px; font-family: ui-monospace,monospace; font-size: 12px; line-height: 2; }
+.invoice-document p { color: #a5b9d8; font-size: 11px; line-height: 1.8; }
+.invoice-insight h3 { font-size: 23px; font-weight: 600; line-height: 1.35; letter-spacing: -.025em; margin-bottom: 20px; }
+.invoice-insight >p,.monitor-preview >p { margin-top: 20px; font-size: 13px; line-height: 1.85; color: var(--muted); }
+.data-ledger { margin: 0; }
+.data-ledger >div { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-block: 12px; border-bottom: 1px solid var(--line); align-items: baseline; font-size: 13px; line-height: 1.6; }
+.data-ledger dt { color: var(--muted); }
+.data-ledger dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.financial-ledger dd { font-size: 22px; color: var(--accent); }
+.inline-action { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 20px; padding: 0; border: 0; background: transparent; color: var(--accent); font-size: 13px; font-weight: 650; }
+.invoice-flow { margin-inline: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.invoice-flow summary,.advanced-pricing >summary { cursor: pointer; padding-block: 14px; min-height: 44px; font-size: 13px; color: var(--accent); }
+.invoice-flow .tax-flow { margin-top: 14px; }
+.invoice-flow .tax-flow-figure { max-width: 820px; margin-inline: auto; }
+.invoice-flow .flow-node,.invoice-flow .flow-core { color: #f2f7ff; }
+.invoice-flow figcaption { color: var(--muted); }
+.workspace-note { padding: 22px 32px; color: var(--muted); font-size: 11px; line-height: 1.9; }
+.supplier-meaning h2 { max-width: 520px; font-size: clamp(32px,3.4vw,46px); font-weight: 600; line-height: 1.15; letter-spacing: -.04em; }
+.fiscal-source { color: #a5d8ff; margin-top: 12px; }
+.supplier-settings select { max-width: 100%; }
+.pricing-lab { scroll-margin-top: 110px; }
+.pricing-inputs { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px; margin-bottom: 38px; }
+.pricing-inputs label { display: grid; align-content: space-between; gap: 16px; min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.pricing-inputs input { width: 100%; min-width: 0; min-height: 48px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 25px; font-weight: 650; padding-block: 6px; }
+.price-references { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 30px; padding-block: 28px; border-block: 1px solid var(--line); }
+.price-references >div { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.price-references >div >span { font-size: 13px; color: var(--muted); }
+.price-references strong { font-size: clamp(24px,3vw,39px); font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.price-references >div:nth-child(2) strong { color: var(--accent); }
+.price-references p { font-size: 12px; color: var(--muted); line-height: 1.7; }
+.reference-contribution { display: grid; grid-template-columns: 1fr auto; gap: 18px; padding-block: 30px; font-size: 14px; }
+.reference-contribution strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+.reference-track { grid-column: 1/-1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.reference-track span { display: block; height: 100%; background: var(--blue); transition: width .25s ease; }
+.advanced-pricing { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 12px; }
+.advanced-pricing >summary { margin-bottom: 22px; }
+.monitor-section { background: var(--paper); }
+.monitor-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.monitor-layout h2 { margin-bottom: 25px; }
+.monitor-preview { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 26px; }
+.monitor-preview header { padding: 0 0 20px; flex-wrap: wrap; }
+.monitor-preview h3 { margin-block: 24px; font-size: 20px; font-weight: 600; line-height: 1.5; letter-spacing: -.02em; }
+@media(max-width:760px) {
+  .tax-section-heading,.monitor-layout,.prisma-faq { grid-template-columns: 1fr; gap: 26px; }
+  .tax-section-heading h2,.monitor-layout h2,.retail-scope h2 { font-size: 34px; }
+  .reform-timeline ol { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  .reform-detail { display: grid; gap: 14px; }
+  .workspace-toolbar { padding: 16px; font-size: 11px; }
+  .invoice-layout { grid-template-columns: 1fr; padding: 20px; gap: 28px; }
+  .invoice-steps button { display: grid; align-content: start; gap: 5px; padding: 14px 8px; font-size: 11px; }
+  .invoice-document { padding: 18px; }
+  .invoice-document pre { font-size: 11px; }
+  .invoice-flow { margin-inline: 20px; }
+  .workspace-note { padding: 20px; }
+  .pricing-inputs { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+  .pricing-inputs label:last-child { grid-column: 1/-1; }
+  .price-references { grid-template-columns: 1fr; gap: 24px; }
+  .price-references >div { grid-template-columns: 1fr 1fr; align-items: baseline; gap: 10px; }
+  .price-references strong { text-align: right; font-size: 28px; }
+  .price-references p { grid-column: 1/-1; }
+  .monitor-preview { padding: 20px; }
+}
+@media(prefers-reduced-motion:reduce) { .reference-track span { transition: none; } }

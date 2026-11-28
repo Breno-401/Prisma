@@ -13,9 +13,9 @@ export function FinalCTA() {
     id="comecar"
     className="prisma-final-cta"
     pattern="split"
-    title={t("Enxergue além do preço.")}
-    description={<p>{t("Descubra oportunidades que os números da sua loja podem estar escondendo.")}</p>}
-    actions={<div><ButtonLink href="#analise" variant="light">{t("Começar meu diagnóstico")}</ButtonLink><p className="cta-note">{t("Explore o diagnóstico ilustrativo.")}</p></div>}
+    title={t("O futuro do varejo exige mais do que bons preços.")}
+    description={<p>{t("Entenda seus impostos, conheça seus custos e descubra novas oportunidades para sua empresa.")}</p>}
+    actions={<div><ButtonLink href="#analise" variant="light">{t("Começar meu diagnóstico")}</ButtonLink><p className="cta-note">{t("PRISMA | Enxergue além do preço.")}</p></div>}
     media={<PrismaParticles variant="convergence"/>}
   /></div></div>;
 }

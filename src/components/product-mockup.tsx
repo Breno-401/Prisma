@@ -12,7 +12,7 @@ import './product-mockup.css';
 const initial = { comparisonCost: "80.00", currentPrice: defaultPricingInputs.currentPrice.toFixed(2), comparisonPrice: defaultPricingInputs.comparisonPrice.toFixed(2), acquisitionCost: defaultPricingInputs.acquisitionCost.toFixed(2), variableRate: String(defaultPricingInputs.variableRate * 100), monthlyUnits: String(defaultPricingInputs.monthlyUnits) };
 const numeric = (value: string) => value.trim() === '' ? NaN : Number(value);
 
-export function ProductMockup() {
+export function ProductMockup({ id = 'analise' }: { id?: string }) {
   const { t, money, units, localeTag } = useLocale();
   const [fields, setFields] = useState(initial);
   const update = (field: keyof typeof initial, value: string) => setFields(previous => ({ ...previous, [field]: value }));
@@ -35,7 +35,7 @@ export function ProductMockup() {
   const result = comparePrices(input);
   const field = (key: keyof typeof initial, label: string, percent = false) => <label className="simulator-field" htmlFor={`pricing-${key}`}><span>{t(label)}</span><div><span aria-hidden="true">{key === 'monthlyUnits' ? '' : percent ? '%' : 'R$'}</span><input id={`pricing-${key}`} type="number" inputMode={key === 'monthlyUnits' ? 'numeric' : 'decimal'} min="0" max={percent ? '100' : '1000000'} step={key === 'monthlyUnits' ? '1' : '0.01'} value={fields[key]} onChange={event => update(key, event.target.value)} onBlur={() => { const value = numeric(fields[key]); if (!percent && key !== 'monthlyUnits' && Number.isFinite(value) && value >= 0 && value <= 1000000) update(key, value.toFixed(2)); }} aria-invalid={fields[key] === '' || !Number.isFinite(numeric(fields[key])) || numeric(fields[key]) < 0 || numeric(fields[key]) > (percent ? 100 : 1000000) || (key === 'monthlyUnits' && !Number.isInteger(numeric(fields[key])))} aria-describedby={!result.valid ? 'pricing-error' : undefined}/></div></label>;
 
-  return <article className="product-window" id="analise" aria-label={t("Diagnóstico ilustrativo de oportunidades econômicas")} tabIndex={-1} data-particle-quiet>
+  return <article className="product-window" id={id} aria-label={t("Diagnóstico ilustrativo de oportunidades econômicas")} tabIndex={-1} data-particle-quiet>
     <div className="product-chrome"><span className="product-app-name"><PrismaMark/>PRISMA <span>{t("Diagnóstico")}</span></span><span className="simulation-label">{t("Simulação ilustrativa")}</span></div>
     <div className="product-body">
       <header className="product-heading"><Image className="product-photo" src="/whey-protein.webp" width={240} height={346} alt={t("Pote ilustrativo de whey protein")} unoptimized/><div><h3>{t("Whey Protein 900g")}</h3><p className="product-assumptions">{t("Compra: ")}<strong>{Number.isFinite(input.acquisitionCost) ? money(input.acquisitionCost) : '—'}</strong><span> · </span>{t("Taxas: ")}<strong>{Number.isFinite(input.variableRate) ? `${(input.variableRate * 100).toLocaleString(localeTag)}%` : '—'}</strong></p></div></header>

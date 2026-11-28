@@ -13,7 +13,7 @@ export function Navigation() {
     className="prisma-nav"
     brand={{ href: '#inicio', ariaLabel: t("Prisma — início"), content: <Brand/> }}
     navItems={[
-      { label: t("Demonstração"), href: '#demonstracao' },
+      { label: t("Do XML ao preço"), href: '#prisma' },
       { label: t("Reforma 2027"), href: '#reforma' },
       { label: t("Como funciona"), href: '#como-funciona' },
     ]}
