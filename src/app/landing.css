@@ -212,12 +212,14 @@
   .prisma-process h3 { font-size: 21px; }
   .difference-section h2 { font-size: 34px; }
   .difference-section h2 >span { font-size: 22px; line-height: 1.4; }
-  .dimension-flow { margin-top: 42px; }
-  .dimension-flow li { font-size: 11px; gap: 5px; }
-  .dimension-flow li >span { font-size: 9px; }
-  .dimension-flow ul { gap: 5px; }
-  .dimension-flow >svg { height: 100px; }
-  .dimension-mark { width: 56px; margin-top: -24px; }
+  .dimension-flow { display: grid; grid-template-columns: minmax(0,1fr) 56px; align-items: center; gap: 32px; margin-top: 42px; }
+  .dimension-flow ul { grid-template-columns: 1fr; gap: 22px; padding-right: 25px; border-right: 1px solid var(--line); text-align: left; }
+  .dimension-flow li { position: relative; font-size: 15px; gap: 3px; }
+  .dimension-flow li >span { font-size: 12px; }
+  .dimension-flow li::after { content: ''; position: absolute; right: -25px; top: 50%; width: 22px; height: 1px; background: var(--line); }
+  .dimension-flow >svg { display: none; }
+  .dimension-mark { width: 56px; margin: 0; }
+  .dimension-mark::before { content: ''; position: absolute; top: 50%; left: -32px; width: 32px; height: 1px; background: var(--line); }
   .prisma-final-cta { padding-block: 70px; }
   .prisma-final-cta h2 { font-size: 47px; }
   .prisma-final-cta p:not(.cta-note) { font-size: 16px; }
