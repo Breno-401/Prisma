@@ -4,6 +4,7 @@ import { useLocale } from './locale-provider';
 
 import { ProductMockup } from './product-mockup';
 import { PricingLab } from './pricing-lab';
+import './demonstration-discovery.css';
 
 export function FinancialDemo() {
   const { t } = useLocale();
@@ -11,7 +12,7 @@ export function FinancialDemo() {
     <div className="container">
       <div className="diagnosis-intro"><h2 id="demo-title">{t('Entenda quanto cobrar.')}<br/><span>{t('E por quê.')}</span></h2><p>{t('Compare preço mínimo, preço-alvo e uma referência de mercado. Ajuste custos e despesas para entender cada resultado.')}</p></div>
       <PricingLab/>
-      <details className="advanced-pricing"><summary>{t('Explorar concorrência, compras e descontos')}</summary><ProductMockup id="comparacao-avancada"/></details>
+      <div className="advanced-pricing discovery-market"><h3>{t('Uma compra, três decisões possíveis.')}</h3><p>{t('Compare outro preço, negocie a compra ou teste um desconto. Veja o efeito no que sobra por venda.')}</p><ProductMockup id="comparacao-avancada"/></div>
     </div>
   </section>;
 }

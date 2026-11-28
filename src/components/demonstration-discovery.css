@@ -1,0 +1,39 @@
+/* Scoped refinements of public demonstrations and proposed plans. */
+.prisma-landing .analysis-controls-heading { padding-top:24px; }
+.prisma-landing .analysis-controls-heading h3 { font-size:17px; font-weight:650; line-height:1.6; }
+.prisma-landing .analysis-controls-heading p { margin-top:6px; color:var(--muted); font-size:13px; line-height:1.8; }
+.prisma-landing .analysis-controls .pricing-primary { grid-template-columns:1fr 1fr; gap:26px; margin-bottom:16px; }
+.prisma-landing .analysis-secondary { border-top:1px solid var(--line); }
+.prisma-landing .analysis-secondary .pricing-inputs { grid-template-columns:repeat(3,minmax(0,1fr)); padding-bottom:24px; }
+.prisma-landing .analysis-controls .pricing-inputs input { transition:border-color 180ms var(--ease),background-color 180ms var(--ease); }
+.prisma-landing .analysis-controls .pricing-inputs input:focus { background:var(--soft); border-color:var(--accent); }
+.prisma-landing .analysis-results[data-result='loss'] .contribution-value >strong { color:#b13343; }
+[data-theme='dark'] .prisma-landing .analysis-results[data-result='loss'] .contribution-value >strong { color:#ff9fa9; }
+.prisma-landing .discovery-market { padding:0; border:0; margin-top:58px; }
+.prisma-landing .discovery-market >h3 { font-size:clamp(24px,2.8vw,34px); letter-spacing:-.035em; line-height:1.3; margin-bottom:13px; }
+.prisma-landing .discovery-market >p { max-width:65ch; font-size:15px; line-height:1.8; color:var(--muted); margin-bottom:25px; }
+.prisma-landing .invoice-guide { padding:16px 26px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--line); line-height:1.8; }
+.prisma-landing .invoice-steps button { transition:background-color 240ms var(--ease),color 240ms var(--ease); }
+.prisma-landing .invoice-insight { min-height:420px; }
+.prisma-landing .monitor-preview[data-changed='true'] { border-color:color-mix(in srgb,var(--accent) 40%,var(--line)); }
+.prisma-landing main .plan-core { width:100%; display:grid; gap:12px; padding:0; margin:0 0 22px; list-style:none; }
+.prisma-landing .plan-core li { display:flex; align-items:start; gap:10px; font-size:12px; line-height:1.7; }
+.prisma-landing .plan-core svg { color:var(--accent); flex:none; margin-top:2px; }
+.prisma-landing .plan-comparison article { transition:border-color 220ms var(--ease),box-shadow 220ms var(--ease); }
+.prisma-landing .plan-comparison article:focus-within { border-color:var(--accent); }
+.prisma-landing .button:active { filter:brightness(.93); }
+.prisma-landing .inline-action:active { opacity:.72; }
+.prisma-landing :is(.button,.inline-action):focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+@media(max-width:600px) {
+  .prisma-landing .product-analysis .target-reference strong { font-size:clamp(28px,10vw,42px); }
+  .prisma-landing .invoice-insight { min-height:530px; }
+  .prisma-landing .analysis-controls .pricing-primary { gap:18px; }
+  .prisma-landing .analysis-secondary .pricing-inputs { grid-template-columns:1fr; }
+  .prisma-landing .analysis-controls .pricing-primary label:last-child { grid-column:auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .prisma-landing :is(.invoice-steps button,.plan-comparison article,.analysis-controls .pricing-inputs input) { transition:none; }
+}
+@media(max-width:380px) {
+  .prisma-landing .analysis-controls .pricing-primary input { font-size:18px; padding-inline:6px; }
+}
