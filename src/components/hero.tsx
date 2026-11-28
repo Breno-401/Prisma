@@ -9,6 +9,7 @@ import { HeroScroll } from './hero-scroll';
 import { HeroComposition } from './vendor/composition/hero/HeroComposition';
 import { BackgroundSurface } from './vendor/foundations/backgrounds/BackgroundSurface';
 import '../app/landing.css';
+import './commercial-refinement.css';
 
 export function Hero() {
   const { t } = useLocale();
@@ -20,10 +21,10 @@ export function Hero() {
       mediaClassName="hero-symbol"
       family="split-media"
       eyebrow={<span className="hero-eyebrow">{t("INTELIGÊNCIA TRIBUTÁRIA E PRECIFICAÇÃO PARA O VAREJO")}</span>}
-      title={<>{t("Os impostos mudam. ")}<span>{t("Sua rentabilidade não precisa diminuir.")}</span></>}
-      description={<p className="hero-description">{t("Transforme suas notas fiscais em inteligência de precificação. Entenda seus custos, avalie o impacto da Reforma Tributária e tome decisões comerciais com mais segurança.")}</p>}
-      actions={<><ButtonLink href="#prisma">{t("Analisar minhas notas fiscais")}</ButtonLink><ButtonLink href="#como-funciona" variant="secondary"><Play size={14} aria-hidden="true"/>{t("Entender como funciona")}</ButtonLink></>}
-      proof={<p className="hero-product-status">{t("Micro e pequenos varejistas brasileiros.")}<br/>{t("Plataforma em desenvolvimento.")}</p>}
+      title={<>{t('Quanto dinheiro sua loja está ')}<span>{t('deixando na mesa?')}</span></>}
+      description={<div className="hero-message"><p className="hero-subtitle">{t('Sua nota fiscal sabe mais sobre seu negócio do que você imagina.')}</p><p className="hero-description">{t('Transforme custos, impostos e informações de mercado em decisões que podem melhorar a rentabilidade da sua empresa.')}</p></div>}
+      actions={<><ButtonLink href="#analise">{t('Descobrir minhas oportunidades')}</ButtonLink><ButtonLink href="#demonstracao" variant="secondary"><Play size={14} aria-hidden="true"/>{t('Ver demonstração')}</ButtonLink></>}
+      proof={<p className="hero-product-status"><strong>{t('Enxergue além do preço.')}</strong><br/>{t('Plataforma em desenvolvimento.')}</p>}
       media={<PrismaParticles/>}
       scrollCue={<HeroScroll/>}
     />

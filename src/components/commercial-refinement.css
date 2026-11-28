@@ -1,0 +1,7 @@
+.prisma-landing .hero-message { display:grid; gap:15px; max-width:510px; }
+.prisma-landing .hero-message .hero-subtitle { color:var(--ink); font-size:clamp(20px,1.8vw,25px); font-weight:550; line-height:1.45; letter-spacing:-.02em; }
+.prisma-landing .hero-message .hero-description { font-size:15px; line-height:1.8; }
+.prisma-landing .hero-product-status strong { font-weight:600; color:var(--ink); }
+.prisma-landing .journey-link { margin-top:25px; }
+.prisma-landing :is(#supplier-controls,#invoice-workspace,#reference-controls) { scroll-margin-top:110px; }
+@media(max-width:600px) { .prisma-landing .hero-message { gap:12px; } }

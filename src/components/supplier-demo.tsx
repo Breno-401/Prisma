@@ -16,10 +16,10 @@ export function SupplierDemo() {
     <div className="supplier-meaning">
       <h2 id="supplier-title">{t('O fornecedor mais barato nem sempre é o mais econômico.')}</h2>
       <p>{t('Compare a compra do mesmo produto. Créditos são hipóteses sujeitas à elegibilidade e ao aproveitamento integral.')}</p>
-      <a className="inline-action supplier-next" href="#analise">{t('Ver o impacto no preço')} <ArrowRight size={15} aria-hidden="true"/></a>
+      <a className="inline-action supplier-next" href="#supplier-controls">{t('Comparar minhas compras')} <ArrowRight size={15} aria-hidden="true"/></a>
     </div>
     <div className="supplier-interaction">
-      <div className="supplier-controls">
+      <div className="supplier-controls" id="supplier-controls">
         <p id="supplier-instruction">{t('Altere o regime tributário e veja como sua decisão de compra pode mudar.')}</p>
         <fieldset className="supplier-regimes" aria-describedby="supplier-instruction">
           <legend className="discovery-sr-only">{t('Cenário tributário')}</legend>

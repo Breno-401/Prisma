@@ -52,7 +52,7 @@ export function PricingLab() {
       {result.contribution<0&&<p className="pricing-error">{t('Nesta hipótese, os custos superam o preço de venda.')}</p>}
     </div> : <p role="alert" id="reference-error" className="pricing-error">{t('Informe valores válidos. A soma de despesas e tributos deve ser menor que 100%.')}</p>}
     <div className="analysis-controls">
-      <div className="analysis-controls-heading"><h3>{t('O que muda quando o custo ou o preço mudam?')}</h3><p>{t('Altere os valores e acompanhe quanto sobra em cada venda.')}</p></div>
+      <div className="analysis-controls-heading"><h3>{t('Simular meus preços')}</h3><p>{t('Altere os valores e acompanhe quanto sobra em cada venda.')}</p></div>
       <div className="pricing-inputs pricing-primary">{fields.filter(([key])=>key==='cost'||key==='price').map(renderField)}</div>
       <details className="analysis-secondary"><summary><SlidersHorizontal size={16} aria-hidden="true"/>{t('Taxas e contribuição desejada')}</summary><div className="pricing-inputs">{fields.filter(([key])=>key!=='cost'&&key!=='price').map(renderField)}</div></details>
       <button type="button" className="inline-action restore-example" onClick={()=>setValues(initial)}><RotateCcw size={15} aria-hidden="true"/>{t('Restaurar exemplo')}</button>

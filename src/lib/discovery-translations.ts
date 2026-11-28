@@ -1,7 +1,9 @@
+import { commercialRefinementTranslations } from './commercial-refinement-translations.ts';
 // Copy used only by the public landing demonstrations.
 import { roiTranslations } from './roi-translations.ts';
 export const discoveryTranslations: Record<string, readonly [string, string]> = {
   ...roiTranslations,
+  ...commercialRefinementTranslations,
   "Simples tradicional": [
     "Standard Simples",
     "Simples tradicional"
