@@ -13,11 +13,13 @@ export function Navigation() {
     className="prisma-nav"
     brand={{ href: '#inicio', ariaLabel: t("Prisma — início"), content: <Brand/> }}
     navItems={[
-      { label: t("Do XML ao preço"), href: '#prisma' },
-      { label: t("Reforma 2027"), href: '#reforma' },
+      { label: t('Início'), href: '#inicio' },
+      { label: t('Soluções'), href: '#prisma' },
       { label: t("Como funciona"), href: '#como-funciona' },
+      { label: t('Planos'), href: '#planos' },
+      { label: 'FAQ', href: '#faq' },
     ]}
-    primaryAction={{ label: t("Meu diagnóstico"), href: '#analise' }}
+    primaryAction={{ label: t('Começar'), href: '#analise' }}
     utilities={<LanguageSwitcher/>}
     theme={{ enabled: true, storageKey: 'prisma-theme', lightLabel: t("Mudar para o tema claro"), darkLabel: t("Mudar para o tema escuro") }}
     skipLinkHref="#main-content"

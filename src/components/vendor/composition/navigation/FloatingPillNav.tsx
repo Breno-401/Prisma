@@ -193,51 +193,40 @@ export function FloatingPillNav({
   }
 
   useEffect(() => {
-    setObservedActiveHref(null);
-    if (!trackActiveSections || typeof IntersectionObserver === 'undefined') return;
-
-    const targets = new Map<Element, string>();
-    for (const item of navItems) {
+    if (!trackActiveSections) return;
+    const targets = navItems.flatMap(item => {
       const id = getSamePageSectionId(item.href);
-      const target = id ? document.getElementById(id) : null;
-      if (target) targets.set(target, item.href);
+      const element = id ? document.getElementById(id) : null;
+      return element ? [{ element, href: item.href }] : [];
+    });
+    if (!targets.length) return;
+
+    let frame: number | null = null;
+    function measureActiveSection() {
+      frame = null;
+      // Follow the section at the navigation's reading line, including short
+      // sections and the gaps between links. No center-of-screen ratio bias.
+      const readingLine = Math.min(window.innerHeight * 0.35, 112);
+      let nextHref = targets[0].href;
+      for (const target of targets) {
+        if (target.element.getBoundingClientRect().top <= readingLine) nextHref = target.href;
+      }
+      setObservedActiveHref(current => current === nextHref ? current : nextHref);
     }
-    if (targets.size === 0) return;
-
-    const visibility = new Map<Element, number>();
-    targets.forEach((_href, target) => visibility.set(target, 0));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          visibility.set(entry.target, entry.isIntersecting ? entry.intersectionRatio : 0);
-        });
-
-        let nextHref: string | null = null;
-        let largestRatio = 0;
-        let nearestCenter = Number.POSITIVE_INFINITY;
-        const viewportCenter = window.innerHeight / 2;
-
-        visibility.forEach((ratio, target) => {
-          if (ratio <= 0) return;
-          const bounds = target.getBoundingClientRect();
-          const centerDistance = viewportCenter < bounds.top
-            ? bounds.top - viewportCenter
-            : viewportCenter > bounds.bottom ? viewportCenter - bounds.bottom : 0;
-
-          if (ratio > largestRatio || (ratio === largestRatio && centerDistance < nearestCenter)) {
-            largestRatio = ratio;
-            nearestCenter = centerDistance;
-            nextHref = targets.get(target) ?? null;
-          }
-        });
-
-        setObservedActiveHref((current) => current === nextHref ? current : nextHref);
-      },
-      { rootMargin: '-44% 0px -48% 0px', threshold: [0, 0.05, 0.12] },
-    );
-
-    targets.forEach((_href, target) => observer.observe(target));
-    return () => observer.disconnect();
+    function scheduleMeasure() {
+      if (frame === null) frame = window.requestAnimationFrame(measureActiveSection);
+    }
+    scheduleMeasure();
+    window.addEventListener('scroll', scheduleMeasure, { passive: true });
+    window.addEventListener('resize', scheduleMeasure);
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scheduleMeasure) : null;
+    resize?.observe(document.body);
+    return () => {
+      window.removeEventListener('scroll', scheduleMeasure);
+      window.removeEventListener('resize', scheduleMeasure);
+      resize?.disconnect();
+      if (frame !== null) window.cancelAnimationFrame(frame);
+    };
   }, [navigationHrefs, trackActiveSections]);
 
   useEffect(() => {
