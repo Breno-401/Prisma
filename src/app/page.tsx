@@ -6,7 +6,8 @@ import { SectionTransition } from '@/components/vendor/foundations/transitions/S
 import { SupplierDemo } from '@/components/supplier-demo';
 import { InvisibleLoss } from '@/components/invisible-loss';
 import { SupplementValue } from '@/components/supplement-value';
+import { HowItWorks } from '@/components/how-it-works';
 
 export default function Home() {
-  return <><Navigation/><main id="main-content"><Hero/><FinancialDemo/><SectionTransition mode="soft-fade" height="48px" className="tax-chapter-transition"/><TaxSection/><SupplierDemo/><InvisibleLoss/><SupplementValue/></main></>;
+  return <><Navigation/><main id="main-content"><Hero/><FinancialDemo/><SectionTransition mode="soft-fade" height="48px" className="tax-chapter-transition"/><TaxSection/><SupplierDemo/><InvisibleLoss/><SupplementValue/><HowItWorks/></main></>;
 }
