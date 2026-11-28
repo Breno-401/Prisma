@@ -12,5 +12,5 @@ import { Footer } from '@/components/footer';
 import './art-direction.css';
 
 export default function Home() {
-  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><Mechanism/><TaxSection/><SupplementValue/><HowItWorks/><FinalCTA/></main><Footer/></>;
+  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><Mechanism/><TaxSection/><div className="specialization-moment"><SupplementValue/><HowItWorks/></div><FinalCTA/></main><Footer/></>;
 }
