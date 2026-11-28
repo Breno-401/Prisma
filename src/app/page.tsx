@@ -1,3 +1,4 @@
+import { AmbientParticles } from '@/components/ambient-particles';
 import { Navigation } from '@/components/navigation';
 import { Hero } from '@/components/hero';
 import { FinancialDemo } from '@/components/financial-demo';
@@ -12,5 +13,5 @@ import { FinalCTA } from '@/components/final-cta';
 import { Footer } from '@/components/footer';
 
 export default function Home() {
-  return <><Navigation/><main id="main-content"><Hero/><FinancialDemo/><SectionTransition mode="soft-fade" height="48px" className="tax-chapter-transition"/><TaxSection/><SupplierDemo/><InvisibleLoss/><SupplementValue/><HowItWorks/><Difference/><FinalCTA/></main><Footer/></>;
+  return <><AmbientParticles/><Navigation/><main id="main-content"><Hero/><FinancialDemo/><SectionTransition mode="soft-fade" height="48px" className="tax-chapter-transition"/><TaxSection/><SupplierDemo/><InvisibleLoss/><SupplementValue/><HowItWorks/><Difference/><FinalCTA/></main><Footer/></>;
 }
