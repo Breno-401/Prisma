@@ -19,5 +19,5 @@ export function PrismaMark({ className = '' }: { className?: string }) {
 }
 
 export function Brand({ signature = false }: { signature?: boolean }) {
-  return <span className="brand"><PrismaMark/><span className="brand-text"><span className="wordmark">PRISM<span className="wordmark-a">Λ<span/></span></span>{signature && <span className="brand-signature">inteligência de precificação</span>}</span></span>;
+  return <span className="brand"><PrismaMark/><span className="brand-text"><span className="wordmark">PRISMA</span>{signature && <span className="brand-signature">inteligência de precificação</span>}</span></span>;
 }

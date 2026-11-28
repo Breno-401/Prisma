@@ -71,8 +71,6 @@ svg { display: block; }
 .brand > svg { width: 42px; height: 38px; }
 .brand-text { display: grid; }
 .wordmark { font-weight: 850; font-size: 29px; letter-spacing: -.035em; line-height: 1.1; }
-.wordmark-a { position: relative; }
-.wordmark-a > span { position: absolute; bottom: 4px; left: 7px; width: 7px; height: 7px; background: var(--blue); clip-path: polygon(50% 0,100% 100%,0 100%); }
 .brand-signature { font-size: 10px; letter-spacing: .02em; margin-top: 4px; }
 .button { min-height: 52px; display: inline-flex; justify-content: center; align-items: center; gap: 12px; border: 1px solid transparent; border-radius: 6px; padding: 15px 24px; font-size: 14px; font-weight: 700; text-decoration: none; transition: background .25s var(--ease), transform .25s var(--ease); }
 .button-primary { background: var(--blue); color: white; }
