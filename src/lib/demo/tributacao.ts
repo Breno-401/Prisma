@@ -2,7 +2,7 @@
 
 import type { DadosLoja } from '@/tributacao/simulador';
 import type { NotaCompra, ProdutoLoja } from '@/tributacao/notas';
-import { custoItem, type EstadoDemo } from './motor';
+import { custoItem, type EstadoDemo } from './motor.ts';
 
 export function dadosLojaParaConsulta(estado: EstadoDemo): DadosLoja {
   const produtos = new Map(estado.produtos.map((p) => [p.id, p]));
@@ -11,6 +11,7 @@ export function dadosLojaParaConsulta(estado: EstadoDemo): DadosLoja {
     return {
       id: nota.id,
       emitidaEm: nota.emitidaEm,
+      aliquotaCreditoCbsSimples: nota.aliquotaCreditoCbsSimples,
       fornecedor: { id: nota.fornecedorId, nome: f?.nomeFantasia ?? 'Fornecedor não identificado', simples: f?.crt === 1 },
       itens: nota.itens.map((item) => {
         const p = produtos.get(item.produtoId);

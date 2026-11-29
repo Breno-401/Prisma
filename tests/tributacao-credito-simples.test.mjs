@@ -1,95 +1,76 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { creditoSimplesInicial, editarCreditoSimples, lerCreditoSimples } from '../src/tributacao/credito-simples.ts';
-import { simular, simularAno } from '../src/tributacao/calculo.ts';
-import { creditoPorFornecedor, margemPorProduto } from '../src/tributacao/notas.ts';
+import { lerDecimal } from '../src/lib/entrada.ts';
+import { simular } from '../src/tributacao/calculo.ts';
+import { creditoPorFornecedor, margemPorProduto, resumirNotas } from '../src/tributacao/notas.ts';
+import { dadosLojaParaConsulta } from '../src/lib/demo/tributacao.ts';
+import { LOJA, FORNECEDORES, PRODUTOS, NOTAS, PARAMETROS_INICIAIS, TRIBUTARIOS_INICIAIS } from '../src/lib/demo/dados.ts';
 
+const nota = (valor, aliquota, simples = true) => ({
+  id: `nota-${valor}`, emitidaEm: '2026-11-10', aliquotaCreditoCbsSimples: aliquota,
+  fornecedor: { id: `fornecedor-${valor}`, nome: 'Fictício', simples },
+  itens: [{ produtoId: 'p1', descricao: 'Item fictício', ncm: '85444200', quantidade: 10, valorTotal: valor }],
+});
 const entrada = (credito) => ({
   porte: 'ME', atividades: [{ anexo: 'I', faturamentoMensal: 10_000 }], folhaMensal: 0,
   comprasPercentual: 50, comprasFornecedorSimples: 100,
-  creditoFornecedorSimples: lerCreditoSimples(credito), comprasReduzidas: [],
-  vendasEmpresas: 0, vendasReduzidas: [], tratamentoPreco: 'REPASSAR',
-});
-const nota = (simples = true, ano = 2026) => ({
-  id: 'nota-ficticia', emitidaEm: `${ano}-11-10`, fornecedor: { id: 'fornecedor', nome: 'Fictício', simples },
-  itens: [{ produtoId: 'p1', descricao: 'Item fictício', ncm: '85444200', quantidade: 10, valorTotal: 1_000 }],
+  creditoFornecedorSimples: credito, comprasReduzidas: [], vendasEmpresas: 0,
+  vendasReduzidas: [], tratamentoPreco: 'REPASSAR',
 });
 const perto = (atual, esperado) => assert.ok(Math.abs(atual - esperado) < 1e-8, `${atual} != ${esperado}`);
 
-test('sem CBS documental, a hipótese inicia como estimativa, sem confirmar crédito fiscal', () => {
-  const estado = creditoSimplesInicial();
-  assert.equal(estado.origem, 'estimativa');
-  assert.equal(lerCreditoSimples(estado), 1.1625);
+test('notas da demonstração chegam ao resumo com o percentual fiscal mockado, sem usar o padrão fixo', () => {
+  const estado = { loja: LOJA, fornecedores: FORNECEDORES, produtos: PRODUTOS, notas: NOTAS,
+    parametros: PARAMETROS_INICIAIS, tributarios: TRIBUTARIOS_INICIAIS, precos: {}, margens: {} };
+  const dados = dadosLojaParaConsulta(estado);
+  const resumo = resumirNotas(dados.notas, dados.faturamentoMensal);
+  assert.ok(resumo.creditoFornecedorSimplesPercentual > 1.05 && resumo.creditoFornecedorSimplesPercentual < 1.2);
+  assert.ok(resumo.notasComCreditoSimples > 0);
+  const n = NOTAS.find((n) => n.aliquotaCreditoCbsSimples != null);
+  assert.equal(dados.notas.find((x) => x.id === n.id).aliquotaCreditoCbsSimples, n.aliquotaCreditoCbsSimples);
 });
 
-test('digitar inclusive o valor padrão registra origem manual e restaurar recupera a estimativa', () => {
-  const manual = editarCreditoSimples('1,1625');
-  assert.equal(manual.origem, 'manual');
-  assert.equal(lerCreditoSimples(manual), 1.1625);
-  assert.equal(creditoSimplesInicial().origem, 'estimativa');
-  assert.equal(editarCreditoSimples('2.3456').valor, '2.3456');
-  assert.equal(lerCreditoSimples(editarCreditoSimples('2.3456')), 2.3456);
+test('preenchimento das notas mockadas usa média dos percentuais ponderada pelo valor das compras do Simples', () => {
+  const resumo = resumirNotas([nota(100, 1), nota(300, 2), nota(1_000, 99, false)], 10_000);
+  assert.equal(resumo.creditoFornecedorSimplesPercentual, 1.75);
+  assert.equal(resumo.notasComCreditoSimples, 2);
 });
 
-test('zero explícito difere de ausência e não volta ao percentual padrão', () => {
-  const zero = editarCreditoSimples('0');
-  assert.equal(zero.origem, 'manual');
-  assert.equal(lerCreditoSimples(zero), 0);
-  assert.equal(lerCreditoSimples(editarCreditoSimples('')), null);
-  assert.equal(lerCreditoSimples(editarCreditoSimples('  ')), null);
-  assert.equal(simular(entrada(zero)).anos[0].hibrido.cbs.credito, 0);
-});
-
-test('percentuais inválidos não se tornam estimativa nem um número tributário válido', () => {
-  for (const valor of ['texto', '-1', '100,0001', '1,16251', 'Infinity', 'NaN']) {
-    assert.equal(lerCreditoSimples(editarCreditoSimples(valor)), undefined, valor);
+test('crédito zero nas notas preenche zero; dado ausente ou inválido aciona a estimativa', () => {
+  assert.equal(resumirNotas([nota(100, 0)], 10_000).creditoFornecedorSimplesPercentual, 0);
+  for (const valor of [undefined, null, NaN, Infinity, -1, 101]) {
+    assert.equal(resumirNotas([nota(100, valor)], 10_000).creditoFornecedorSimplesPercentual, null);
   }
-  assert.equal(lerCreditoSimples(editarCreditoSimples('100')), 100);
+  assert.equal(resumirNotas([nota(100, 1), nota(300, undefined)], 10_000).creditoFornecedorSimplesPercentual, null);
+  assert.equal(resumirNotas([nota(100, 2, false)], 10_000).creditoFornecedorSimplesPercentual, null);
 });
 
-test('a edição manual é aplicada uma única vez na CBS e não altera o DAS tradicional', () => {
-  const antes = simular(entrada(creditoSimplesInicial())).anos[0];
-  const depois = simular(entrada(editarCreditoSimples('2'))).anos[0];
-  // 120.000 de receita anual × 50% de compras × 2% = 1.200 de crédito.
+test('edição manual substitui o percentual das notas e chega uma única vez aos cálculos', () => {
+  const dasNotas = resumirNotas([nota(100, 1), nota(300, 2)], 10_000).creditoFornecedorSimplesPercentual;
+  const antes = simular(entrada(dasNotas)).anos[0];
+  const depois = simular(entrada(lerDecimal('2', 4))).anos[0];
+  perto(antes.hibrido.cbs.credito, 1_050);
   perto(depois.hibrido.cbs.credito, 1_200);
-  perto(antes.hibrido.cbs.credito, 697.5);
-  perto(depois.hibrido.total - antes.hibrido.total, -502.5);
+  perto(depois.hibrido.total - antes.hibrido.total, -150);
   assert.deepEqual(depois.tradicional, antes.tradicional);
-  assert.equal(depois.hibrido.ibs.credito, 0);
+  assert.equal(simular(entrada(lerDecimal('0', 4))).anos[0].hibrido.cbs.credito, 0);
 });
 
-test('a hipótese de fornecedor do Simples não afeta crédito de fornecedor regular', () => {
-  const regular = (valor) => simular({ ...entrada(editarCreditoSimples(valor)), comprasFornecedorSimples: 0 });
-  assert.deepEqual(regular('0'), regular('25'));
-  const a = creditoPorFornecedor([nota(false)], 0, 'REPASSAR');
-  const b = creditoPorFornecedor([nota(false)], 25, 'REPASSAR');
-  assert.deepEqual(a, b);
+test('o campo automático preserva quatro casas e diferencia zero de vazio', () => {
+  assert.equal(lerDecimal('1,1625', 4), 1.1625);
+  assert.equal(lerDecimal('0', 4), 0);
+  assert.equal(lerDecimal('', 4), null);
+  assert.equal(lerDecimal('1,16251', 4), undefined);
 });
 
-test('notas históricas sem CBS continuam estimativas nas projeções, sem criar crédito documental', () => {
-  for (const anoNota of [2026, 2027, 2029, 2033]) {
-    // Mudar a data da amostra, sem fatos de CBS, não cria informação fiscal.
-    const estado = creditoSimplesInicial();
-    assert.equal(estado.origem, 'estimativa');
-    const lista = creditoPorFornecedor([nota(true, anoNota)], lerCreditoSimples(estado), 'REPASSAR');
-    perto(lista[0].credito, 139.5); // 1.000 × 12 meses × 1,1625%.
-  }
-  for (const anoCenario of [2027, 2028, 2029, 2032, 2033]) {
-    const resultado = simularAno(entrada(editarCreditoSimples('2')), anoCenario);
-    perto(resultado.hibrido.cbs.credito, 1_200);
-    assert.ok(resultado.tradicional.total > 0);
-  }
-});
-
-test('fornecedores e margem usam a edição manual; o cenário sem direito mantém sua margem', () => {
-  const notas = [nota()];
-  const hipotese = lerCreditoSimples(editarCreditoSimples('2'));
-  const lista = creditoPorFornecedor(notas, hipotese, 'REPASSAR');
-  perto(lista[0].credito, 240); // 1.000 × 12 × 2%.
+test('fornecedores e margem continuam respeitando a edição manual sem crédito no tradicional', () => {
+  const notas = [nota(1_000, 1.75)];
+  perto(creditoPorFornecedor(notas, 2, 'REPASSAR')[0].credito, 240);
   const produtos = [{ id: 'p1', descricao: 'Item fictício', ncm: '85444200', precoVenda: 200 }];
-  const resultado = simular(entrada(editarCreditoSimples('2')));
-  const com = margemPorProduto(produtos, notas, resultado.anos[0], resultado.rbt12, hipotese)[0];
+  const resultado = simular(entrada(2));
+  const com = margemPorProduto(produtos, notas, resultado.anos[0], resultado.rbt12, 2)[0];
   const sem = margemPorProduto(produtos, notas, resultado.anos[0], resultado.rbt12, 0)[0];
   perto(com.hibridoRepassando.margem - sem.hibridoRepassando.margem, 2);
   assert.deepEqual(com.tradicional, sem.tradicional);
+  assert.deepEqual(simular({ ...entrada(0), comprasFornecedorSimples: 0 }), simular({ ...entrada(20), comprasFornecedorSimples: 0 }));
 });

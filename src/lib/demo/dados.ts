@@ -30,7 +30,11 @@ export type ItemDemo = {
   icms?: number;
 };
 
-export type NotaDemo = { id: string; fornecedorId: string; numero: number; serie: number; emitidaEm: string; itens: ItemDemo[] };
+export type NotaDemo = {
+  id: string; fornecedorId: string; numero: number; serie: number; emitidaEm: string; itens: ItemDemo[];
+  /** Percentual de crédito de CBS nos dados fiscais mockados da nota; não é derivado do CRT. */
+  aliquotaCreditoCbsSimples?: number | null;
+};
 
 export const LOJA: LojaDemo = {
   nome: 'Loja Demonstração',
@@ -77,6 +81,7 @@ function notaReposicao(id: string, fornecedorId: string, numero: number, emitida
   const normal = FORNECEDOR_NORMAL.has(fornecedorId);
   return {
     id, fornecedorId, numero, serie: 1, emitidaEm,
+    ...(!normal ? { aliquotaCreditoCbsSimples: fornecedorId === 'f-litoral' ? 1.2 : 1.05 } : {}),
     itens: linhas.map(([produtoId, codigoFornecedor, quantidade, valorUnitario], i) => ({
       produtoId, codigoFornecedor, quantidade, valorUnitario: centavos(valorUnitario),
       ...(i === 0 && frete ? { frete } : {}),
@@ -138,6 +143,7 @@ const RECENTES: NotaDemo[] = [
   },
   {
     id: 'n-778', fornecedorId: 'f-litoral', numero: 778, serie: 1, emitidaEm: '2026-10-29T10:00:00-03:00',
+    aliquotaCreditoCbsSimples: 1.2,
     itens: [
       { produtoId: 'p-protetor', codigoFornecedor: 'CL-PS50', quantidade: 36, valorUnitario: 27.4, icmsSt: 52 },
       { produtoId: 'p-panos', codigoFornecedor: 'CL-PP03', quantidade: 40, valorUnitario: 11.5 },
@@ -161,6 +167,7 @@ const RECENTES: NotaDemo[] = [
   },
   {
     id: 'n-812', fornecedorId: 'f-litoral', numero: 812, serie: 1, emitidaEm: '2026-11-24T16:05:00-03:00',
+    aliquotaCreditoCbsSimples: 1.2,
     itens: [
       { produtoId: 'p-garrafa', codigoFornecedor: 'CL-GT500', quantidade: 24, valorUnitario: 29.9 },
       { produtoId: 'p-protetor', codigoFornecedor: 'CL-PS50', quantidade: 36, valorUnitario: 28.1, icmsSt: 54 },

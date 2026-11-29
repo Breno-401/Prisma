@@ -9,7 +9,11 @@ import { NCM_REDUCOES, REDUCOES, type CodigoReducao } from './parametros.ts';
 
 export type FornecedorNota = { id: string; nome: string; simples: boolean };
 export type ItemNota = { produtoId: string; descricao: string; ncm: string; quantidade: number; /** Valor total do item com frete, IPI e ST rateados (R$). */ valorTotal: number };
-export type NotaCompra = { id: string; emitidaEm: string; fornecedor: FornecedorNota; itens: ItemNota[] };
+export type NotaCompra = {
+  id: string; emitidaEm: string; fornecedor: FornecedorNota; itens: ItemNota[];
+  /** Percentual informado nos dados fiscais da nota mockada. Zero é diferente de ausência. */
+  aliquotaCreditoCbsSimples?: number | null;
+};
 export type ProdutoLoja = { id: string; descricao: string; ncm: string; precoVenda: number | null };
 
 // ---------- Respostas vindas das notas ----------
@@ -35,6 +39,9 @@ export type ResumoNotas = {
   comprasPercentual: number | null;
   /** % das compras vindas de fornecedores do Simples tradicional. */
   fornecedorSimplesPercentual: number;
+  /** Média ponderada pelas compras do Simples; null quando faltar o dado em alguma nota. */
+  creditoFornecedorSimplesPercentual: number | null;
+  notasComCreditoSimples: number;
   /** Compras com redução pelo NCM, em % das compras. */
   comprasReduzidas: LinhaReducao[];
   /** Quanto se comprou de cada fornecedor no período, do maior para o menor. */
@@ -55,6 +62,12 @@ export function resumirNotas(notas: NotaCompra[], faturamentoMensal: number | un
   const datas = notas.map((n) => n.emitidaEm.slice(0, 10)).sort();
   const comprasMensais = total / meses;
   const simples = itens.filter((i) => i.simples).reduce((s, i) => s + i.valorTotal, 0);
+  const notasSimples = notas.filter((n) => n.fornecedor.simples && n.itens.some((i) => i.valorTotal > 0));
+  const notasComCredito = notasSimples.filter((n) => n.aliquotaCreditoCbsSimples != null
+    && Number.isFinite(n.aliquotaCreditoCbsSimples) && n.aliquotaCreditoCbsSimples >= 0 && n.aliquotaCreditoCbsSimples <= 100);
+  const creditoFornecedorSimplesPercentual = simples > 0 && notasComCredito.length === notasSimples.length
+    ? notasComCredito.reduce((s, n) => s + n.itens.reduce((v, i) => v + i.valorTotal, 0) * n.aliquotaCreditoCbsSimples!, 0) / simples
+    : null;
   const porTipo = new Map<CodigoReducao, number>();
   const porProduto = new Map<string, { produtoId: string; descricao: string; ncm: string; tipo: CodigoReducao; valor: number }>();
   for (const i of itens) {
@@ -83,6 +96,8 @@ export function resumirNotas(notas: NotaCompra[], faturamentoMensal: number | un
     comprasMensais,
     comprasPercentual: faturamentoMensal && faturamentoMensal > 0 ? (comprasMensais / faturamentoMensal) * 100 : null,
     fornecedorSimplesPercentual: (simples / total) * 100,
+    creditoFornecedorSimplesPercentual,
+    notasComCreditoSimples: notasComCredito.length,
     comprasReduzidas: [...porTipo].map(([tipo, valor]) => ({ tipo, percentual: (valor / total) * 100 })),
     fornecedores,
     itensReduzidos: [...porProduto.values()].sort((a, b) => b.valor - a.valor),

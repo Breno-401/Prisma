@@ -1,5 +1,7 @@
 # Correção da estimativa de CBS do fornecedor do Simples
 
+**Registro histórico:** após esta entrega, o participante pediu substituir o tratamento separado pelo mesmo preenchimento automático dos demais campos, usando as notas mockadas. O comportamento atual está descrito em `docs/credito-cbs-simples.md`; este plano registra a intervenção anterior.
+
 > **For agentic workers:** executar nesta sessão, seguindo superpowers:executing-plans e testes antes da implementação.
 
 **Goal:** distinguir estimativa de preenchimento manual e preservar seus efeitos no simulador, sem alegar leitura fiscal inexistente.
