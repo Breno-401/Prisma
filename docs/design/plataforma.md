@@ -36,7 +36,7 @@ Os grupos reais são:
 - **Dados do negócio:** Notas de compra, Produtos, Fornecedores.
 - **Inteligência:** Precificação, Tributário.
 
-O item atual usa superfície `--surface`, texto `--accent`, peso 700; no estado expandido, também há uma barra vertical de `3px`; hover ocupa toda a área clicável. A área inferior contém informações da demonstração e o link Voltar ao site; a alternância de tema fica no header. O header contextual traz breadcrumb, loja, aviso “Dados fictícios”, tema e, em telas menores, o menu.
+O item atual usa superfície `--surface`, texto `--accent`, peso 700 e uma barra vertical de `3px` no estado expandido; no estado recolhido, o estado ativo usa o quadrado padronizado. Hover ocupa toda a área clicável. A área inferior contém informações da demonstração e o link Voltar ao site. A alternância de tema fica no header contextual, que também traz breadcrumb, loja, aviso “Dados fictícios” e, em telas menores, o menu.
 
 Em até `900px`, a sidebar desktop some e o header abre um `<dialog>` lateral de até `320px`, com overlay, fechamento por Escape, botão de fechar e fechamento ao navegar. O conteúdo usa `max-width: 1920px`, padding de `40px` (ou `52px` a partir de 1800px); em `600px` ou menos usa `18px` laterais.
 

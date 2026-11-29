@@ -5,7 +5,7 @@ import { calculateLandingROI, ROI_LIMITS } from '../src/lib/landing-roi.ts';
 test('Prisma Micro reproduz o exemplo em centavos exatos',()=>{
   const r=calculateLandingROI(200,2,'micro');
   assert.equal(r.valid,true);
-  assert.deepEqual([r.additionalMonthlyCents,r.subscriptionCents,r.monthlyBenefitCents,r.annualBenefitCents,r.breakEvenUnits],[40000,4990,35010,420120,25]);
+  assert.deepEqual([r.additionalMonthlyCents,r.subscriptionCents,r.monthlyBenefitCents,r.annualBenefitCents,r.breakEvenUnits],[40000,7990,32010,384120,40]);
   assert.equal(r.kind,'positive');
   assert.equal(r.shares.covered+r.shares.benefit+r.shares.gap,1);
 });
@@ -13,24 +13,24 @@ test('Prisma Micro reproduz o exemplo em centavos exatos',()=>{
 test('trocar plano mantém a hipótese informada e desconta a assinatura correta',()=>{
   const r=calculateLandingROI(200,2,'epp');
   assert.equal(r.valid,true);
-  assert.deepEqual([r.additionalMonthlyCents,r.subscriptionCents,r.monthlyBenefitCents,r.annualBenefitCents,r.breakEvenUnits],[40000,9990,30010,360120,50]);
+  assert.deepEqual([r.additionalMonthlyCents,r.subscriptionCents,r.monthlyBenefitCents,r.annualBenefitCents,r.breakEvenUnits],[40000,14990,25010,300120,75]);
 });
 
 test('zero e déficit não geram retorno positivo ou divisão infinita',()=>{
   const zero=calculateLandingROI(200,0,'micro');
-  assert.equal(zero.valid,true);assert.equal(zero.monthlyBenefitCents,-4990);assert.equal(zero.breakEvenUnits,null);assert.equal(zero.shares.gap,1);
+  assert.equal(zero.valid,true);assert.equal(zero.monthlyBenefitCents,-7990);assert.equal(zero.breakEvenUnits,null);assert.equal(zero.shares.gap,1);
   const empty=calculateLandingROI(0,2,'epp');
-  assert.equal(empty.monthlyBenefitCents,-9990);assert.equal(empty.kind,'negative');
+  assert.equal(empty.monthlyBenefitCents,-14990);assert.equal(empty.kind,'negative');
   const loss=calculateLandingROI(10,2,'micro');
-  assert.equal(loss.monthlyBenefitCents,-2990);assert.equal(loss.annualBenefitCents,-35880);assert.equal(loss.shares.benefit,0);
+  assert.equal(loss.monthlyBenefitCents,-5990);assert.equal(loss.annualBenefitCents,-71880);assert.equal(loss.shares.benefit,0);
 });
 
 test('equilíbrio e contribuição em centavos mantêm precisão e arredondamento para cima',()=>{
-  const flat=calculateLandingROI(499,.1,'micro');
-  assert.equal(flat.monthlyBenefitCents,0);assert.equal(flat.kind,'balanced');assert.equal(flat.breakEvenUnits,499);
+  const flat=calculateLandingROI(799,.1,'micro');
+  assert.equal(flat.monthlyBenefitCents,0);assert.equal(flat.kind,'balanced');assert.equal(flat.breakEvenUnits,799);
   const small=calculateLandingROI(1,.29,'micro');
-  assert.equal(small.additionalMonthlyCents,29);assert.equal(small.breakEvenUnits,173);
-  assert.equal(calculateLandingROI(1,.01,'epp').breakEvenUnits,9990);
+  assert.equal(small.additionalMonthlyCents,29);assert.equal(small.breakEvenUnits,276);
+  assert.equal(calculateLandingROI(1,.01,'epp').breakEvenUnits,14990);
 });
 
 test('entradas inválidas, negativas e precisão indevida não produzem resultados',()=>{

@@ -86,7 +86,7 @@ export const institutionalDocuments = {
       [
         "operacao",
         "Antes da operação comercial",
-        "Planos de R$ 49,90 e R$ 99,90 mensais são propostas em validação. Disponibilidade de funcionalidades, cobertura regional, regras de contratação, suporte, cancelamento, identificação do fornecedor e políticas da aplicação interna ainda precisam ser definidos e informados antes de uma oferta operacional. Estes termos preliminares não eliminam direitos legais nem representam isenção absoluta de responsabilidade."
+        "Planos de {micro} e {epp} mensais são propostas em validação. Disponibilidade de funcionalidades, cobertura regional, regras de contratação, suporte, cancelamento, identificação do fornecedor e políticas da aplicação interna ainda precisam ser definidos e informados antes de uma oferta operacional. Estes termos preliminares não eliminam direitos legais nem representam isenção absoluta de responsabilidade."
       ]
     ]
   }

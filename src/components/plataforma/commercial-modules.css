@@ -75,3 +75,35 @@
   .app .app-comercial-custo { padding-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { .app .app-comercial-filtros button { transition: none; } }
+
+/* Diagnóstico econômico antes da consulta aos dados das notas. */
+.app .app-comercial-diagnostico { display:grid; gap:20px; padding-bottom:8px; }
+.app .app-comercial-diagnostico-topo,.app .app-comercial-compra-cabecalho { display:flex; align-items:start; justify-content:space-between; flex-wrap:wrap; gap:20px; }
+.app .app-comercial-diagnostico-topo >div,.app .app-comercial-compra-cabecalho >div { flex:1; min-width:min(100%,320px); }
+.app .app-comercial-diagnostico h2,.app .app-comercial-compra-insight h2 { font-size:1.25rem; font-weight:700; line-height:1.4; letter-spacing:-.025em; }
+.app .app-comercial-diagnostico-topo p,.app .app-comercial-compra-cabecalho p { color:var(--muted); font-size:.875rem; line-height:1.7; max-width:75ch; margin-top:8px; }
+.app .app-comercial-diagnostico p strong,.app .app-comercial-compra-insight p strong { color:var(--ink); }
+.app .app-comercial-estados { margin:0; padding:20px 0; border-block:1px solid var(--line); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
+.app .app-comercial-estados dt { font-size:.8125rem; color:var(--muted); line-height:1.5; }
+.app .app-comercial-estados dd { margin:6px 0 0; font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.app .app-comercial-diagnostico > .app-comercial-contagem { margin:-8px 0 0; }
+.app .app-comercial-origem { margin-top:8px; }
+.app .app-comercial-origem summary { cursor:pointer; color:var(--accent); font-size:.75rem; min-height:32px; align-content:center; width:fit-content; }
+.app .app-comercial-origem summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+.app button.app-comercial-link { border:0; background:transparent; padding:0; text-align:left; cursor:pointer; }
+.app .app-comercial-compra-insight { display:grid; gap:24px; }
+.app .app-comercial-comparacao-compra { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:0; padding:20px 0; border-block:1px solid var(--line); }
+.app .app-comercial-comparacao-compra >div { min-width:0; }
+.app .app-comercial-comparacao-compra dt { font-size:.8125rem; color:var(--muted); line-height:1.5; }
+.app .app-comercial-comparacao-compra dd { display:grid; gap:7px; margin:10px 0 0; font-size:.875rem; font-weight:600; }
+.app .app-comercial-comparacao-compra dd strong { font-size:1.25rem; font-weight:700; font-variant-numeric:tabular-nums; }
+.app .app-comercial-comparacao-compra dd span { font-size:.8125rem; color:var(--muted); font-weight:500; }
+.app .app-comercial-compra-insight > .app-nota-rodape { margin:0; }
+@media(max-width:760px) {
+  .app .app-comercial-estados { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+  .app .app-comercial-comparacao-compra { grid-template-columns:1fr; gap:20px; }
+  .app .app-comercial-comparacao-compra >div +div { border-top:1px solid var(--line); padding-top:20px; }
+  .app .app-comercial-diagnostico-topo,.app .app-comercial-compra-cabecalho { gap:12px; }
+  .app .app-comercial-origem summary { min-height:40px; }
+  .app .app-comercial-tabela .app-tabela td.app-comercial-produto { padding-bottom:8px; }
+}

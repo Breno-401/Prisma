@@ -71,5 +71,6 @@ export const planTranslations: Record<string, readonly [string,string]> = {
   "Prisma Micro é proposto para MEI e microempresas; Prisma EPP, para empresas de pequeno porte, com inteligência de mercado ampliada. Ambos incluem consulta tributária planejada. Porte não define regime tributário; a análise depende das condições da empresa e não substitui o contador.": [
     "Prisma Micro is proposed for Brazilian MEI and microenterprises; Prisma EPP for small enterprises, with broader market intelligence. Both include planned tax consultation. Business size does not define the tax regime; analysis depends on company circumstances and does not replace an accountant.",
     "Prisma Micro se propone para MEI y microempresas de Brasil; Prisma EPP, para empresas de pequeño porte, con inteligencia de mercado ampliada. Ambos incluyen consulta tributaria planificada. El tamaño no define el régimen tributario; el análisis depende de las condiciones de la empresa y no sustituye al contador."
-  ]
+  ],
+  "Mensalidades propostas: Prisma Micro {micro}/mês; Prisma EPP {epp}/mês.": ["Proposed monthly fees: Prisma Micro {micro}/month; Prisma EPP {epp}/month.", "Mensualidades propuestas: Prisma Micro {micro}/mes; Prisma EPP {epp}/mes."],
 };

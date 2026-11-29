@@ -4,8 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, Check, Search } from 'lucide-react';
 import { useDemo } from '@/components/plataforma/demo';
-import { custoItem, listarFornecedores, tributario } from '@/lib/demo/motor';
-import { data, documento, moeda, moedaPrecisa, numero } from '@/lib/formatar';
+import { custoItem, listarFornecedores, oportunidades, tributario } from '@/lib/demo/motor';
+import { data, documento, moeda, numero } from '@/lib/formatar';
 
 export function ListaFornecedores() {
   const { estado } = useDemo();
@@ -15,13 +15,27 @@ export function ListaFornecedores() {
   const selecionado = fornecedores.find((fornecedor) => fornecedor.id === selecionadoId);
   const visiveis = fornecedores.filter((fornecedor) => `${fornecedor.nomeFantasia} ${fornecedor.razaoSocial} ${fornecedor.documento} ${fornecedor.municipio}`.toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR').trim()));
   const produtosAdquiridos = new Set(estado.notas.flatMap((nota) => nota.itens.map((item) => item.produtoId)));
-  const comparaveis = new Set(tributario(estado).comparacao.map((produto) => produto.produtoId));
+  const comparacoes = tributario(estado).comparacao;
+  const comparaveis = new Set(comparacoes.map((produto) => produto.produtoId));
+  const oportunidade = oportunidades(estado).oportunidades.filter((item) => item.tipo === 'FORNECEDOR_MAIS_BARATO').sort((a, b) => (b.impactoLote ?? b.impactoUnitario) - (a.impactoLote ?? a.impactoUnitario))[0];
+  const comparacao = comparacoes.find((item) => item.produtoId === oportunidade?.produtoId);
+  const ultima = comparacao?.ofertas.find((oferta) => oferta.fornecedorId === comparacao.fornecedorAtualId);
+  const alternativa = comparacao?.ofertas[0];
   const compras = estado.notas.filter((nota) => nota.fornecedorId === selecionadoId)
     .sort((a, b) => b.emitidaEm.localeCompare(a.emitidaEm))
     .flatMap((nota) => nota.itens.map((item) => ({ item, nota })));
   const ultimas = compras.filter(({ item }, indice) => compras.findIndex((compra) => compra.item.produtoId === item.produtoId) === indice);
 
   return <div className="app-comercial">
+    {oportunidade && comparacao && ultima && alternativa ? <section className="app-cartao app-comercial-compra-insight" aria-labelledby="oportunidade-compra">
+      <div className="app-comercial-compra-cabecalho"><div><h2 id="oportunidade-compra">Uma diferença de compra merece sua atenção</h2><p><strong>{oportunidade.descricao}</strong> tem uma alternativa de menor custo no histórico. Compare as condições antes da próxima compra.</p></div><Link href={`/plataforma/tributario?produto=${oportunidade.produtoId}#comparacao`} className="button button-secondary">Comparar fornecedores <ArrowUpRight size={16} aria-hidden="true"/></Link></div>
+      <dl className="app-comercial-comparacao-compra">
+        <div><dt>Compra mais recente</dt><dd>{ultima.fornecedor}<strong>{moeda(ultima.custoLiquidoUnitario)} / {ultima.unidade}</strong><span>{data(ultima.ultimaCompraEm)} · {numero(ultima.quantidade)} {ultima.unidade}</span></dd></div>
+        <div><dt>Alternativa histórica de menor custo</dt><dd>{alternativa.fornecedor}<strong>{moeda(alternativa.custoLiquidoUnitario)} / {alternativa.unidade}</strong><span>{data(alternativa.ultimaCompraEm)} · {numero(alternativa.quantidade)} {alternativa.unidade}</span></dd></div>
+        <div><dt>Diferença no lote de referência</dt><dd><strong>{oportunidade.impactoLote != null ? moeda(oportunidade.impactoLote) : 'Sem quantidade de referência'}</strong><span>{moeda(oportunidade.impactoUnitario)} por {ultima.unidade}{oportunidade.quantidadeReferencia != null && ` × ${numero(oportunidade.quantidadeReferencia)} ${ultima.unidade}`}</span></dd></div>
+      </dl>
+      <p className="app-nota-rodape">Custos líquidos conforme as hipóteses tributárias da loja. A diferença projeta o lote da compra mais recente e não representa economia realizada. Os preços são históricos: disponibilidade, frete e condições atuais precisam ser confirmados. Menor custo não torna um fornecedor a melhor escolha em todos os aspectos.</p>
+    </section> : <section className="app-comercial-diagnostico" aria-labelledby="oportunidade-compra"><h2 id="oportunidade-compra">O histórico ainda não aponta uma alternativa de menor custo</h2><p className="app-nota-rodape">Continue analisando as notas para comparar o mesmo produto entre fornecedores. Preço, prazo e disponibilidade atuais precisam ser confirmados antes de decidir.</p></section>}
     <dl className="app-metricas app-comercial-metricas">
       <div><dt>Fornecedores identificados</dt><dd>{fornecedores.length}</dd></div>
       <div><dt>Volume identificado nas notas</dt><dd>{moeda(fornecedores.reduce((soma, fornecedor) => soma + fornecedor.totalComprado, 0))}</dd></div>
@@ -52,7 +66,7 @@ export function ListaFornecedores() {
         const produto = estado.produtos.find((produto) => produto.id === item.produtoId)!;
         return <li key={produto.id}>
           <div><strong>{produto.descricao}</strong><span className="app-suave app-bloco">{data(nota.emitidaEm)} · Nota {nota.numero} · {numero(item.quantidade)} {produto.unidade}</span></div>
-          <div className="app-comercial-custo"><strong>{moedaPrecisa(custoItem(item).custoUnitario)} / {produto.unidade}</strong><span className="app-suave app-bloco">Custo bruto de aquisição</span></div>
+          <div className="app-comercial-custo"><strong>{moeda(custoItem(item).custoUnitario)} / {produto.unidade}</strong><span className="app-suave app-bloco">Custo bruto de aquisição</span></div>
           {comparaveis.has(produto.id) ? <Link href={`/plataforma/tributario?produto=${produto.id}#comparacao`} className="app-comercial-link">Comparar fornecedores <ArrowUpRight size={16} aria-hidden="true"/></Link> : <span className="app-suave">Só um fornecedor nas notas</span>}
         </li>;
       })}</ul>}

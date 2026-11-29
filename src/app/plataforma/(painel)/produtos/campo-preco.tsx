@@ -25,7 +25,7 @@ export function CampoPreco({ produtoId, descricao, preco }: { produtoId: string;
     setSalvo(true);
   }
 
-  return <form onSubmit={salvar} className="app-preco app-comercial-preco">
+  return <form id={`preco-${produtoId}`} onSubmit={salvar} className="app-preco app-comercial-preco">
     <label className="app-visualmente-oculto" htmlFor={campoId}>Preço de venda de {descricao}</label>
     <span aria-hidden="true">R$</span>
     <input id={campoId} name="preco" inputMode="decimal" defaultValue={preco == null ? '' : preco.toFixed(2).replace('.', ',')} placeholder="0,00" aria-invalid={Boolean(erro)} aria-describedby={erro ? erroId : `${campoId}-status`} onChange={() => { setSalvo(false); setErro(undefined); }}/>

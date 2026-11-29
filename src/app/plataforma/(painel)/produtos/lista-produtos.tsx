@@ -6,18 +6,23 @@ import { useSearchParams } from 'next/navigation';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { useDemo } from '@/components/plataforma/demo';
 import { listarProdutos, precificacao } from '@/lib/demo/motor';
-import { data, moedaPrecisa, percentual } from '@/lib/formatar';
+import { data, moeda, percentual } from '@/lib/formatar';
 import type { SituacaoPreco } from '@/lib/tipos-api';
 import { CampoPreco } from './campo-preco';
 
 const FILTROS = [
-  ['todos', 'Todos'], ['sem-preco', 'Sem preço'], ['abaixo-meta', 'Abaixo da meta'], ['negativa', 'Margem negativa'],
+  ['todos', 'Todos'], ['sem-preco', 'Sem preço'], ['abaixo-meta', 'Abaixo da meta'], ['negativa', 'Resultado negativo'],
 ] as const;
 type Filtro = typeof FILTROS[number][0];
 const ROTULOS: Record<SituacaoPreco, string> = {
   SEM_CUSTO: 'Sem custo', SEM_PRECO: 'Sem preço', INVIAVEL: 'Revisar parâmetros',
-  PREJUIZO: 'Margem negativa', ABAIXO_DA_META: 'Abaixo da meta', NA_META: 'Na meta',
+  PREJUIZO: 'Resultado negativo', ABAIXO_DA_META: 'Abaixo da meta', NA_META: 'Na meta',
 };
+const ACOES: Record<SituacaoPreco, string> = {
+  SEM_CUSTO: 'Importar nota de compra', SEM_PRECO: 'Informar preço de venda', INVIAVEL: 'Revisar parâmetros',
+  PREJUIZO: 'Simular novo preço', ABAIXO_DA_META: 'Avaliar preço para a meta', NA_META: 'Testar preço ou desconto',
+};
+const destino = (id: string, situacao: SituacaoPreco) => situacao === 'SEM_CUSTO' ? '/plataforma/notas' : situacao === 'SEM_PRECO' ? `/plataforma/produtos?produto=${id}&filtro=sem-preco#preco-${id}` : `/plataforma/precificacao?produto=${id}`;
 const normalizar = (valor: string) => valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR');
 
 export function ListaProdutos() {
@@ -32,6 +37,11 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
   const [produtoSelecionado, setProdutoSelecionado] = useState(produtoInicial);
   const produtos = listarProdutos(estado);
   const analises = new Map(precificacao(estado).produtos.map((produto) => [produto.id, produto]));
+  const diagnosticos = [...analises.values()];
+  const negativos = diagnosticos.filter((p) => p.situacao === 'PREJUIZO');
+  const abaixoDaMeta = diagnosticos.filter((p) => p.situacao === 'ABAIXO_DA_META');
+  const naMeta = diagnosticos.filter((p) => p.situacao === 'NA_META').length;
+  const principal = [...negativos].sort((a, b) => (a.margemLiquida ?? 0) - (b.margemLiquida ?? 0))[0] ?? abaixoDaMeta[0] ?? diagnosticos.find((p) => p.situacao === 'SEM_PRECO' || p.situacao === 'INVIAVEL' || p.situacao === 'SEM_CUSTO');
   const semPreco = produtos.filter((p) => !p.precoVenda || p.precoVenda <= 0).length;
   const abaixo = [...analises.values()].filter((p) => p.margemLiquida != null && p.margemLiquida < p.margemDesejada).length;
   const contagens: Record<Filtro, number> = {
@@ -48,11 +58,21 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
   });
 
   return <div className="app-comercial">
-    <dl className="app-metricas app-comercial-metricas">
-      <div><dt>Produtos identificados</dt><dd>{produtos.length}</dd></div>
-      <div><dt>Precisam de preço</dt><dd>{semPreco}</dd></div>
-      <div><dt>Abaixo da margem desejada</dt><dd>{abaixo}</dd></div>
-    </dl>
+    <section className="app-comercial-diagnostico" aria-labelledby="saude-produtos">
+      <div className="app-comercial-diagnostico-topo">
+        <div><h2 id="saude-produtos">{negativos.length > 0 ? 'Há produtos com resultado negativo' : abaixoDaMeta.length > 0 ? 'Alguns preços ainda não atingem sua meta' : semPreco > 0 ? 'Complete os preços para avaliar suas margens' : principal ? 'Revise as informações da análise' : 'Os preços analisados atendem à sua meta'}</h2>
+          <p>{principal ? <><strong>{principal.descricao}</strong>: {ROTULOS[principal.situacao].toLocaleLowerCase('pt-BR')}{principal.margemLiquida != null && <> · margem estimada de {percentual(principal.margemLiquida / 100)} após despesas</>}. Avalie este produto primeiro.</> : 'Considere mercado e demanda antes de testar mudanças. Atingir a meta não é uma recomendação para reduzir o preço.'}</p>
+        </div>
+        {principal && <Link href={destino(principal.id, principal.situacao)} className="button button-secondary">{ACOES[principal.situacao]}<ArrowUpRight size={16} aria-hidden="true"/></Link>}
+      </div>
+      <dl className="app-comercial-estados" aria-label="Saúde econômica dos produtos">
+        <div><dt>Resultado negativo</dt><dd className={negativos.length > 0 ? 'app-negativo' : undefined}>{negativos.length}</dd></div>
+        <div><dt>Abaixo da meta</dt><dd>{abaixoDaMeta.length}</dd></div>
+        <div><dt>Sem preço informado</dt><dd>{semPreco}</dd></div>
+        <div><dt>Na meta</dt><dd>{naMeta}</dd></div>
+      </dl>
+      <p className="app-comercial-contagem">{produtos.length} produtos identificados nas notas. Estados calculados com os parâmetros da loja; abaixo da meta não inclui os produtos com resultado negativo.</p>
+    </section>
     <section aria-labelledby="lista-produtos" className="app-comercial-lista">
       <div className="app-toolbar app-comercial-toolbar">
         <h2 id="lista-produtos" className="app-titulo-secao">Produtos identificados nas notas</h2>
@@ -70,19 +90,19 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
       {visiveis.length === 0 ? <div className="app-cartao app-vazio"><h3>Nenhum produto corresponde à pesquisa</h3><p>Experimente outro nome ou remova os filtros para ver os produtos das notas.</p><button className="button button-secondary" onClick={() => { setBusca(''); setFiltro('todos'); setProdutoSelecionado(null); }}>Limpar filtros</button></div>
         : <div className="app-tabela-rolagem app-comercial-tabela" tabIndex={0} role="region" aria-label="Produtos identificados nas notas">
           <table className="app-tabela" role="table">
-            <thead role="rowgroup"><tr role="row"><th scope="col">Produto / última compra</th><th scope="col" className="num">Custo unitário líquido</th><th scope="col">Preço de venda</th><th scope="col" className="num">Margem bruta</th><th scope="col" className="num">Após despesas</th><th scope="col">Análise</th></tr></thead>
+            <thead role="rowgroup"><tr role="row"><th scope="col">Produto / origem do custo</th><th scope="col" className="num">Custo unitário líquido</th><th scope="col">Preço de venda</th><th scope="col" className="num">Margem bruta</th><th scope="col" className="num">Após despesas</th><th scope="col">Análise</th></tr></thead>
             <tbody role="rowgroup">{visiveis.map((produto) => {
               const analise = analises.get(produto.id)!;
               const custo = produto.ultimoCustoLiquidoUnitario ?? produto.ultimoCustoUnitario;
               const margemBruta = custo != null && produto.precoVenda != null && produto.precoVenda > 0 ? (produto.precoVenda - custo) / produto.precoVenda : null;
               const tom = analise.situacao === 'PREJUIZO' || analise.situacao === 'INVIAVEL' ? 'erro' : analise.situacao === 'NA_META' ? 'ok' : 'alerta';
               return <tr key={produto.id} role="row" id={`produto-${produto.id}`}>
-                <td role="cell" className="app-comercial-produto"><strong>{produto.descricao}</strong><span className="app-suave app-bloco">{produto.gtin ? `EAN ${produto.gtin} · ` : ''}{produto.unidade ?? 'Unidade não informada'}</span><span className="app-suave app-bloco">{produto.ultimaCompraEm ? data(produto.ultimaCompraEm) : 'Sem compra'}{produto.ultimoFornecedor && ` · ${produto.ultimoFornecedor}`}</span></td>
-                <td role="cell" className="num" data-label="Custo unit. líquido">{custo != null ? moedaPrecisa(custo) : 'Sem custo'}{produto.ultimoCustoUnitario != null && custo !== produto.ultimoCustoUnitario && <span className="app-suave app-bloco">Bruto {moedaPrecisa(produto.ultimoCustoUnitario)}</span>}</td>
+                <td role="cell" className="app-comercial-produto"><strong>{produto.descricao}</strong><span className="app-suave app-bloco">{produto.unidade ?? 'Unidade não informada'}{produto.ultimaCompraEm && ` · ${data(produto.ultimaCompraEm)}`}</span><details className="app-comercial-origem"><summary>Origem do custo</summary><span className="app-suave app-bloco">{produto.ultimoFornecedor ?? 'Sem compra registrada'}</span><span className="app-suave app-bloco">{produto.gtin ? `EAN ${produto.gtin}` : 'EAN não informado'}{produto.codigoFornecedor && ` · Código ${produto.codigoFornecedor}`}</span></details></td>
+                <td role="cell" className="num" data-label="Custo unit. líquido">{custo != null ? moeda(custo) : 'Sem custo'}{produto.ultimoCustoUnitario != null && custo !== produto.ultimoCustoUnitario && <span className="app-suave app-bloco">Bruto {moeda(produto.ultimoCustoUnitario)}</span>}</td>
                 <td role="cell" data-label="Preço de venda"><CampoPreco produtoId={produto.id} descricao={produto.descricao} preco={produto.precoVenda}/></td>
                 <td role="cell" className="num" data-label="Margem bruta">{margemBruta != null ? percentual(margemBruta) : '—'}</td>
                 <td role="cell" className={`num ${analise.margemLiquida != null && analise.margemLiquida < 0 ? 'app-negativo' : ''}`} data-label="Após despesas"><strong>{analise.margemLiquida != null ? percentual(analise.margemLiquida / 100) : '—'}</strong><span className="app-suave app-bloco">Meta {percentual(analise.margemDesejada / 100)}</span></td>
-                <td role="cell" className="app-comercial-analise"><span className={`app-selo app-selo-${tom}`}>{ROTULOS[analise.situacao]}</span><Link href={`/plataforma/precificacao?produto=${produto.id}`} className="app-comercial-link" aria-label={`Analisar preço de ${produto.descricao}`}>Analisar preço <ArrowUpRight size={15} aria-hidden="true"/></Link></td>
+                <td role="cell" className="app-comercial-analise"><span className={`app-selo app-selo-${tom}`}>{ROTULOS[analise.situacao]}</span>{analise.situacao === 'SEM_PRECO' ? <button type="button" className="app-comercial-link" onClick={(evento) => evento.currentTarget.closest('tr')?.querySelector('input')?.focus()}>Informar preço de venda <ArrowUpRight size={15} aria-hidden="true"/></button> : <Link href={destino(produto.id, analise.situacao)} className="app-comercial-link" aria-label={`${ACOES[analise.situacao]} de ${produto.descricao}`}>{ACOES[analise.situacao]} <ArrowUpRight size={15} aria-hidden="true"/></Link>}</td>
               </tr>;
             })}</tbody>
           </table>

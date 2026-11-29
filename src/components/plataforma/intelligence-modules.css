@@ -77,6 +77,31 @@
 .app .app-int-historico .app-tabela td:first-child { min-width: 12rem; }
 .app .app-int-historico .app-tabela td:last-child { min-width: 12rem; max-width: 16rem; white-space: normal; }
 .app .app-int-ancora-legada { scroll-margin-top: 6rem; }
+.app .app-int-diagnostico { font-size: .9375rem; line-height: 1.65; max-width: 88ch; }
+.app .app-int-referencia { display: grid; grid-template-columns: minmax(12rem,1fr) minmax(0,2fr); gap: 1rem 2rem; padding-block: .25rem 1.25rem; border-bottom: 1px solid var(--line); }
+.app .app-int-referencia > div { display: grid; gap: .35rem; }
+.app .app-int-referencia span { color: var(--muted); font-size: .8125rem; }
+.app .app-int-referencia strong { font-size: 1.5rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+.app .app-int-referencia p,
+.app .app-int-consequencias p { color: var(--muted); font-size: .875rem; line-height: 1.65; max-width: 85ch; }
+.app .app-int-consequencias { display: grid; gap: .5rem; }
+.app .app-int-consequencias h3,
+.app .app-int-impacto h3,
+.app .app-int-cenarios-resumo h3 { font-size: 1rem; line-height: 1.5; font-weight: 700; }
+.app .app-int-consequencias strong { font-variant-numeric: tabular-nums; }
+.app .app-int-impacto { display: grid; gap: 1.25rem; padding-block: .25rem 1.5rem; border-bottom: 1px solid var(--line); }
+.app .app-int-impacto > div > p { font-size: .9375rem; line-height: 1.65; max-width: 85ch; margin-top: .35rem; }
+.app .app-int-impacto-dados { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem 1.5rem; margin: 0; }
+.app .app-int-impacto-dados > div { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+.app .app-int-impacto-dados dt,
+.app .app-int-impacto-dados small { font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.app .app-int-impacto-dados dd { font-size: 1.5rem; line-height: 1.4; font-weight: 700; font-variant-numeric: tabular-nums; margin: 0; }
+.app .app-int-cenarios-resumo { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem 2rem; }
+.app .app-int-cenarios-resumo > div { display: grid; align-content: start; gap: .75rem; min-width: 0; }
+.app .app-int-cenarios-resumo dl { display: grid; gap: .5rem; margin: 0; }
+.app .app-int-cenarios-resumo dl > div { display: flex; justify-content: space-between; gap: .75rem; font-size: .875rem; line-height: 1.5; }
+.app .app-int-cenarios-resumo dt { color: var(--muted); }
+.app .app-int-cenarios-resumo dd { margin: 0; flex: none; font-weight: 700; font-variant-numeric: tabular-nums; }
 .app .app-int-detalhes summary:focus-visible,
 .app .app-int-metodo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: .25rem; }
 @media(min-width: 1700px) {
@@ -94,6 +119,9 @@
   .app .app-int-tributario .app-sim-form-reforma > p { grid-column: 1 / -1; }
 }
 @media(max-width: 640px) {
+  .app .app-int-referencia,
+  .app .app-int-impacto-dados,
+  .app .app-int-cenarios-resumo { grid-template-columns: minmax(0,1fr); }
   .app .app-int-precos { grid-template-columns: minmax(0,1fr); padding-block: 0 1.25rem; gap: 1.1rem; }
   .app .app-int-precos > div { grid-template-columns: minmax(0,1fr) auto; gap: .25rem .5rem; align-items: baseline; }
   .app .app-int-precos strong { font-size: 1.375rem; text-align: right; }

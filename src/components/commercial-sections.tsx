@@ -6,7 +6,7 @@ import { Check, Plus } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { FAQ } from './vendor/sections/faq/FAQ';
 import { ButtonLink } from './ui';
-import { landingPlans, landingPlanFAQ, landingPlanDisclaimer } from '@/lib/landing-plans';
+import { landingPlans, landingPlanFAQ, landingPlanDisclaimer, landingPlanPriceMessage, landingPlanPriceValues } from '@/lib/landing-plans';
 import './faq.css';
 import './landing-plans.css';
 
@@ -44,6 +44,6 @@ const questions = [
  ['exclusao','Posso solicitar a exclusão dos meus dados pessoais?','A LGPD prevê direitos de acesso, correção e eliminação nas hipóteses aplicáveis, com exceções legais de retenção. Você já pode limpar as preferências locais na Política de Cookies. O canal para solicitações sobre a futura operação está pendente de definição.'],
 ];
 export function PrismaFAQ() {
-  const { t } = useLocale();
-  return <div id="duvidas" className="section-pad faq-surface"><div className="container"><FAQ className="prisma-faq" id="faq" title={<><span className="faq-eyebrow" aria-hidden="true">FAQ</span>{t('Tudo o que você precisa saber.')}</>} indicator={<Plus size={18}/>} items={questions.map(([id,question,answer])=>({id,question:t(question),answer:<p>{t(answer)}</p>}))}/></div></div>;
+  const { t, money } = useLocale();
+  return <div id="duvidas" className="section-pad faq-surface"><div className="container"><FAQ className="prisma-faq" id="faq" title={<><span className="faq-eyebrow" aria-hidden="true">FAQ</span>{t('Tudo o que você precisa saber.')}</>} indicator={<Plus size={18}/>} items={questions.map(([id,question,answer])=>({id,question:t(question),answer:<p>{t(answer)}{id==='planos'&&<> {t(landingPlanPriceMessage,landingPlanPriceValues(money))}</>}</p>}))}/></div></div>;
 }

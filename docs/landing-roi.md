@@ -21,8 +21,8 @@ Referências visuais consultadas em navegador: Ramp e sua calculadora de economi
 
 | Plano, com 200 unidades e R$ 2,00 de melhoria | Contribuição | Assinatura | Saldo mensal | Saldo anual | Unidades |
 | --- | --- | --- | --- | --- | --- |
-| Essencial | R$ 400,00 | R$ 49,90 | R$ 350,10 | R$ 4.201,20 | 25 |
-| Intelligence | R$ 400,00 | R$ 99,90 | R$ 300,10 | R$ 3.601,20 | 50 |
+| Prisma Micro | R$ 400,00 | R$ 79,90 | R$ 320,10 | R$ 3.841,20 | 40 |
+| Prisma EPP | R$ 400,00 | R$ 149,90 | R$ 250,10 | R$ 3.001,20 | 75 |
 
 Trocar o plano mantém a hipótese editada; isso não presume resultados reais equivalentes. O gráfico usa contribuição como base quando ela cobre a mensalidade; em déficit, usa a assinatura como base e distingue parcela coberta e falta. Resultados negativos mantêm o mesmo protagonismo e texto explícito. Equilíbrio não é apresentado como ganho.
 

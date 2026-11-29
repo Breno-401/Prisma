@@ -4,7 +4,7 @@ import { Navigation } from '@/components/navigation';
 import { Hero } from '@/components/hero';
 import { FinancialDemo } from '@/components/financial-demo';
 import { TaxSection } from '@/components/tax-section';
-import { ReformTimeline, InvoiceExperience, OpportunityMonitor } from '@/components/tax-product-sections';
+import { ReformTimeline, OpportunityMonitor } from '@/components/tax-product-sections';
 import { CommercialPlans, PrismaFAQ } from '@/components/commercial-sections';
 import { FinalCTA } from '@/components/final-cta';
 import { Footer } from '@/components/footer';
@@ -31,5 +31,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <LandingMotion><LandingPrivacy><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><SectionTransition mode="soft-fade" height="0px" className="landing-surface-seam"/><FinancialDemo/><OpportunityMonitor/><LandingROI/><CommercialPlans/><PrismaFAQ/><FinalCTA/></main><Footer/></LandingPrivacy></LandingMotion>;
+  return <LandingMotion><LandingPrivacy><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><TaxSection/><SectionTransition mode="soft-fade" height="0px" className="landing-surface-seam"/><FinancialDemo/><OpportunityMonitor/><LandingROI/><CommercialPlans/><PrismaFAQ/><FinalCTA/></main><Footer/></LandingPrivacy></LandingMotion>;
 }

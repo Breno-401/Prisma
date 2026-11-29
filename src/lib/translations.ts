@@ -1,8 +1,12 @@
+import { roiViabilityTranslations } from './roi-viability-translations.ts';
+import { unifiedTaxTranslations } from './unified-tax-translations.ts';
 import { taxTranslations } from './tax-translations.ts';
 import { discoveryTranslations } from './discovery-translations.ts';
 
 // Portuguese is the canonical product copy; entries are English and Spanish.
 export const translations: Record<string, readonly [string, string]> = {
+  ...roiViabilityTranslations,
+  ...unifiedTaxTranslations,
   ...taxTranslations,
   ...discoveryTranslations,
   'Idioma': ['Language', 'Idioma'],

@@ -1,57 +1,70 @@
 'use client';
 
-import { useState, type CSSProperties } from 'react';
-import { Check } from 'lucide-react';
+import { useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, Check, FileText } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { LandingValue } from './landing-value';
 import { compareSuppliers, type TaxScenario } from '@/lib/commercial-scenarios';
-import './discovery.css';
+import './unified-tax.css';
 
 export function SupplierDemo() {
   const { t, money } = useLocale();
   const [regime, setRegime] = useState<TaxScenario>('simples');
   const [eligible, setEligible] = useState(false);
   const result = compareSuppliers(regime, eligible);
-  return <div id="fornecedores" className="supplier-experience" data-particle-quiet>
-    <div className="supplier-meaning">
+  const conclusion = result.useCredits
+    ? t('B custa {extra} a mais na nota, mas representa {difference} a menos no custo econômico desta hipótese.', { extra: money(result.suppliers[1].purchase - result.suppliers[0].purchase), difference: money(result.difference) })
+    : regime === 'regular'
+      ? t('Sem ativar a hipótese de créditos elegíveis, A continua com o menor custo: {difference} a menos nesta compra.', { difference: money(result.difference) })
+      : t('Sem descontar créditos próprios de IBS/CBS, A exige {difference} a menos nesta compra.', { difference: money(result.difference) });
+
+  function choose(next: TaxScenario) {
+    setRegime(next);
+    if (next === 'simples') setEligible(false);
+  }
+
+  return <div id="fornecedores" className="unified-tax-experience" data-particle-quiet>
+    <div className="unified-tax-heading">
       <h2 id="supplier-title">{t('O fornecedor mais barato nem sempre é o mais econômico.')}</h2>
-      <p>{t('Compare a compra do mesmo produto. Créditos são hipóteses sujeitas à elegibilidade e ao aproveitamento integral.')}</p>
+      <p>{t('Descubra como os créditos tributários podem mudar sua decisão de compra.')}</p>
     </div>
-    <div className="supplier-interaction">
-      <div className="supplier-controls" id="supplier-controls">
-        <p id="supplier-instruction">{t('Altere o regime tributário e veja como sua decisão de compra pode mudar.')}</p>
-        <fieldset className="supplier-regimes" aria-describedby="supplier-instruction">
-          <legend className="discovery-sr-only">{t('Cenário tributário')}</legend>
-          <label><input type="radio" name="supplier-regime" value="simples" checked={regime === 'simples'} onChange={() => setRegime('simples')}/><span>{t('Simples tradicional')}</span></label>
-          <label><input type="radio" name="supplier-regime" value="regular" checked={regime === 'regular'} onChange={() => setRegime('regular')}/><span>{t('Simples híbrido')}</span></label>
+    <div id="como-funciona" className="unified-tax-workspace">
+      <div className="unified-tax-controls">
+        <fieldset className="unified-tax-regimes" aria-describedby="unified-tax-assumptions">
+          <legend>{t('Compare os cenários tributários')}</legend>
+          <div>
+            <label><input type="radio" name="unified-tax-regime" value="simples" checked={regime === 'simples'} onChange={() => choose('simples')}/><span>{t('Simples tradicional')}</span></label>
+            <label><input type="radio" name="unified-tax-regime" value="regular" checked={regime === 'regular'} onChange={() => choose('regular')}/><span>{t('Simples híbrido')}<small>{t('IBS/CBS no regime regular')}</small></span></label>
+          </div>
         </fieldset>
-        <label className="supplier-eligibility"><input type="checkbox" checked={regime === 'regular' && eligible} disabled={regime === 'simples'} onChange={event => setEligible(event.target.checked)}/><span>{t('Simular créditos integralmente elegíveis e aproveitáveis')}<small>{regime === 'simples' ? t('No Simples tradicional, esta simulação não desconta créditos de IBS/CBS das compras.') : t('Marque somente para explorar essa hipótese. Créditos não são automáticos nem garantidos.')}</small></span></label>
+        <label className="unified-tax-eligibility">
+          <input type="checkbox" checked={regime === 'regular' && eligible} disabled={regime === 'simples'} onChange={(event) => setEligible(event.target.checked)}/>
+          <span>{t('Simular créditos elegíveis e integralmente aproveitáveis')}<small>{regime === 'simples' ? t('Sem créditos próprios de IBS/CBS neste cenário.') : t('Hipótese ilustrativa a confirmar. Créditos não são automáticos.')}</small></span>
+        </label>
       </div>
-      <div className="supplier-context" aria-live="polite" aria-atomic="true" data-result={regime + '-' + result.useCredits}>
-        <span>{result.useCredits ? t('Com os créditos simulados') : t('Sem descontar créditos')}</span>
-        <strong>{t('Fornecedor ')}{result.preferred}</strong>
-        <p><LandingValue>{money(result.difference)}</LandingValue>{t(' a menos no custo desta compra.')}</p>
-        <p className="supplier-conclusion">{result.useCredits
-          ? t('Nesta hipótese, B custa mais na nota, mas representa menos para a empresa após os créditos simulados.')
-          : regime === 'regular'
-            ? t('Sem confirmar a hipótese de créditos, A continua com o menor custo. Compare também frete e condições de pagamento.')
-            : t('Sem descontar créditos, A exige menos dinheiro nesta compra. Compare também frete e condições de pagamento.')}</p>
-      </div>
-      <div className="supplier-options">{result.suppliers.map(supplier => {
-        const preferred = result.preferred === supplier.id;
-        return <div className="supplier-offer" key={supplier.id} data-preferred={preferred}>
-          <div className="supplier-offer-heading"><span>{t('Fornecedor ')}{supplier.id}</span><span className="supplier-verdict">{preferred && <Check size={13} aria-hidden="true"/>}{preferred ? t('Menor custo') : t('Maior custo')}</span></div>
-          <div className="supplier-cash"><span>{t('Valor da compra')}</span><strong>{money(supplier.purchase)}</strong></div>
-          <details className="editorial-detail supplier-credit-details"><summary>{t('Ver créditos da simulação')}</summary><dl className="supplier-credit-ledger"><div><dt>{t('Crédito potencial')}</dt><dd>{money(supplier.potentialCredit)}</dd></div><div><dt>{t('Crédito utilizado nesta simulação')}</dt><dd><LandingValue>{money(supplier.consideredCredit)}</LandingValue></dd></div></dl></details>
-          <div className="supplier-net"><span title={t('Custo econômico estimado')}>{t('Quanto essa compra representa para sua empresa')}</span><strong><LandingValue>{money(supplier.netCost)}</LandingValue></strong></div>
-          <div className="supplier-cost-track" aria-hidden="true"><span style={{ '--supplier-ratio': supplier.netCost / 1050 } as CSSProperties}/></div>
-        </div>;
+      <p id="unified-tax-assumptions" className="unified-tax-assumptions">{t('Duas notas fictícias. Mesmo produto, quantidade e condições de compra; nenhum arquivo real é processado.')}</p>
+      <div className="unified-tax-invoices">{result.suppliers.map((supplier) => {
+        const preferred = supplier.id === result.preferred;
+        return <article className="unified-tax-invoice" data-preferred={preferred} key={supplier.id} aria-labelledby={`unified-supplier-${supplier.id}`}>
+          <header>
+            <div><FileText size={19} aria-hidden="true"/><h3 id={`unified-supplier-${supplier.id}`}>{t('Fornecedor {supplier}', { supplier: supplier.id })}</h3></div>
+            <span className="unified-tax-invoice-label">{t('Nota fictícia {supplier}', { supplier: supplier.id })}</span>
+          </header>
+          <dl>
+            <div className="unified-tax-cash"><dt>{t('Valor pago ao fornecedor')}</dt><dd>{money(supplier.purchase)}</dd></div>
+            <div><dt>{t('Crédito potencial hipotético')}</dt><dd>{money(supplier.potentialCredit)}</dd></div>
+            <div className="unified-tax-credit"><dt>{t('Crédito considerado neste cenário')}</dt><dd><LandingValue>{money(supplier.consideredCredit)}</LandingValue></dd></div>
+            <div className="unified-tax-economic"><dt>{t('Custo econômico estimado')}</dt><dd><LandingValue>{money(supplier.netCost)}</LandingValue></dd></div>
+          </dl>
+          <div className="unified-tax-verdict">{preferred ? <span><Check size={14} aria-hidden="true"/>{t('Menor custo neste cenário')}</span> : <span>{t('Compare além do valor da nota')}</span>}</div>
+        </article>;
       })}</div>
-      <details className="supplier-settings"><summary>{t('Entender regimes, créditos e condições')}</summary>
-        <p>{t('O regime regular também pode se aplicar ao optante pelo Simples, conforme sua opção e as regras legais.')}</p>
-        <table className="comparison-table"><caption>{t('Compra consolidada: considere frete e descontos negociados. Valores hipotéticos, sem alíquotas oficiais.')}</caption><thead><tr><th scope="col">{t('Nesta compra')}</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr><th scope="row">{t('Possível crédito')}</th><td>{money(30)}</td><td>{money(120)}</td></tr><tr><th scope="row">{t('Crédito utilizado nesta simulação')}</th>{result.suppliers.map(s => <td key={s.id}>{money(s.consideredCredit)}</td>)}</tr></tbody></table>
-        <p>{t('Créditos só são descontados se você marcar a hipótese de elegibilidade. Não representam valores efetivamente apropriados ou utilizados.')}</p>
-      </details>
+      <div className="unified-tax-result">
+        <div aria-live="polite" aria-atomic="true"><strong>{t('Fornecedor {supplier}', { supplier: result.preferred })}</strong><p>{conclusion}</p></div>
+        <Link href="/plataforma/tributario" className="button button-secondary">{t('Explorar análise tributária')}<ArrowRight size={16} aria-hidden="true"/></Link>
+      </div>
+      <p className="unified-tax-caution">{t('O valor pago não muda. Crédito não é desconto do fornecedor, depósito imediato ou benefício garantido. O híbrido não é necessariamente mais vantajoso.')}</p>
     </div>
   </div>;
 }

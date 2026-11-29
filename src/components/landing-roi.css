@@ -37,6 +37,7 @@
 .prisma-landing .roi-plans input:focus-visible +span { outline:2px solid var(--accent); outline-offset:3px; }
 .prisma-landing .roi-plan-note,.prisma-landing .roi-disclaimer { color:var(--muted); font-size:11px; line-height:1.9; }
 .prisma-landing .roi-plan-note { margin-top:-12px; }
+.prisma-landing .roi-controls >.roi-plan-note { grid-column:1/-1; margin-top:0; }
 .prisma-landing .roi-reset { justify-self:start; font-size:12px; margin-top:0; }
 .prisma-landing .roi-statement { height:100%; min-height:0; padding:24px; display:flex; flex-direction:column; gap:14px; border:1px solid var(--line); border-radius:14px; background:var(--paper); box-shadow:0 16px 46px #07152f0d; }
 .prisma-landing .roi-statement >header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:9px; font-size:10px; line-height:1.5; color:var(--muted); }

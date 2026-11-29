@@ -78,7 +78,7 @@ export function FormularioParametros({ parametros }: { parametros: Parametros })
     <form onSubmit={salvar} onChange={(evento) => prever(evento.currentTarget)} className="app-parametros app-int-parametros" aria-labelledby="parametros">
       <h3 id="parametros">Despesas e metas da loja</h3>
       {estado.erro && <Mensagem tipo="erro">{estado.erro}</Mensagem>}
-      {estado.salvo && !estado.erro && <Mensagem tipo="aviso">Parâmetros aplicados. Os preços sugeridos já foram recalculados.</Mensagem>}
+      {estado.salvo && !estado.erro && <Mensagem tipo="aviso">Parâmetros aplicados. As referências de preço para a meta já foram recalculadas.</Mensagem>}
 
       <fieldset>
         <legend>Despesas variáveis, em % do preço de venda</legend>
@@ -105,7 +105,7 @@ export function FormularioParametros({ parametros }: { parametros: Parametros })
         </div>
       </fieldset>
 
-      {previa != null && <p className={`app-mensagem ${previa >= 100 ? 'app-mensagem-aviso' : ''}`} role="status">Prévia: despesas, impostos e margem padrão ocupam {previa.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}% do preço.{previa >= 100 ? ' A soma precisa ficar abaixo de 100% para haver um preço sugerido válido.' : ' Aplique os parâmetros para recalcular os produtos.'}</p>}
+      {previa != null && <p className={`app-mensagem ${previa >= 100 ? 'app-mensagem-aviso' : ''}`} role="status">Prévia: despesas, impostos e margem padrão ocupam {previa.toLocaleString('pt-BR', { maximumFractionDigits: 2 })}% do preço.{previa >= 100 ? ' A soma precisa ficar abaixo de 100% para haver uma referência de preço válida.' : ' Aplique os parâmetros para recalcular os produtos.'}</p>}
       <div className="app-acoes-form"><button type="submit" className="button button-primary">Aplicar parâmetros</button></div>
     </form>
   );

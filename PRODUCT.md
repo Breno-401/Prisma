@@ -20,9 +20,9 @@ Inteligência tributária e precificação para o varejo. Slogan: Enxergue além
 
 ## Capabilities and Constraints
 
-Landing pública com timeline, XML ilustrativo em três etapas, comparação de fornecedores, referências editáveis de preço, monitor conceitual, planos e FAQ. Sem importação real, motor fiscal, autenticação, banco, dashboard, pagamentos ou monitoramento ativo.
+Landing pública com timeline, comparação tributária compartilhada de fornecedores, referências editáveis de preço, monitor conceitual, viabilidade da assinatura, planos e FAQ. Sem importação real, motor fiscal, autenticação, banco, dashboard, pagamentos ou monitoramento ativo.
 Simples tradicional não deduz créditos na demonstração. Híbrido exige hipótese explícita de elegibilidade e aproveitamento integral. Desembolso, crédito potencial e custo econômico são distintos.
-Contribuição não é lucro líquido. O mínimo cobre custos modelados; taxas e mercado são hipotéticos. Sem garantia de economia ou demanda. Planos R$ 49,90/R$ 99,90 são propostas em validação.
+Contribuição não é lucro líquido. O mínimo cobre custos modelados; taxas e mercado são hipotéticos. Sem garantia de economia ou demanda. Planos R$ 79,90/R$ 149,90 são propostas em validação.
 
 ## Brand Commitments
 
@@ -34,8 +34,8 @@ Briefing e fontes oficiais da Receita Federal vinculadas na interface. XML: dez 
 
 ## Consolidação da primeira versão pública
 
-Planos propostos atuais: Prisma Micro (R$ 49,90/mês, MEI/ME) e Prisma EPP (R$ 99,90/mês, EPP), com consulta tributária planejada nos dois. Porte empresarial não define regime ou elegibilidade de créditos. Preços e metadados comerciais têm fonte única em src/lib/landing-plans.ts.
+Planos propostos atuais: Prisma Micro (R$ 79,90/mês, MEI/ME) e Prisma EPP (R$ 149,90/mês, EPP), com consulta tributária planejada nos dois. Porte empresarial não define regime ou elegibilidade de créditos. Preços e metadados comerciais têm fonte única em src/lib/landing-plans.ts.
 
-A consulta pública atual usa compra fictícia de R$ 1.000,00, R$ 300,00 de débitos e R$ 120,00 de crédito hipotético do mesmo tributo. O híbrido somente considera o crédito com hipótese explícita de elegibilidade; não é uma alíquota oficial nem análise fiscal real. IBS/CBS exigem cálculos próprios em operação real.
+A comparação pública atual usa compras fictícias de R$ 1.000,00 e R$ 1.050,00, com créditos hipotéticos de R$ 30,00 e R$ 120,00. O híbrido somente considera o crédito com hipótese explícita de elegibilidade; não é uma alíquota oficial nem análise fiscal real. IBS/CBS exigem cálculos próprios em operação real.
 
 A demonstração interna do Mateus foi integrada sem login e sem conexão ativa com Supabase, somente com dados fictícios em memória. Funcionalidades reais de banco, autenticação, importação e motores permanecem no escopo dele. A publicação no Netlify será manual, baseada na exportação out/; não há deploy nesta entrega.

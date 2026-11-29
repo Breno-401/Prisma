@@ -52,7 +52,7 @@ export function FormularioTributario({ parametros, simples }: { parametros: Para
       <h3 id="hipoteses">Créditos e hipóteses da simulação</h3>
       <Mensagem tipo="aviso">Alíquotas demonstrativas, não oficiais ou definitivas. O aproveitamento de crédito depende de elegibilidade e validação fiscal; nenhum crédito é confirmado aqui.</Mensagem>
       {estado.erro && <Mensagem tipo="erro">{estado.erro}</Mensagem>}
-      {estado.salvo && !estado.erro && <Mensagem tipo="aviso">Hipóteses aplicadas. Custos líquidos e preços sugeridos foram recalculados.</Mensagem>}
+      {estado.salvo && !estado.erro && <Mensagem tipo="aviso">Hipóteses aplicadas. Custos econômicos e referências de preço para a meta foram recalculados.</Mensagem>}
 
       <fieldset>
         <legend>Hipótese de créditos no cenário atual</legend>
