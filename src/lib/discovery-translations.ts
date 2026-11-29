@@ -1,9 +1,11 @@
+import { editorialTranslations } from './editorial-translations.ts';
 import { commercialRefinementTranslations } from './commercial-refinement-translations.ts';
 import { commercialPrivacyTranslations } from './commercial-privacy-translations.ts';
 // Copy used only by the public landing demonstrations.
 import { roiTranslations } from './roi-translations.ts';
 export const discoveryTranslations: Record<string, readonly [string, string]> = {
   ...roiTranslations,
+  ...editorialTranslations,
   ...commercialPrivacyTranslations,
   ...commercialRefinementTranslations,
   "Simples tradicional": [

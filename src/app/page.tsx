@@ -4,9 +4,8 @@ import { Navigation } from '@/components/navigation';
 import { Hero } from '@/components/hero';
 import { FinancialDemo } from '@/components/financial-demo';
 import { TaxSection } from '@/components/tax-section';
-import { HowItWorks } from '@/components/how-it-works';
 import { ReformTimeline, InvoiceExperience, OpportunityMonitor } from '@/components/tax-product-sections';
-import { CommercialPlans, RetailScope, PrismaFAQ } from '@/components/commercial-sections';
+import { CommercialPlans, PrismaFAQ } from '@/components/commercial-sections';
 import { FinalCTA } from '@/components/final-cta';
 import { Footer } from '@/components/footer';
 import { LandingROI } from '@/components/landing-roi';
@@ -18,6 +17,7 @@ import './art-direction.css';
 import './tax-product.css';
 import './commercial-sections.css';
 import './refinement.css';
+import './editorial.css';
 
 export const metadata: Metadata = {
   title: 'PRISMA | Inteligência tributária e precificação para o varejo',
@@ -30,5 +30,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <LandingMotion><LandingPrivacy><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><SectionTransition mode="soft-fade" height="0px" className="landing-surface-seam"/><FinancialDemo/><OpportunityMonitor/><HowItWorks/><LandingROI/><CommercialPlans/><RetailScope/><PrismaFAQ/><FinalCTA/></main><Footer/></LandingPrivacy></LandingMotion>;
+  return <LandingMotion><LandingPrivacy><AmbientParticles/><Navigation/><main id="main-content"><Hero/><ReformTimeline/><InvoiceExperience/><TaxSection/><SectionTransition mode="soft-fade" height="0px" className="landing-surface-seam"/><FinancialDemo/><OpportunityMonitor/><LandingROI/><CommercialPlans/><PrismaFAQ/><FinalCTA/></main><Footer/></LandingPrivacy></LandingMotion>;
 }

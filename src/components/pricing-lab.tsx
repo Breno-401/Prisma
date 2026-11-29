@@ -41,12 +41,12 @@ export function PricingLab() {
           <span className="expense-part" style={{width:`${variableCost/basis*100}%`}}/>
           <span className="tax-part" style={{width:`${taxCost/basis*100}%`}}/>
           <span className="contribution-part" style={{width:`${Math.max(0,result.contribution)/basis*100}%`}}/>
-        </div><dl className="composition-legend">
+        </div><details className="editorial-detail"><summary>{t('Ver composição da venda')}</summary><dl className="composition-legend">
           <div><dt><i className="cost-part"/>{t('Aquisição')}</dt><dd>{money(numbers.cost)}</dd></div>
           <div><dt><i className="expense-part"/>{t('Despesas')}</dt><dd>{money(variableCost)}</dd></div>
           <div><dt><i className="tax-part"/>{t('Tributos')}</dt><dd>{money(taxCost)}</dd></div>
           <div><dt><i className="contribution-part"/>{t('Contribuição')}</dt><dd>{money(result.contribution)}</dd></div>
-        </dl></div>
+        </dl></details></div>
       </div>
       {result.target===null&&<p className="pricing-error">{t('A margem desejada não cabe nessas premissas. Reduza as taxas ou a margem para calcular um alvo finito.')}</p>}
       {result.contribution<0&&<p className="pricing-error">{t('Nesta hipótese, os custos superam o preço de venda.')}</p>}

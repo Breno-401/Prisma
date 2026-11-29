@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Check, ArrowRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { LandingValue } from './landing-value';
 import { compareSuppliers, type TaxScenario } from '@/lib/commercial-scenarios';
@@ -16,7 +16,6 @@ export function SupplierDemo() {
     <div className="supplier-meaning">
       <h2 id="supplier-title">{t('O fornecedor mais barato nem sempre é o mais econômico.')}</h2>
       <p>{t('Compare a compra do mesmo produto. Créditos são hipóteses sujeitas à elegibilidade e ao aproveitamento integral.')}</p>
-      <a className="inline-action supplier-next" href="#supplier-controls">{t('Comparar minhas compras')} <ArrowRight size={15} aria-hidden="true"/></a>
     </div>
     <div className="supplier-interaction">
       <div className="supplier-controls" id="supplier-controls">
@@ -43,7 +42,7 @@ export function SupplierDemo() {
         return <div className="supplier-offer" key={supplier.id} data-preferred={preferred}>
           <div className="supplier-offer-heading"><span>{t('Fornecedor ')}{supplier.id}</span><span className="supplier-verdict">{preferred && <Check size={13} aria-hidden="true"/>}{preferred ? t('Menor custo') : t('Maior custo')}</span></div>
           <div className="supplier-cash"><span>{t('Valor da compra')}</span><strong>{money(supplier.purchase)}</strong></div>
-          <dl className="supplier-credit-ledger"><div><dt>{t('Crédito potencial')}</dt><dd>{money(supplier.potentialCredit)}</dd></div><div><dt>{t('Crédito utilizado nesta simulação')}</dt><dd><LandingValue>{money(supplier.consideredCredit)}</LandingValue></dd></div></dl>
+          <details className="editorial-detail supplier-credit-details"><summary>{t('Ver créditos da simulação')}</summary><dl className="supplier-credit-ledger"><div><dt>{t('Crédito potencial')}</dt><dd>{money(supplier.potentialCredit)}</dd></div><div><dt>{t('Crédito utilizado nesta simulação')}</dt><dd><LandingValue>{money(supplier.consideredCredit)}</LandingValue></dd></div></dl></details>
           <div className="supplier-net"><span title={t('Custo econômico estimado')}>{t('Quanto essa compra representa para sua empresa')}</span><strong><LandingValue>{money(supplier.netCost)}</LandingValue></strong></div>
           <div className="supplier-cost-track" aria-hidden="true"><span style={{ '--supplier-ratio': supplier.netCost / 1050 } as CSSProperties}/></div>
         </div>;
