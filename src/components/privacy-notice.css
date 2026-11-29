@@ -1,0 +1,24 @@
+/* Public landing only: independent of content reveal/overflow and particle canvas. */
+.prisma-landing .privacy-widget { position:fixed; z-index:90; right:24px; bottom:max(24px,env(safe-area-inset-bottom)); width:min(500px,calc(100% - 48px)); max-height:calc(100dvh - 110px); overflow-y:auto; overscroll-behavior:contain; margin:0; padding:20px 24px; border:1px solid var(--line); border-radius:14px; background:var(--paper); color:var(--ink); box-shadow:0 12px 40px #07152f26; font-size:13px; line-height:1.75; animation:privacy-notice-in 220ms cubic-bezier(.22,1,.36,1); }
+.prisma-landing .privacy-widget >header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.prisma-landing .privacy-widget >header >svg { flex:none; color:var(--accent); }
+.prisma-landing .privacy-widget h2 { flex:1; font:inherit; font-size:16px; line-height:1.4; font-weight:650; letter-spacing:-.02em; }
+.prisma-landing .privacy-widget p { color:var(--muted); }
+.prisma-landing .privacy-close { min-width:44px; min-height:44px; display:grid; place-items:center; border:0; border-radius:50%; color:var(--muted); background:transparent; cursor:pointer; margin:-10px -10px -10px 0; }
+.prisma-landing .privacy-close:hover { color:var(--ink); background:var(--soft); }
+.prisma-landing .privacy-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin-top:14px; }
+.prisma-landing .privacy-action { min-height:44px; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--soft); color:var(--ink); font:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.prisma-landing .privacy-primary { background:#0657f9; color:white; border-color:#0657f9; }
+.prisma-landing .privacy-policy-link { display:inline-block; padding-top:14px; color:var(--accent); text-underline-offset:4px; font-size:12px; }
+.prisma-landing .privacy-preferences { display:grid; gap:16px; }
+.prisma-landing .privacy-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.prisma-landing .privacy-fields label { display:grid; gap:6px; min-width:0; font-size:12px; font-weight:600; }
+.prisma-landing .privacy-fields select { width:100%; min-width:0; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:6px; background:var(--soft); color:var(--ink); font:inherit; font-weight:400; }
+.prisma-landing .privacy-text-action { min-height:44px; border:0; background:transparent; color:var(--accent); font:inherit; font-size:12px; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+.prisma-landing .footer-privacy-action { min-height:44px; padding:0; border:0; background:transparent; color:var(--ink); font:inherit; text-align:left; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+.prisma-landing .prisma-footer >div:has(>.footer-privacy-action) { grid-column:1/-1; opacity:1; }
+[data-theme='dark'] .prisma-landing .privacy-widget { box-shadow:0 12px 40px #00000042; }
+@keyframes privacy-notice-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+@media(max-width:600px) { .prisma-landing .privacy-widget { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); width:calc(100% - 24px); padding:18px; } .prisma-landing .privacy-actions .privacy-action { flex:1; } }
+@media(prefers-reduced-motion:reduce) { .prisma-landing .privacy-widget { animation:none; } }
+@media print { .prisma-landing .privacy-widget,.prisma-landing .footer-privacy-action { display:none; } }

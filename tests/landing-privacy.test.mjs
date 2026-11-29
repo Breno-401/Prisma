@@ -1,9 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {clearLandingPreferences} from '../src/lib/landing-privacy.ts';
+import {clearLandingPreferences,isPrivacyNoticeDismissed,dismissPrivacyNotice,privacyNoticeKey} from '../src/lib/landing-privacy.ts';
 import {institutionalDocuments} from '../src/lib/institutional-content.ts';
 import {translate} from '../src/lib/locale.ts';
 import {translations} from '../src/lib/translations.ts';
 test('limpeza remove somente tema e idioma, preservando dados de outros módulos',()=>{const data=new Map([['prisma-theme','dark'],['prisma-locale','es'],['internal-session','preserve']]);clearLandingPreferences({removeItem:key=>data.delete(key)});assert.deepEqual([...data],[['internal-session','preserve']]);});
 test('falha de armazenamento é propagada para recuperação acessível da interface',()=>{assert.throws(()=>clearLandingPreferences({removeItem(){throw new Error('blocked');}}),/blocked/);});
+test('primeiro acesso e registro inválido exibem aviso; ciência é persistida sem consentimento fictício',()=>{const data=new Map();const storage={getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};assert.equal(isPrivacyNoticeDismissed(storage),false);data.set(privacyNoticeKey,'accepted-all');assert.equal(isPrivacyNoticeDismissed(storage),false);dismissPrivacyNotice(storage);assert.equal(isPrivacyNoticeDismissed(storage),true);assert.equal(data.get(privacyNoticeKey),'dismissed');assert.equal(data.size,1);});
+test('armazenamento bloqueado não impede exibição ou dispensa durante a sessão',()=>{const blocked={getItem(){throw Error('blocked');},setItem(){throw Error('blocked');}};assert.equal(isPrivacyNoticeDismissed(blocked),false);assert.doesNotThrow(()=>dismissPrivacyNotice(blocked));});
 test('políticas têm títulos e conteúdo traduzidos integralmente para inglês e espanhol',()=>{for(const doc of Object.values(institutionalDocuments)){for(const source of [doc.title,...doc.sections.flatMap(([,heading,body])=>[heading,body])]){for(const locale of ['en','es']){assert.ok(translations[source],source.slice(0,50));assert.equal(translate(source,locale),translations[source][locale==='en'?0:1]);}}}});

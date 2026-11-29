@@ -26,7 +26,7 @@ export const institutionalDocuments = {
       [
         "retencao",
         "Armazenamento e retenção",
-        "Valores simulados não são persistidos por esta landing. Tema e idioma permanecem no localStorage até a limpeza pelo visitante ou pelo navegador. O provedor que vier a hospedar o site poderá tratar registros técnicos, como IP e horário de acesso. Provedor, finalidade, base legal e prazo desses registros precisam ser confirmados antes da publicação operacional. Não se declara aqui um prazo de retenção ainda não definido."
+        "Valores simulados não são persistidos por esta landing. Tema e idioma permanecem no localStorage até a limpeza pelo visitante ou pelo navegador. O provedor que vier a hospedar o site poderá tratar registros técnicos, como IP e horário de acesso. Provedor, finalidade, base legal e prazo desses registros precisam ser confirmados antes da publicação operacional. Não se declara aqui um prazo de retenção ainda não definido. O fechamento do aviso informativo também é lembrado localmente, sem representar consentimento para rastreamento."
       ],
       [
         "prestadores",
@@ -46,7 +46,7 @@ export const institutionalDocuments = {
       [
         "inventario",
         "O que esta landing utiliza",
-        "A inspeção do código identificou duas chaves de localStorage: prisma-theme (tema claro ou escuro) e prisma-locale (português, inglês ou espanhol). localStorage é armazenamento do navegador, não um cookie enviado automaticamente em cada requisição. Ambas lembram escolhas de apresentação."
+        "A landing usa localStorage para tema (prisma-theme), idioma (prisma-locale) e fechamento do aviso informativo (prisma-privacy-notice-v1). Esses registros permanecem neste navegador até sua limpeza e não autorizam rastreamento opcional."
       ],
       [
         "opcionais",

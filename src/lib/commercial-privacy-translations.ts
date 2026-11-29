@@ -230,5 +230,57 @@ export const commercialPrivacyTranslations: Record<string, readonly [string,stri
   "Planos de R$ 49,90 e R$ 99,90 mensais são propostas em validação. Disponibilidade de funcionalidades, cobertura regional, regras de contratação, suporte, cancelamento, identificação do fornecedor e políticas da aplicação interna ainda precisam ser definidos e informados antes de uma oferta operacional. Estes termos preliminares não eliminam direitos legais nem representam isenção absoluta de responsabilidade.": [
     "Monthly plans of BRL 49.90 and BRL 99.90 are proposals under validation. Feature availability, regional coverage, contracting rules, support, cancellation, provider identity and internal application policies must still be defined and disclosed before an operational offer. These preliminary terms do not remove legal rights or provide an absolute exclusion of liability.",
     "Los planes mensuales de 49,90 BRL y 99,90 BRL son propuestas en validación. La disponibilidad de funcionalidades, cobertura regional, contratación, soporte, cancelación, identidad del proveedor y políticas de la aplicación interna deben definirse e informarse antes de una oferta operativa. Estos términos preliminares no eliminan derechos legales ni representan una exención absoluta de responsabilidad."
+  ],
+  "Guardamos preferências de apresentação e o fechamento deste aviso no navegador. Não usamos cookies de publicidade ou analytics nesta demonstração.": [
+    "We remember presentation preferences and dismissal of this notice in your browser. This demo uses no advertising or analytics cookies.",
+    "Guardamos preferencias de presentación y el cierre de este aviso en tu navegador. Esta demostración no usa cookies publicitarias ni de analytics."
+  ],
+  "Não há cookies opcionais para autorizar. Aqui você controla apenas a apresentação da página.": [
+    "There are no optional cookies to authorize. Here you only control the page presentation.",
+    "No hay cookies opcionales que autorizar. Aquí solo controlas la presentación de la página."
+  ],
+  "Tema": [
+    "Theme",
+    "Tema"
+  ],
+  "Usar tema do sistema": [
+    "Use system theme",
+    "Usar tema del sistema"
+  ],
+  "Claro": [
+    "Light",
+    "Claro"
+  ],
+  "Escuro": [
+    "Dark",
+    "Oscuro"
+  ],
+  "Salvar preferências": [
+    "Save preferences",
+    "Guardar preferencias"
+  ],
+  "Restaurar tema do sistema e português": [
+    "Restore system theme and Portuguese",
+    "Restaurar tema del sistema y portugués"
+  ],
+  "Entendi": [
+    "Got it",
+    "Entendido"
+  ],
+  "Fechar aviso de privacidade": [
+    "Dismiss privacy notice",
+    "Cerrar aviso de privacidad"
+  ],
+  "A landing usa localStorage para tema (prisma-theme), idioma (prisma-locale) e fechamento do aviso informativo (prisma-privacy-notice-v1). Esses registros permanecem neste navegador até sua limpeza e não autorizam rastreamento opcional.": [
+    "The landing page uses localStorage for theme (prisma-theme), language (prisma-locale) and dismissal of the information notice (prisma-privacy-notice-v1). These records remain in this browser until cleared and do not authorize optional tracking.",
+    "La landing usa localStorage para tema (prisma-theme), idioma (prisma-locale) y cierre del aviso informativo (prisma-privacy-notice-v1). Estos registros permanecen en este navegador hasta su limpieza y no autorizan rastreo opcional."
+  ],
+  "Valores simulados não são persistidos por esta landing. Tema e idioma permanecem no localStorage até a limpeza pelo visitante ou pelo navegador. O provedor que vier a hospedar o site poderá tratar registros técnicos, como IP e horário de acesso. Provedor, finalidade, base legal e prazo desses registros precisam ser confirmados antes da publicação operacional. Não se declara aqui um prazo de retenção ainda não definido. O fechamento do aviso informativo também é lembrado localmente, sem representar consentimento para rastreamento.": [
+    "Simulated values are not persisted by this landing page. Theme and language remain in localStorage until cleared by the visitor or browser. The future hosting provider may process technical logs such as IP addresses and access times. The provider, purpose, legal basis and log retention period must be confirmed before operational publication. No undefined retention period is asserted here. Dismissal of the information notice is also remembered locally, without representing tracking consent.",
+    "Los valores simulados no se guardan de forma persistente en esta landing. Tema e idioma permanecen en localStorage hasta su eliminación por el visitante o navegador. El futuro proveedor de alojamiento podrá tratar registros técnicos, como IP y hora de acceso. Proveedor, finalidad, base legal y plazo de estos registros deben confirmarse antes de la publicación operativa. No se afirma aquí un plazo aún no definido. El cierre del aviso informativo también se recuerda localmente, sin representar consentimiento para rastreo."
+  ],
+  "Reexibir aviso informativo": [
+    "Show information notice again",
+    "Volver a mostrar el aviso informativo"
   ]
 };
