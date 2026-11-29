@@ -8,7 +8,14 @@ import { useDemo } from '@/components/plataforma/demo';
 import { listarProdutos, precificacao } from '@/lib/demo/motor';
 import { data, moeda, percentual } from '@/lib/formatar';
 import type { SituacaoPreco } from '@/lib/tipos-api';
+import { BotaoExportar, ThOrdenavel, useOrdenacao } from '@/components/plataforma/tabela';
+import type { Produto } from '@/lib/tipos-api';
 import { CampoPreco } from './campo-preco';
+
+type ColunaProduto = 'produto' | 'custo' | 'preco' | 'bruta' | 'liquida' | 'situacao';
+const GRAVIDADE: Record<SituacaoPreco, number> = { PREJUIZO: 0, INVIAVEL: 1, ABAIXO_DA_META: 2, SEM_PRECO: 3, SEM_CUSTO: 4, NA_META: 5 };
+const custoDe = (p: Produto) => p.ultimoCustoLiquidoUnitario ?? p.ultimoCustoUnitario;
+const margemBrutaDe = (p: Produto) => { const c = custoDe(p); return c != null && p.precoVenda != null && p.precoVenda > 0 ? (p.precoVenda - c) / p.precoVenda : null; };
 
 const FILTROS = [
   ['todos', 'Todos'], ['sem-preco', 'Sem preço'], ['abaixo-meta', 'Abaixo da meta'], ['negativa', 'Resultado negativo'],
@@ -57,6 +64,11 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
       && normalizar(`${produto.descricao} ${produto.gtin ?? ''} ${produto.codigoFornecedor ?? ''}`).includes(normalizar(busca.trim()));
   });
 
+  const { ordenados, ordem, alternar } = useOrdenacao<Produto, ColunaProduto>(visiveis, {
+    produto: (p) => p.descricao, custo: custoDe, preco: (p) => p.precoVenda, bruta: margemBrutaDe,
+    liquida: (p) => analises.get(p.id)?.margemLiquida, situacao: (p) => GRAVIDADE[analises.get(p.id)!.situacao],
+  }, { coluna: 'situacao', direcao: 'asc' });
+
   return <div className="app-comercial">
     <section className="app-comercial-diagnostico" aria-labelledby="saude-produtos">
       <div className="app-comercial-diagnostico-topo">
@@ -81,6 +93,14 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
           <Search size={18} aria-hidden="true"/>
           <input id="pesquisa-produtos" type="search" value={busca} onChange={(event) => setBusca(event.target.value)} placeholder="Buscar produto, EAN ou código"/>
         </div>
+        <BotaoExportar nomeArquivo="produtos" linhas={ordenados} colunas={[
+          { titulo: 'Produto', valor: (p) => p.descricao }, { titulo: 'EAN', valor: (p) => p.gtin },
+          { titulo: 'Unidade', valor: (p) => p.unidade }, { titulo: 'Último fornecedor', valor: (p) => p.ultimoFornecedor },
+          { titulo: 'Custo unitário líquido (R$)', valor: custoDe }, { titulo: 'Preço de venda (R$)', valor: (p) => p.precoVenda },
+          { titulo: 'Margem bruta (%)', valor: (p) => { const m = margemBrutaDe(p); return m == null ? null : Math.round(m * 1000) / 10; } },
+          { titulo: 'Margem após despesas (%)', valor: (p) => analises.get(p.id)?.margemLiquida },
+          { titulo: 'Situação', valor: (p) => ROTULOS[analises.get(p.id)!.situacao] },
+        ]}/>
       </div>
       <div className="app-filtros app-comercial-filtros" role="group" aria-label="Filtrar produtos">
         {FILTROS.map(([id, rotulo]) => <button key={id} type="button" aria-pressed={filtro === id} onClick={() => setFiltro(id)}>{rotulo}<span>{contagens[id]}</span></button>)}
@@ -90,8 +110,15 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
       {visiveis.length === 0 ? <div className="app-cartao app-vazio"><h3>Nenhum produto corresponde à pesquisa</h3><p>Experimente outro nome ou remova os filtros para ver os produtos das notas.</p><button className="button button-secondary" onClick={() => { setBusca(''); setFiltro('todos'); setProdutoSelecionado(null); }}>Limpar filtros</button></div>
         : <div className="app-tabela-rolagem app-comercial-tabela" tabIndex={0} role="region" aria-label="Produtos identificados nas notas">
           <table className="app-tabela" role="table">
-            <thead role="rowgroup"><tr role="row"><th scope="col">Produto / origem do custo</th><th scope="col" className="num">Custo unitário líquido</th><th scope="col">Preço de venda</th><th scope="col" className="num">Margem bruta</th><th scope="col" className="num">Após despesas</th><th scope="col">Análise</th></tr></thead>
-            <tbody role="rowgroup">{visiveis.map((produto) => {
+            <thead role="rowgroup"><tr role="row">
+              <ThOrdenavel coluna="produto" rotulo="Produto / origem do custo" ordem={ordem} alternar={alternar}/>
+              <ThOrdenavel coluna="custo" rotulo="Custo unitário líquido" ordem={ordem} alternar={alternar} numerica/>
+              <ThOrdenavel coluna="preco" rotulo="Preço de venda" ordem={ordem} alternar={alternar} direcaoInicial="desc"/>
+              <ThOrdenavel coluna="bruta" rotulo="Margem bruta" ordem={ordem} alternar={alternar} numerica/>
+              <ThOrdenavel coluna="liquida" rotulo="Após despesas" ordem={ordem} alternar={alternar} numerica direcaoInicial="asc"/>
+              <ThOrdenavel coluna="situacao" rotulo="Análise" ordem={ordem} alternar={alternar}/>
+            </tr></thead>
+            <tbody role="rowgroup">{ordenados.map((produto) => {
               const analise = analises.get(produto.id)!;
               const custo = produto.ultimoCustoLiquidoUnitario ?? produto.ultimoCustoUnitario;
               const margemBruta = custo != null && produto.precoVenda != null && produto.precoVenda > 0 ? (produto.precoVenda - custo) / produto.precoVenda : null;

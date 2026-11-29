@@ -8,6 +8,7 @@ import {Brand} from '@/components/brand';
 import {LOJA} from '@/lib/demo/dados';
 import {documento} from '@/lib/formatar';
 import {AlternarTema} from './alternar-tema';
+import {MenuLoja} from './menu-loja';
 import {GRUPOS_NAVEGACAO,NavegacaoPlataforma} from './navegacao';
 
 const chave='prisma-sidebar-collapsed';
@@ -37,7 +38,7 @@ export function AppShell({children}:{children:ReactNode}){
   <div className="app-area">
    <header className="app-topo">
     <div className="app-contexto"><div className="app-mobile-marca"><Link href="/plataforma" aria-label="Prisma — visão geral"><Brand/></Link></div><nav className="app-breadcrumb" aria-label="Caminho da página"><Link href="/plataforma">Minha loja</Link><ChevronRight size={14} aria-hidden="true"/>{detalhe?<><Link href="/plataforma/notas">Notas de compra</Link><ChevronRight size={14}/><span>Detalhes</span></>:<span aria-current="page">{modulo?.titulo??'Visão geral'}</span>}</nav></div>
-    <div className="app-header-direita"><div className="app-loja"><strong>{LOJA.nome}</strong><span className="app-demo-aviso">Dados fictícios</span></div><AlternarTema/><button type="button" className="app-icone-botao app-mobile-menu" onClick={()=>{drawer.current?.showModal();setMenuAberto(true);}} aria-label="Abrir menu de módulos" aria-haspopup="dialog" aria-expanded={menuAberto} aria-controls="app-menu-mobile"><Menu size={21}/></button></div>
+    <div className="app-header-direita"><MenuLoja/><AlternarTema/><button type="button" className="app-icone-botao app-mobile-menu" onClick={()=>{drawer.current?.showModal();setMenuAberto(true);}} aria-label="Abrir menu de módulos" aria-haspopup="dialog" aria-expanded={menuAberto} aria-controls="app-menu-mobile"><Menu size={21}/></button></div>
    </header>
    <main id="main-content" className="app-conteudo" tabIndex={-1}>{children}</main>
    <footer className="app-conteudo-rodape"><span>PRISMA · Inteligência para decidir.</span><span>Demonstração · dados fictícios · alterações em memória</span></footer>

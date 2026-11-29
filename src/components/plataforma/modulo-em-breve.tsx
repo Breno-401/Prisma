@@ -1,11 +1,16 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { moduloPorChave } from '@/lib/modulos';
 
-export function CabecalhoPagina({ titulo, descricao }: { titulo: string; descricao?: string }) {
+/** Cabeçalho padrão das páginas internas: título funcional, apoio curto e ações à direita. */
+export function CabecalhoPagina({ titulo, descricao, acoes }: { titulo: string; descricao?: string; acoes?: ReactNode }) {
   return (
-    <div className="app-cabecalho-pagina">
-      <h1>{titulo}</h1>
-      {descricao && <p>{descricao}</p>}
+    <div className="app-cabecalho-pagina" data-com-acoes={acoes ? 'true' : undefined}>
+      <div className="app-cabecalho-texto">
+        <h1>{titulo}</h1>
+        {descricao && <p>{descricao}</p>}
+      </div>
+      {acoes && <div className="app-cabecalho-acoes">{acoes}</div>}
     </div>
   );
 }

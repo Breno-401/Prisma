@@ -6,6 +6,8 @@ import { ArrowUpRight, Check, Search } from 'lucide-react';
 import { useDemo } from '@/components/plataforma/demo';
 import { custoItem, listarFornecedores, oportunidades, tributario } from '@/lib/demo/motor';
 import { data, documento, moeda, numero } from '@/lib/formatar';
+import { BotaoExportar, ThOrdenavel, useOrdenacao } from '@/components/plataforma/tabela';
+import type { Fornecedor } from '@/lib/tipos-api';
 
 export function ListaFornecedores() {
   const { estado } = useDemo();
@@ -14,6 +16,10 @@ export function ListaFornecedores() {
   const [busca, setBusca] = useState('');
   const selecionado = fornecedores.find((fornecedor) => fornecedor.id === selecionadoId);
   const visiveis = fornecedores.filter((fornecedor) => `${fornecedor.nomeFantasia} ${fornecedor.razaoSocial} ${fornecedor.documento} ${fornecedor.municipio}`.toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR').trim()));
+  const { ordenados, ordem, alternar } = useOrdenacao<Fornecedor, 'nome' | 'local' | 'notas' | 'total' | 'ultima'>(visiveis, {
+    nome: (f) => f.nomeFantasia ?? f.razaoSocial, local: (f) => [f.municipio, f.uf].filter(Boolean).join(' '),
+    notas: (f) => f.notas, total: (f) => f.totalComprado, ultima: (f) => f.ultimaCompraEm,
+  }, { coluna: 'total', direcao: 'desc' });
   const produtosAdquiridos = new Set(estado.notas.flatMap((nota) => nota.itens.map((item) => item.produtoId)));
   const comparacoes = tributario(estado).comparacao;
   const comparaveis = new Set(comparacoes.map((produto) => produto.produtoId));
@@ -45,11 +51,24 @@ export function ListaFornecedores() {
       <div className="app-toolbar app-comercial-toolbar">
         <div><h2 id="fornecedores-lista" className="app-titulo-secao">Fornecedores identificados nas notas</h2><p className="app-suave">Consulte os produtos e custos encontrados nas notas de cada fornecedor.</p></div>
         <div className="app-campo app-comercial-busca"><label className="app-visualmente-oculto" htmlFor="pesquisa-fornecedores">Pesquisar fornecedores</label><Search size={18} aria-hidden="true"/><input id="pesquisa-fornecedores" type="search" value={busca} onChange={(evento) => setBusca(evento.target.value)} placeholder="Buscar fornecedor ou CNPJ"/></div>
+        <BotaoExportar nomeArquivo="fornecedores" linhas={ordenados} colunas={[
+          { titulo: 'Fornecedor', valor: (f) => f.nomeFantasia ?? f.razaoSocial }, { titulo: 'Razão social', valor: (f) => f.razaoSocial },
+          { titulo: 'CNPJ (fictício)', valor: (f) => documento(f.documento) }, { titulo: 'Município', valor: (f) => f.municipio }, { titulo: 'UF', valor: (f) => f.uf },
+          { titulo: 'Notas', valor: (f) => f.notas }, { titulo: 'Total comprado (R$)', valor: (f) => f.totalComprado },
+          { titulo: 'Última compra', valor: (f) => f.ultimaCompraEm ? data(f.ultimaCompraEm) : null },
+        ]}/>
       </div>
       {visiveis.length === 0 ? <div className="app-cartao app-vazio"><h3>Nenhum fornecedor encontrado</h3><p>Busque por nome, CNPJ ou município.</p><button className="button button-secondary" onClick={() => setBusca('')}>Limpar pesquisa</button></div> :
         <div className="app-tabela-rolagem app-comercial-tabela" role="region" aria-label="Fornecedores identificados" tabIndex={0}>
-          <table className="app-tabela" role="table"><thead role="rowgroup"><tr role="row"><th scope="col">Fornecedor</th><th scope="col">Localização</th><th scope="col" className="num">Notas</th><th scope="col" className="num">Total comprado</th><th scope="col">Última compra</th><th scope="col"><span className="app-visualmente-oculto">Produtos adquiridos</span></th></tr></thead>
-            <tbody role="rowgroup">{visiveis.map((fornecedor) => <tr key={fornecedor.id} role="row" className={selecionadoId === fornecedor.id ? 'app-comercial-linha-ativa' : undefined}>
+          <table className="app-tabela" role="table"><thead role="rowgroup"><tr role="row">
+            <ThOrdenavel coluna="nome" rotulo="Fornecedor" ordem={ordem} alternar={alternar}/>
+            <ThOrdenavel coluna="local" rotulo="Localização" ordem={ordem} alternar={alternar}/>
+            <ThOrdenavel coluna="notas" rotulo="Notas" ordem={ordem} alternar={alternar} numerica/>
+            <ThOrdenavel coluna="total" rotulo="Total comprado" ordem={ordem} alternar={alternar} numerica/>
+            <ThOrdenavel coluna="ultima" rotulo="Última compra" ordem={ordem} alternar={alternar} direcaoInicial="desc"/>
+            <th scope="col"><span className="app-visualmente-oculto">Produtos adquiridos</span></th>
+          </tr></thead>
+            <tbody role="rowgroup">{ordenados.map((fornecedor) => <tr key={fornecedor.id} role="row" className={selecionadoId === fornecedor.id ? 'app-comercial-linha-ativa' : undefined}>
               <td role="cell" className="app-comercial-produto"><strong>{fornecedor.nomeFantasia ?? fornecedor.razaoSocial}</strong><span className="app-suave app-bloco">{fornecedor.nomeFantasia && fornecedor.razaoSocial}</span><span className="app-suave app-bloco">CNPJ {documento(fornecedor.documento)}</span></td>
               <td role="cell" data-label="Localização">{[fornecedor.municipio, fornecedor.uf].filter(Boolean).join(' · ') || 'Não informada'}</td>
               <td role="cell" className="num" data-label="Notas recebidas">{fornecedor.notas}</td>
