@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
+import './segmented-motion.css';
 import './monitor-prisma.css';
 import { ArrowRight, BellRing } from 'lucide-react';
 import { useLocale } from './locale-provider';
@@ -21,8 +22,8 @@ export function ReformTimeline() {
   const [active, setActive] = useState(1);
   return <section id="reforma" className="section-pad reform-section" aria-labelledby="reform-title"><div className="container">
     <div className="tax-section-heading"><h2 id="reform-title">{t('Seu negócio está preparado para 2027?')}</h2><p>{t('A Reforma Tributária pode mudar custos, créditos e preços. Entenda o impacto nas suas compras antes de decidir.')}</p></div>
-    <ProcessSequence className="reform-timeline" showIndex={false} pattern="responsive-horizontal" items={milestones.map(([year,title],index)=>({id:year,title:<button type="button" aria-pressed={active===index} onClick={()=>setActive(index)}><strong>{year}</strong><span>{t(title)}</span></button>,featured:active===index}))}/>
-    <div className="reform-detail" aria-live="polite"><p>{t(milestones[active][2])}</p><a href={reformSource} target="_blank" rel="noopener noreferrer">{t('Cronograma oficial · Receita Federal')} <ArrowRight size={14} aria-hidden="true"/></a></div>
+    <div className="reform-selection" style={{'--timeline-index':active,'--timeline-mobile-x':active%2,'--timeline-mobile-y':Math.floor(active/2)} as CSSProperties}><ProcessSequence className="reform-timeline" showIndex={false} pattern="responsive-horizontal" items={milestones.map(([year,title],index)=>({id:year,title:<button type="button" aria-pressed={active===index} onClick={()=>setActive(index)}><strong>{year}</strong><span>{t(title)}</span></button>,featured:active===index}))}/></div>
+    <div className="reform-detail" aria-live="polite"><p key={active} className="reform-description">{t(milestones[active][2])}</p><a href={reformSource} target="_blank" rel="noopener noreferrer">{t('Cronograma oficial · Receita Federal')} <ArrowRight size={14} aria-hidden="true"/></a></div>
   </div></section>;
 }
 

@@ -1,0 +1,39 @@
+/* Public segmented controls: preserve the library markup and native focus behavior. */
+.prisma-landing .reform-selection .reform-timeline ol { position:relative; isolation:isolate; grid-auto-rows:1fr; }
+.prisma-landing .reform-selection .reform-timeline ol::before { content:''; position:absolute; inset:0 auto auto 0; width:25%; height:100%; background:var(--soft); border-top:2px solid var(--accent); transform:translateX(calc(var(--timeline-index)*100%)); transition:transform 340ms cubic-bezier(.16,1,.3,1),background-color 300ms var(--ease); pointer-events:none; }
+.prisma-landing .reform-selection .reform-timeline li { position:relative; background:transparent; }
+.prisma-landing .reform-selection .reform-timeline button { position:relative; z-index:1; padding:18px 16px; border-top:1px solid var(--line); background:transparent; color:var(--muted); transition:background-color 300ms var(--ease),color 300ms var(--ease); }
+.prisma-landing .reform-selection .reform-timeline button[aria-pressed='true'] { border-top:1px solid transparent; background:transparent; color:var(--accent); }
+.prisma-landing .reform-selection .reform-timeline button strong { font-weight:650; transition:color 300ms var(--ease); }
+.prisma-landing .reform-selection .reform-timeline button span { transition:color 300ms var(--ease); }
+.prisma-landing .reform-selection .reform-timeline button:focus-visible { outline:2px solid var(--accent); outline-offset:-5px; border-radius:3px; }
+.prisma-landing .reform-detail { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; }
+.prisma-landing .reform-description { min-height:3.6em; display:flex; align-items:center; animation:prisma-period-in 300ms cubic-bezier(.22,1,.36,1); }
+.prisma-landing .supplier-regimes label >span,
+.prisma-landing .roi-plans label >span,
+.prisma-landing .tax-scenario label >span,
+.prisma-landing .invoice-steps button,
+.prisma-landing .diagnostic-modes button { transition:background-color 300ms var(--ease),border-color 300ms var(--ease),color 300ms var(--ease); }
+@media(hover:hover) and (pointer:fine) {
+ .prisma-landing .reform-selection .reform-timeline button:hover { background:color-mix(in srgb,var(--accent) 5%,transparent); color:var(--ink); }
+ .prisma-landing .roi-plans label:hover >span,.prisma-landing .tax-scenario label:hover >span { border-color:var(--accent); }
+ .prisma-landing .supplier-regimes label:hover >span { border-color:#8bc5ff; }
+}
+@keyframes prisma-period-in { from { opacity:.35; } to { opacity:1; } }
+@media(max-width:760px) {
+ .prisma-landing .reform-selection .reform-timeline ol::before { width:50%; height:50%; transform:translate(calc(var(--timeline-mobile-x)*100%),calc(var(--timeline-mobile-y)*100%)); }
+ .prisma-landing .reform-detail { grid-template-columns:1fr; gap:6px; }
+ .prisma-landing .reform-description { min-height:5.4em; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .prisma-landing .reform-selection .reform-timeline ol::before,
+ .prisma-landing .reform-selection .reform-timeline button,
+ .prisma-landing .reform-selection .reform-timeline button strong,
+ .prisma-landing .reform-selection .reform-timeline button span,
+ .prisma-landing .supplier-regimes label >span,
+ .prisma-landing .roi-plans label >span,
+ .prisma-landing .tax-scenario label >span,
+ .prisma-landing .invoice-steps button,
+ .prisma-landing .diagnostic-modes button { transition:none; }
+ .prisma-landing .reform-description { animation:none; }
+}
