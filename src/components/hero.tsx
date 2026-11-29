@@ -1,5 +1,7 @@
 'use client';
 
+import {landingDestinations} from '@/lib/landing-destinations';
+
 import { useLocale } from './locale-provider';
 
 import { Play } from 'lucide-react';
@@ -23,7 +25,7 @@ export function Hero() {
       eyebrow={<span className="hero-eyebrow">{t("INTELIGÊNCIA TRIBUTÁRIA E PRECIFICAÇÃO PARA O VAREJO")}</span>}
       title={<>{t('Quanto dinheiro sua loja está ')}<span>{t('deixando na mesa?')}</span></>}
       description={<div className="hero-message"><p className="hero-subtitle">{t('Sua nota fiscal sabe mais sobre seu negócio do que você imagina.')}</p><p className="hero-description">{t('Transforme custos, impostos e informações de mercado em decisões que podem melhorar a rentabilidade da sua empresa.')}</p></div>}
-      actions={<><ButtonLink href="#analise">{t('Descobrir minhas oportunidades')}</ButtonLink><ButtonLink href="#demonstracao" variant="secondary"><Play size={14} aria-hidden="true"/>{t('Ver demonstração')}</ButtonLink></>}
+      actions={<><ButtonLink href={landingDestinations.opportunities}>{t('Descobrir minhas oportunidades')}</ButtonLink><ButtonLink href="#demonstracao" variant="secondary"><Play size={14} aria-hidden="true"/>{t('Ver demonstração')}</ButtonLink></>}
       proof={<p className="hero-product-status"><strong>{t('Enxergue além do preço.')}</strong><br/>{t('Plataforma em desenvolvimento.')}</p>}
       media={<PrismaParticles/>}
       scrollCue={<HeroScroll/>}

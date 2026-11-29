@@ -1,5 +1,7 @@
 'use client';
 
+import {landingDestinations} from '@/lib/landing-destinations';
+
 import { Check, Plus } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { FAQ } from './vendor/sections/faq/FAQ';
@@ -17,7 +19,7 @@ export function CommercialPlans() {
       <p className="plan-value">{t(plan.value)}</p>
       <div className="plan-tax"><Check size={16} aria-hidden="true"/><strong>{t('Consulta tributária')}</strong><span>{t('Planejada')}</span></div>
       <details className="plan-details"><summary>{t('Ver funcionalidades propostas')}</summary><ul>{plan.features.filter(feature=>feature!=='Consulta tributária').map(feature=><li key={feature}><Check size={16} aria-hidden="true"/>{t(feature)}</li>)}</ul></details>
-      <ButtonLink href="#analise" variant="secondary">{t('Começar agora')}</ButtonLink>
+      <ButtonLink href={landingDestinations.start} variant="secondary">{t('Começar agora')}</ButtonLink>
     </article>)}</div>
     <p className="plan-disclaimer">{t(landingPlanDisclaimer)}</p>
   </div></section>;
@@ -37,7 +39,7 @@ const questions = [
  ['contador','A Prisma substitui meu contador?','Não. A Prisma transforma informações fiscais e financeiras em orientações comerciais. A apuração oficial e as decisões contábeis permanecem sob responsabilidade do profissional habilitado.'],
  ['gestao','Preciso trocar meu sistema de gestão?','Não é a proposta. A Prisma foi concebida como uma camada complementar de inteligência para decisões de compra e preço.'],
  ['planos','Qual é a diferença entre os planos?',landingPlanFAQ],
- ['dados','Como a Prisma trata os dados da minha empresa?','Nesta landing, os cenários são fictícios e os valores editados ficam na memória da página. Apenas tema e idioma são salvos no navegador. A operação com dados reais exigirá regras próprias, detalhadas na política preliminar.'],
+ ['dados','Como a Prisma trata os dados da minha empresa?','Nesta landing, os cenários são fictícios e os valores editados ficam na memória da página. O navegador guarda tema, idioma e a dispensa do aviso. O tratamento de dados reais terá regras próprias, descritas na política preliminar.'],
  ['compartilhamento','Minhas notas fiscais serão compartilhadas com outros comerciantes?','Esta demonstração não recebe nem compartilha notas reais. A futura inteligência regional deverá preservar notas, margens, fornecedores e estratégias privadas; suas regras e salvaguardas ainda precisam ser implementadas e validadas.'],
  ['exclusao','Posso solicitar a exclusão dos meus dados pessoais?','A LGPD prevê direitos de acesso, correção e eliminação nas hipóteses aplicáveis, com exceções legais de retenção. Você já pode limpar as preferências locais na Política de Cookies. O canal para solicitações sobre a futura operação está pendente de definição.'],
 ];

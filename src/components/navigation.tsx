@@ -1,5 +1,7 @@
 'use client';
 
+import {landingDestinations} from '@/lib/landing-destinations';
+
 import { useLocale } from './locale-provider';
 
 import { Brand } from './brand';
@@ -19,7 +21,7 @@ export function Navigation({homePath=""}:{homePath?:string}) {
       { label: t('Planos'), href: homePath+'#planos' },
       { label: 'FAQ', href: homePath+'#faq' },
     ]}
-    primaryAction={{ label: t('Começar'), href: homePath+'#analise' }}
+    primaryAction={{ label: t('Começar'), href: landingDestinations.start }}
     utilities={<LanguageSwitcher/>}
     theme={{ enabled: true, initialTheme: 'light', storageKey: 'prisma-theme', lightLabel: t("Mudar para o tema claro"), darkLabel: t("Mudar para o tema escuro") }}
     skipLinkHref="#main-content"

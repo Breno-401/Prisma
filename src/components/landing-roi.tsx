@@ -1,5 +1,7 @@
 'use client';
 
+import {landingDestinations} from '@/lib/landing-destinations';
+
 import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
 import { useLocale } from './locale-provider';
@@ -74,7 +76,7 @@ export function LandingROI() {
           {result.valid && result.kind !== 'positive' && <p className="roi-threshold">{t('Referência teórica de unidades para equilíbrio')}: <strong>{result.breakEvenUnits !== null ? formatUnits(result.breakEvenUnits) : '—'}</strong></p>}
           {result.valid && result.breakEvenUnits === null && <p>{t('Sem contribuição adicional por unidade, não há compensação nesta hipótese.')}</p>}
         </div>
-        <div className="roi-conversion"><ButtonLink href="#analise">{t('Quero descobrir minhas oportunidades')}<ArrowUpRight size={17} aria-hidden="true"/></ButtonLink><p>{t('Conheça a demonstração ilustrativa, sem cadastro ou contratação.')}</p></div>
+        <div className="roi-conversion"><ButtonLink href={landingDestinations.opportunities}>{t('Quero descobrir minhas oportunidades')}<ArrowUpRight size={17} aria-hidden="true"/></ButtonLink><p>{t('Explore a plataforma demonstrativa, sem cadastro ou contratação.')}</p></div>
       </div>}
       footer={<p className="roi-disclaimer">{t('Simulação ilustrativa baseada nas premissas informadas. Os resultados dependem das decisões adotadas, do volume de vendas e das condições reais da empresa. Não representam lucro líquido nem garantia de retorno.')}</p>}
     />

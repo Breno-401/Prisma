@@ -1,5 +1,5 @@
 // Public privacy copy.
-export const commercialPrivacyTranslations: Record<string, readonly [string,string]> = {
+export const commercialPrivacyTranslations: Record<string,readonly [string,string]> = {
   "Política de Privacidade": [
     "Privacy Policy",
     "Política de Privacidad"
@@ -299,5 +299,17 @@ export const commercialPrivacyTranslations: Record<string, readonly [string,stri
   "Demonstração com dados fictícios. Nenhum arquivo real é enviado.": [
     "Demo with fictional data. No real file is sent.",
     "Demostración con datos ficticios. No se envía ningún archivo real."
+  ],
+  "Explore a plataforma demonstrativa, sem cadastro ou contratação.": [
+    "Explore the demo platform, without registration or subscription.",
+    "Explora la plataforma de demostración, sin registro ni contratación."
+  ],
+  "Importação real em desenvolvimento. Explore a plataforma com dados fictícios.": [
+    "Real imports are in development. Explore the platform with fictional data.",
+    "La importación real está en desarrollo. Explora la plataforma con datos ficticios."
+  ],
+  "Nesta landing, os cenários são fictícios e os valores editados ficam na memória da página. O navegador guarda tema, idioma e a dispensa do aviso. O tratamento de dados reais terá regras próprias, descritas na política preliminar.": [
+    "On this landing page, scenarios are fictional and edited values stay in page memory. The browser stores theme, language and notice dismissal. Processing real data will have its own rules, described in the preliminary policy.",
+    "En esta landing, los escenarios son ficticios y los valores editados quedan en la memoria de la página. El navegador guarda tema, idioma y cierre del aviso. El tratamiento de datos reales tendrá reglas propias, descritas en la política preliminar."
   ]
 };

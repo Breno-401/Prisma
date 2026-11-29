@@ -1,5 +1,7 @@
 'use client';
 
+import {landingDestinations} from '@/lib/landing-destinations';
+
 import {useEffect,useRef,useState} from 'react';
 import {FileCode2,ArrowRight} from 'lucide-react';
 import {useLocale} from './locale-provider';
@@ -49,7 +51,7 @@ export function TaxCreditConsultation() {
           <details className="tax-credit-assumptions"><summary>{t('Entender as premissas')}</summary><p>{t('R$ 300 de débitos e R$ 120 de crédito são valores hipotéticos de um mesmo tributo no período. Não resultam de uma alíquota oficial aplicada à compra. IBS e CBS devem ser calculados separadamente em uma análise real.')}</p><p>{t('Porte empresarial não determina direito a crédito. Esta demonstração não apura, compensa tributos ou altera regimes e não recomenda o híbrido com base em uma compra.')}</p><a href={source} target="_blank" rel="noopener noreferrer">{t('Opção de IBS/CBS no regime regular · Receita Federal')}</a></details>
         </div>
       </div>
-      <div className="tax-next" data-visible={!!analysis} aria-hidden={!analysis} data-tax-reveal><ol>{journey.map((step,index)=><li key={step}><span>{'0'+(index+1)}</span>{t(step)}</li>)}</ol><div><a className="inline-action" href="#demonstracao" tabIndex={analysis?0:-1}>{t('Analisar minhas notas fiscais')}<ArrowRight size={15} aria-hidden="true"/></a><p>{t('Importação real em desenvolvimento. Continue na demonstração disponível.')}</p></div></div>
+      <div className="tax-next" data-visible={!!analysis} aria-hidden={!analysis} data-tax-reveal><ol>{journey.map((step,index)=><li key={step}><span>{'0'+(index+1)}</span>{t(step)}</li>)}</ol><div><a className="inline-action" href={landingDestinations.invoices} tabIndex={analysis?0:-1}>{t('Analisar minhas notas fiscais')}<ArrowRight size={15} aria-hidden="true"/></a><p>{t('Importação real em desenvolvimento. Explore a plataforma com dados fictícios.')}</p></div></div>
       <p className="tax-plan-note">{t('Consulta prevista nos planos {micro} e {epp}.',{micro:landingPlans[0].name,epp:landingPlans[1].name})}</p>
     </div>
   </div></section>;
