@@ -1,0 +1,51 @@
+/* Extend only large, sufficiently tall desktop viewports. Keep the approved
+   laptop/tablet/mobile cascade and the particle engine's framing/padding. */
+@media (min-width: 1536px) and (min-height: 760px) and (min-aspect-ratio: 3/2) {
+  .prisma-landing .prisma-hero.container {
+    width: min(88%, 2048px);
+    max-width: none;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding-block: clamp(112px, 12dvh, 160px) clamp(24px, 3dvh, 44px);
+    --hero-composition-gap: clamp(48px, 3.75vw, 96px);
+    --hero-content-gap: clamp(23px, min(1.5vw, 3dvh), 36px);
+  }
+
+  .prisma-landing .prisma-hero .hero-copy h1 {
+    max-inline-size: 9em;
+    font-size: clamp(68px, min(4.5vw, 8.4dvh), 96px);
+  }
+
+  .prisma-landing .prisma-hero .hero-eyebrow {
+    max-width: none;
+    font-size: clamp(12px, .75vw, 14px);
+  }
+
+  .prisma-landing .prisma-hero .hero-message {
+    max-width: clamp(510px, 30vw, 680px);
+    gap: clamp(15px, 1vw, 22px);
+  }
+
+  .prisma-landing .prisma-hero .hero-message .hero-subtitle {
+    font-size: clamp(25px, min(1.5vw, 3dvh), 32px);
+  }
+
+  .prisma-landing .prisma-hero .hero-message .hero-description {
+    max-width: none;
+    font-size: clamp(15px, min(.9vw, 1.8dvh), 18px);
+  }
+
+  .prisma-landing .prisma-hero .hero-copy .button {
+    min-height: clamp(52px, 3.1vw, 64px);
+    padding: clamp(15px, .9vw, 20px) clamp(24px, 1.5vw, 36px);
+    font-size: clamp(14px, .95vw, 18px);
+  }
+
+  .prisma-landing .prisma-hero :is(.hero-product-status, .hero-scroll) {
+    font-size: clamp(12px, .75vw, 14px);
+  }
+
+  .prisma-landing .prisma-hero .hero-symbol .particle-composition {
+    height: clamp(460px, min(39vw, 62dvh), 900px);
+  }
+}

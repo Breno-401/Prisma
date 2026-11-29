@@ -12,6 +12,7 @@ import { HeroComposition } from './vendor/composition/hero/HeroComposition';
 import { BackgroundSurface } from './vendor/foundations/backgrounds/BackgroundSurface';
 import '../app/landing.css';
 import './commercial-refinement.css';
+import './hero-desktop.css';
 
 export function Hero() {
   const { t } = useLocale();
