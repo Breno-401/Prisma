@@ -282,5 +282,13 @@ export const commercialPrivacyTranslations: Record<string, readonly [string,stri
   "Reexibir aviso informativo": [
     "Show information notice again",
     "Volver a mostrar el aviso informativo"
+  ],
+  "Restaurar tema claro e português": [
+    "Restore light theme and Portuguese",
+    "Restaurar tema claro y portugués"
+  ],
+  "Preferências removidas. Recarregue para aplicar o tema claro e o idioma padrão.": [
+    "Preferences removed. Reload to apply the light theme and default language.",
+    "Preferencias eliminadas. Recarga para aplicar el tema claro y el idioma predeterminado."
   ]
 };

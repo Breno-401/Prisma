@@ -31,6 +31,8 @@ export interface FloatingPillNavItem {
 export interface FloatingPillNavTheme {
   enabled?: boolean;
   storageKey?: string;
+  /** Optional adapter default; existing consumers keep system preference. */
+  initialTheme?: 'light' | 'dark' | 'system';
   lightLabel?: string;
   darkLabel?: string;
 }
@@ -58,7 +60,7 @@ type SiteTheme = 'dark' | 'light';
 const DEFAULT_THEME_STORAGE_KEY = 'breno-web-library-theme';
 const MOBILE_QUERY = '(max-width: 64rem)';
 
-function getInitialTheme(storageKey: string): SiteTheme {
+function getInitialTheme(storageKey: string, initialTheme: 'light' | 'dark' | 'system' = 'system'): SiteTheme {
   if (typeof window === 'undefined') return 'dark';
 
   try {
@@ -67,6 +69,8 @@ function getInitialTheme(storageKey: string): SiteTheme {
   } catch {
     // Storage can be unavailable in restricted browser contexts.
   }
+
+  if (initialTheme !== 'system') return initialTheme;
 
   try {
     if (window.matchMedia?.('(prefers-color-scheme: light)').matches) return 'light';
@@ -162,6 +166,7 @@ export function FloatingPillNav({
   const themeEnabled = typeof theme === 'object' && theme.enabled === true;
   const themeStorageKey =
     typeof theme === 'object' && theme.storageKey ? theme.storageKey : DEFAULT_THEME_STORAGE_KEY;
+  const initialTheme = typeof theme === 'object' ? theme.initialTheme ?? 'system' : 'system';
   const [currentTheme, setCurrentTheme] = useState<SiteTheme>('dark');
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const navigationRef = useRef<HTMLElement>(null);
@@ -322,10 +327,10 @@ export function FloatingPillNav({
 
   useEffect(() => {
     if (!themeEnabled) return;
-    const initialTheme = getInitialTheme(themeStorageKey);
-    setCurrentTheme(initialTheme);
-    document.documentElement.dataset.theme = initialTheme;
-  }, [themeEnabled, themeStorageKey]);
+    const resolvedTheme = getInitialTheme(themeStorageKey, initialTheme);
+    setCurrentTheme(resolvedTheme);
+    document.documentElement.dataset.theme = resolvedTheme;
+  }, [themeEnabled, themeStorageKey, initialTheme]);
 
   useEffect(() => () => {
     if (themeTransitionTimeoutRef.current !== null) {

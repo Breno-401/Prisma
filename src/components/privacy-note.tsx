@@ -39,18 +39,18 @@ export function LandingPrivacy({children,showInitially=true}:{children:ReactNode
 
 function PresentationPreferences() {
   const {t,locale,changeLocale}=useLocale();
-  const [theme,setTheme]=useState(()=>{try{const saved=localStorage.getItem('prisma-theme');return saved==='light'||saved==='dark'?saved:'system';}catch{return 'system';}});
+  const [theme,setTheme]=useState(()=>{try{const saved=localStorage.getItem('prisma-theme');return saved==='dark'?'dark':'light';}catch{return 'light';}});
   const [language,setLanguage]=useState(locale);
   const [error,setError]=useState(false);
   const save=()=>{
     try{
-      if(theme==='system')localStorage.removeItem('prisma-theme');else localStorage.setItem('prisma-theme',theme);
+      localStorage.setItem('prisma-theme',theme);
       localStorage.setItem('prisma-locale',language);changeLocale(language);
       dismissPrivacyNotice(localStorage);window.location.reload();
     }catch{setError(true);}
   };
   const reset=()=>{try{clearLandingPreferences(localStorage);dismissPrivacyNotice(localStorage);window.location.reload();}catch{setError(true);}};
-  return <div className="privacy-preferences"><p>{t('Não há cookies opcionais para autorizar. Aqui você controla apenas a apresentação da página.')}</p><div className="privacy-fields"><label htmlFor="privacy-theme">{t('Tema')}<select aria-label={t('Tema')} id="privacy-theme" value={theme} onChange={e=>setTheme(e.target.value)}><option value="system">{t('Usar tema do sistema')}</option><option value="light">{t('Claro')}</option><option value="dark">{t('Escuro')}</option></select></label><label htmlFor="privacy-language">{t('Idioma')}<select aria-label={t('Idioma')} id="privacy-language" value={language} onChange={e=>setLanguage(e.target.value as typeof locale)}><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></label></div><button type="button" className="privacy-action privacy-primary" onClick={save}>{t('Salvar preferências')}</button><button type="button" className="privacy-text-action" onClick={()=>{try{localStorage.removeItem(privacyNoticeKey);}catch{/* Session view still works. */}setView('notice');}}>{t('Reexibir aviso informativo')}</button><button type="button" className="privacy-text-action" onClick={reset}>{t('Restaurar tema do sistema e português')}</button>{error&&<p role="alert">{t('Não foi possível acessar o armazenamento. Você pode limpar os dados deste site nas configurações do navegador.')}</p>}</div>;
+  return <div className="privacy-preferences"><p>{t('Não há cookies opcionais para autorizar. Aqui você controla apenas a apresentação da página.')}</p><div className="privacy-fields"><label htmlFor="privacy-theme">{t('Tema')}<select aria-label={t('Tema')} id="privacy-theme" value={theme} onChange={e=>setTheme(e.target.value)}><option value="light">{t('Claro')}</option><option value="dark">{t('Escuro')}</option></select></label><label htmlFor="privacy-language">{t('Idioma')}<select aria-label={t('Idioma')} id="privacy-language" value={language} onChange={e=>setLanguage(e.target.value as typeof locale)}><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option></select></label></div><button type="button" className="privacy-action privacy-primary" onClick={save}>{t('Salvar preferências')}</button><button type="button" className="privacy-text-action" onClick={()=>{try{localStorage.removeItem(privacyNoticeKey);}catch{/* Session view still works. */}setView('notice');}}>{t('Reexibir aviso informativo')}</button><button type="button" className="privacy-text-action" onClick={reset}>{t('Restaurar tema claro e português')}</button>{error&&<p role="alert">{t('Não foi possível acessar o armazenamento. Você pode limpar os dados deste site nas configurações do navegador.')}</p>}</div>;
 }
 
 export function PrivacyNote({placement='context',expanded=false,onDismiss,onPreferences,panelRef}:{placement?:'context'|'floating';expanded?:boolean;onDismiss?:()=>void;onPreferences?:()=>void;panelRef?:Ref<HTMLElement>}) {

@@ -21,7 +21,7 @@ export function Navigation({homePath=""}:{homePath?:string}) {
     ]}
     primaryAction={{ label: t('Começar'), href: homePath+'#analise' }}
     utilities={<LanguageSwitcher/>}
-    theme={{ enabled: true, storageKey: 'prisma-theme', lightLabel: t("Mudar para o tema claro"), darkLabel: t("Mudar para o tema escuro") }}
+    theme={{ enabled: true, initialTheme: 'light', storageKey: 'prisma-theme', lightLabel: t("Mudar para o tema claro"), darkLabel: t("Mudar para o tema escuro") }}
     skipLinkHref="#main-content"
     skipLinkLabel={t('Pular para o conteúdo principal')}
     ariaLabel={t('Navegação principal')}
