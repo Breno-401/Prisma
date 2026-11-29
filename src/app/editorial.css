@@ -16,10 +16,10 @@
 .prisma-landing .editorial-comparison[open] >summary { margin-bottom:14px; }
 @media(max-width:760px) {
   .prisma-landing main >.section-pad { padding-block:56px; }
-  }
+}
 @media print {
   .prisma-landing .editorial-detail,
-    .prisma-landing .editorial-comparison { break-inside:avoid; }
+  .prisma-landing .editorial-comparison { break-inside:avoid; }
 }
-.prisma-landing .roi-surface >.container { width:calc(100% - 48px); max-width:1184px; }
-@media(max-width:600px) { .prisma-landing .roi-surface >.container { width:calc(100% - 40px); } }
+.prisma-landing .roi-surface .container { width:calc(100% - 48px); max-width:1184px; }
+@media(max-width:600px) { .prisma-landing .roi-surface .container { width:calc(100% - 40px); } }

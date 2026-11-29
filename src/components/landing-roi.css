@@ -76,7 +76,7 @@
 .prisma-landing .roi-conversion { margin-top:auto; }
 .prisma-landing .roi-conversion .button { width:100%; justify-content:center; gap:8px; white-space:normal; text-align:center; font-size:13px; padding:14px 16px; }
 .prisma-landing .roi-conversion >p { margin-top:6px; font-size:10px; color:var(--muted); line-height:1.8; text-align:center; }
-.prisma-landing #retorno { scroll-margin-top:100px; }
+.prisma-landing #retorno { scroll-margin-top:12px; }
 @media(max-width:1000px) { .prisma-landing .roi-composition[data-pattern='media'] { gap:24px 35px; } .prisma-landing .roi-statement { padding:25px; } }
 @media(max-width:800px) {
   .prisma-landing .roi-composition[data-pattern='media'] { grid-template-columns:1fr; gap:28px; }
@@ -101,3 +101,12 @@
 }
 @media(prefers-reduced-motion:reduce) { .prisma-landing .roi-statement .roi-track >span,.prisma-landing .roi-plans label >span { transition:none; } }
 @media print { .prisma-landing .roi-statement { box-shadow:none; break-inside:avoid; } }
+@media(min-width:801px) {
+  .prisma-landing .roi-controls { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:22px; }
+  .prisma-landing .roi-controls >.roi-plans,.prisma-landing .roi-controls >.roi-reset { grid-column:1/-1; }
+  .prisma-landing .roi-input-line { grid-template-columns:1fr; gap:4px; }
+  .prisma-landing .roi-input-line label { min-height:44px; display:flex; align-items:center; }
+  .prisma-landing .roi-input-line input[type='number'] { text-align:left; }
+  .prisma-landing .roi-controls .roi-control >p { line-height:1.7; }
+}
+.prisma-landing .roi-annual .roi-plan-note { margin-top:8px; }
