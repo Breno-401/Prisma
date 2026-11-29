@@ -2,12 +2,11 @@
 
 import { useState } from 'react';
 import './monitor-prisma.css';
-import { FileCode2, ArrowRight, BellRing } from 'lucide-react';
+import { ArrowRight, BellRing } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { ProcessSequence } from './vendor/composition/process/ProcessSequence';
-import { PrismaMark } from './brand';
 import { LandingValue } from './landing-value';
-import { pricingReferences, invoiceExample as invoice, invoiceUnitCost } from '@/lib/pricing-references';
+import { pricingReferences } from '@/lib/pricing-references';
 
 const reformSource = 'https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda/entenda-a-reforma-tributaria-do-consumo';
 const milestones = [
@@ -27,33 +26,7 @@ export function ReformTimeline() {
   </div></section>;
 }
 
-const xml = '<prod>\n  <xProd>Whey Protein 900g</xProd>\n  <qCom>10</qCom>\n  <vProd>800.00</vProd>\n  <vFrete>40.00</vFrete>\n  <vDesc>20.00</vDesc>\n</prod>';
-
-export function InvoiceExperience() {
-  const { t, money, units } = useLocale();
-  const [stage, setStage] = useState(0);
-  const result = pricingReferences(invoiceUnitCost,invoice.expenses,invoice.salesTax,invoice.margin,invoice.currentPrice);
-  if (!result.valid) return null;
-  const stages = ['Importação','Inteligência tributária','Inteligência econômica'];
-  return <section id="prisma" className="section-pad invoice-section" aria-labelledby="invoice-title"><div className="container">
-    <div className="tax-section-heading"><h2 id="invoice-title">{t('Da nota fiscal à decisão econômica.')}</h2><p>{t('Veja como uma compra pode orientar seu próximo preço.')}</p></div>
-
-    <div className="invoice-workspace" id="como-funciona" data-particle-quiet>
-      <div className="workspace-toolbar"><span><PrismaMark/> PRISMA / XML</span><span>{t('Simulação ilustrativa')}</span></div>
-      <p className="invoice-guide">{t('Escolha uma etapa e acompanhe como a informação da compra vira uma referência de preço.')}</p><div className="invoice-steps" role="group" aria-label={t('Etapas da demonstração')}>{stages.map((label,index)=><button type="button" key={label} aria-pressed={stage===index} onClick={()=>setStage(index)}><span>0{index+1}</span>{t(label)}</button>)}</div>
-      <div className="invoice-layout"><div className="invoice-document"><div><FileCode2 size={22} aria-hidden="true"/><strong>compra-exemplo.xml</strong></div><pre aria-label={t('Trecho XML ilustrativo')}><code>{xml}</code></pre><p>{t('Trecho didático de uma compra fictícia. Não é uma nota fiscal válida nem uma importação real.')}</p></div>
-        <div className="invoice-insight" aria-live="polite" data-stage={stage}>
-          {stage===0?<><h3>{t('Informações que já estão na compra')}</h3><dl className="data-ledger">{[['Produto','Whey Protein 900g'],['Fornecedor','Fornecedor ilustrativo A'],['Quantidade','10'],['Valor de aquisição',money(800)],['Frete',money(40)],['Descontos',money(20)],['Classificação fiscal','A conferir no XML'],['Tributos informados','A contextualizar no perfil']].map(([label,value])=><div key={label}><dt>{t(label)}</dt><dd>{t(value)}</dd></div>)}</dl></>:
-          stage===1?<><h3>{t('O XML encontra o contexto da empresa.')}</h3><dl className="data-ledger"><div><dt>{t('Regime tributário')}</dt><dd>{t('Simples Nacional tradicional')}</dd></div><div><dt>{t('Despesas variáveis')}</dt><dd>8%</dd></div><div><dt>{t('Possíveis créditos elegíveis')}</dt><dd>{t('Não considerados neste exemplo')}</dd></div><div><dt>{t('Regras e condições comerciais')}</dt><dd>{t('Dependem do perfil e da operação')}</dd></div></dl><p>{t('O perfil tributário e econômico é configurado inicialmente. O XML complementa a análise; não determina sozinho créditos ou um preço ideal.')}</p></>:
-          <><h3>{t('Informação fiscal. Decisão comercial.')}</h3><dl className="data-ledger financial-ledger"><div><dt>{t('Custo efetivo estimado')}</dt><dd>{money(invoiceUnitCost)}</dd></div><div><dt>{t('Preço mínimo')}</dt><dd>{money(result.minimum)}</dd></div><div><dt>{t('Preço-alvo · contribuição de 30%')}</dt><dd>{money(result.target!)}</dd></div><div><dt title={t('Contribuição atual por unidade')}>{t('Quanto sobra por venda')}</dt><dd>{money(result.contribution)}</dd></div><div><dt>{t('Margem de contribuição atual')}</dt><dd>{units(Number(((result.currentMargin??0)*100).toFixed(1)))}%</dd></div></dl><p>{t('Frete e desconto alteram o custo unitário de R$ 80 para R$ 82. Esses R$ 2 também entram na decisão de preço.')}</p></>}
-          <button className="inline-action" type="button" onClick={()=>setStage((stage+1)%3)}>{stage===2?t('Rever exemplo'):stage===0?t('Explorar uma nota fiscal'):t('Próxima etapa')} <ArrowRight size={16} aria-hidden="true"/></button>
-        </div>
-      </div>
-      <p className="invoice-data-note">{t('Demonstração com dados fictícios. Nenhum arquivo real é enviado.')}</p>
-      <p className="workspace-note">{t('Simulação: despesas variáveis de 8%, sem crédito de compra considerado. O preço mínimo cobre os custos modelados; despesas fixas e demanda exigem análise adicional.')}</p>
-    </div>
-  </div></section>;
-}
+export {TaxCreditConsultation as InvoiceExperience} from './tax-credit-consultation';
 
 export function OpportunityMonitor() {
   const { t, money, units } = useLocale();

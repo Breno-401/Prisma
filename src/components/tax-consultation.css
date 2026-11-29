@@ -1,0 +1,64 @@
+/* Public tax consultation. No fixed viewport height, clipping, or scale. */
+.prisma-landing .tax-consultation .tax-section-heading { margin-bottom:24px; }
+.prisma-landing .tax-consultation-grid { display:grid; grid-template-columns:1.15fr 1fr; gap:32px; padding:22px; }
+.prisma-landing .tax-consultation-input { display:grid; grid-template-columns:.9fr 1.1fr; align-content:start; gap:12px 20px; min-width:0; }
+.prisma-landing .tax-invoice { grid-row:1/span 3; display:flex; flex-direction:column; align-items:start; justify-content:center; padding:20px; gap:10px; background:#102642; color:#c7d9ef; border:1px solid #365375; border-radius:8px; font-size:12px; line-height:1.6; }
+.prisma-landing .tax-invoice >div { display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:11px; color:#eff6ff; overflow-wrap:anywhere; }
+.prisma-landing .tax-invoice svg { flex:none; color:#8bc5ff; }
+.prisma-landing .tax-invoice >strong { font-size:29px; color:#eff6ff; font-variant-numeric:tabular-nums; line-height:1.2; letter-spacing:-.025em; }
+.prisma-landing .tax-scenario { border:0; padding:0; margin:0; min-width:0; }
+.prisma-landing .tax-scenario legend { font-size:12px; font-weight:600; margin-bottom:8px; padding:0; }
+.prisma-landing .tax-scenario >div { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
+.prisma-landing .tax-scenario label { position:relative; cursor:pointer; min-width:0; }
+.prisma-landing .tax-scenario input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0; }
+.prisma-landing .tax-scenario label >span { display:flex; flex-direction:column; justify-content:center; min-height:64px; padding:8px; border:1px solid var(--line); border-radius:6px; font-size:12px; line-height:1.5; color:var(--muted); transition:background-color 300ms var(--ease),border-color 300ms var(--ease),color 300ms var(--ease); }
+.prisma-landing .tax-scenario small { font-size:10px; margin-top:3px; }
+.prisma-landing .tax-scenario input:checked +span { color:var(--ink); background:var(--soft); border-color:var(--accent); }
+.prisma-landing .tax-scenario input:focus-visible +span { outline:2px solid var(--accent); outline-offset:3px; }
+.prisma-landing .tax-eligibility { grid-column:2; display:flex; gap:8px; align-items:start; cursor:pointer; font-size:11px; line-height:1.7; }
+.prisma-landing .tax-eligibility input { margin:3px 0 0; width:16px; height:16px; flex:none; }
+.prisma-landing .tax-eligibility small { display:block; color:var(--muted); font-size:10px; margin-top:3px; }
+.prisma-landing .tax-eligibility:has(:disabled) { cursor:default; color:var(--muted); }
+.prisma-landing .tax-analyze { grid-column:2; justify-content:center; min-height:44px; padding:10px 12px; font-size:12px; gap:10px; }
+.prisma-landing .tax-data-note { grid-column:1/-1; color:var(--muted); font-size:11px; line-height:1.7; }
+.prisma-landing .tax-consultation-result { min-width:0; }
+.prisma-landing .tax-credit-primary { display:grid; gap:6px; }
+.prisma-landing .tax-credit-primary >span { color:var(--muted); font-size:12px; line-height:1.6; }
+.prisma-landing .tax-credit-primary >span:last-child { min-height:3.2em; font-size:11px; }
+.prisma-landing .tax-credit-primary strong { font-size:40px; font-weight:650; color:var(--accent); line-height:1.15; letter-spacing:-.035em; font-variant-numeric:tabular-nums; }
+.prisma-landing .tax-credit-ledger { display:grid; margin:10px 0; gap:9px; }
+.prisma-landing .tax-credit-ledger >div { display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-size:12px; line-height:1.7; }
+.prisma-landing .tax-credit-ledger dt { color:var(--muted); }
+.prisma-landing .tax-credit-ledger dd { margin:0; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.prisma-landing .tax-credit-ledger >div:last-child { padding-top:9px; border-top:1px solid var(--line); }
+.prisma-landing .tax-credit-track { position:relative; height:8px; background:var(--line); overflow:hidden; border-radius:3px; margin-block:12px; }
+.prisma-landing .tax-credit-track >span { position:absolute; inset:0; width:100%; height:100%; transform-origin:left; transition:transform 320ms cubic-bezier(.16,1,.3,1); }
+.prisma-landing .tax-still-due { background:var(--accent); }
+.prisma-landing .tax-credit-used { background:#06b6f0; }
+.prisma-landing .tax-credit-meaning { font-size:12px; color:var(--muted); line-height:1.7; }
+.prisma-landing .tax-credit-assumptions >summary { cursor:pointer; min-height:44px; padding-block:12px; font-size:12px; color:var(--accent); }
+.prisma-landing .tax-credit-assumptions p,.prisma-landing .tax-credit-assumptions a { font-size:12px; line-height:1.8; }
+.prisma-landing .tax-credit-assumptions p { color:var(--muted); margin-bottom:10px; }
+.prisma-landing .tax-credit-assumptions a { color:var(--accent); text-underline-offset:4px; }
+.prisma-landing .tax-next { display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:24px; padding:16px 22px; border-top:1px solid var(--line); }
+.prisma-landing .tax-next[data-visible='false'] { visibility:hidden; pointer-events:none; }
+.prisma-landing .tax-next ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; padding:0; margin:0; list-style:none; }
+.prisma-landing .tax-next li { display:flex; gap:8px; font-size:11px; line-height:1.7; }
+.prisma-landing .tax-next li >span { color:var(--accent); flex:none; font-variant-numeric:tabular-nums; }
+.prisma-landing .tax-next .inline-action { margin:0; min-height:44px; font-size:12px; }
+.prisma-landing .tax-next p,.prisma-landing .tax-plan-note { color:var(--muted); font-size:10px; line-height:1.7; }
+.prisma-landing .tax-plan-note { padding:0 22px 14px; }
+@media(max-width:1000px) { .prisma-landing .tax-consultation-grid { grid-template-columns:1fr; } .prisma-landing .tax-next { grid-template-columns:1fr; gap:16px; } }
+@media(max-width:600px) {
+ .prisma-landing .tax-consultation-grid { padding:18px; gap:22px; }
+ .prisma-landing .tax-consultation-input { grid-template-columns:1fr; }
+ .prisma-landing .tax-invoice { grid-row:auto; }
+ .prisma-landing .tax-invoice >strong { font-size:32px; }
+ .prisma-landing .tax-scenario,.prisma-landing .tax-eligibility,.prisma-landing .tax-analyze { grid-column:1; }
+ .prisma-landing .tax-scenario label >span { min-height:58px; }
+ .prisma-landing .tax-next { padding:16px 18px; }
+ .prisma-landing .tax-next ol { grid-template-columns:1fr 1fr; }
+ .prisma-landing .tax-next[data-visible='false'] { display:none; }
+ .prisma-landing .tax-credit-ledger >div { gap:8px; font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) { .prisma-landing .tax-scenario label >span,.prisma-landing .tax-credit-track >span { transition:none; } }

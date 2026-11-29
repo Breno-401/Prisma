@@ -1,3 +1,4 @@
+import {taxConsultationTranslations} from './tax-consultation-translations.ts';
 import { planTranslations } from './plan-translations.ts';
 import { editorialTranslations } from './editorial-translations.ts';
 import { commercialRefinementTranslations } from './commercial-refinement-translations.ts';
@@ -8,6 +9,7 @@ export const discoveryTranslations: Record<string, readonly [string, string]> = 
   ...roiTranslations,
   ...editorialTranslations,
   ...planTranslations,
+  ...taxConsultationTranslations,
   ...commercialPrivacyTranslations,
   ...commercialRefinementTranslations,
   "Simples tradicional": [
