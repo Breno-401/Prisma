@@ -21,6 +21,7 @@ import {
   origemCompras, origemFornecedores, origemReduzidas, origemVendas, periodoNotas,
 } from './painel-notas.tsx';
 import './simulador.css';
+import { creditoSimplesInicial, editarCreditoSimples, lerCreditoSimples, type HipoteseCreditoSimples } from './credito-simples.ts';
 
 // ---------- Formatação e leitura ----------
 
@@ -50,7 +51,7 @@ type Form = {
   folha: string;
   compras: string;
   fornecedorSimples: string;
-  creditoSimples: string;
+  creditoSimples: HipoteseCreditoSimples;
   comprasReduzidas: LinhaForm[];
   vendasEmpresas: string;
   vendasReduzidas: LinhaForm[];
@@ -96,7 +97,7 @@ const formInicial = (loja?: DadosLoja): Form => {
     atividades: [{ id: 1, cnae: '', anexo: 'I', faturamento: faturamento > 0 ? valorBr(faturamento) : '' }],
     folha: loja?.folhaMensal ? valorBr(loja.folhaMensal) : '',
     compras, fornecedorSimples,
-    creditoSimples: numeroBr(CREDITO_FORNECEDOR_SIMPLES_PADRAO, 4),
+    creditoSimples: creditoSimplesInicial(),
     comprasReduzidas,
     vendasEmpresas: '0',
     vendasReduzidas,
@@ -138,7 +139,7 @@ function paraEntrada(f: Form): Entrada {
     folhaMensal: valido(lerNumero(f.folha)),
     comprasPercentual: valido(lerNumero(f.compras)),
     comprasFornecedorSimples: valido(lerNumero(f.fornecedorSimples)),
-    creditoFornecedorSimples: valido(lerNumero(f.creditoSimples)),
+    creditoFornecedorSimples: lerCreditoSimples(f.creditoSimples) ?? 0,
     comprasReduzidas: paraLinhas(f.comprasReduzidas),
     vendasEmpresas: valido(lerNumero(f.vendasEmpresas)),
     vendasReduzidas: paraLinhas(f.vendasReduzidas),
@@ -178,7 +179,9 @@ function errosDoPasso(passo: number, f: Form): Record<string, string> {
   if (passo === 3) {
     percentual('compras', f.compras, 'Compras');
     percentual('fornecedorSimples', f.fornecedorSimples, 'Compras de fornecedores do Simples');
-    percentual('creditoSimples', f.creditoSimples, 'Crédito de fornecedor do Simples');
+    if (lerNumero(f.fornecedorSimples) > 0 && lerCreditoSimples(f.creditoSimples) == null) {
+      e.creditoSimples = 'Informe a hipótese de crédito de 0 a 100%, com até quatro casas decimais. Use 0 para simular sem esse crédito.';
+    }
     somaLinhas('comprasReduzidas', f.comprasReduzidas, 'Compras com alíquota reduzida');
   }
   if (passo === 4) {
@@ -377,15 +380,16 @@ function OrigemNota({ resumo, children }: { resumo: string; children: ReactNode 
   );
 }
 
-function Campo({ id, rotulo, valor, aoMudar, unidade, dica, erro, largura, chaveNota, trava, origem }: {
+function Campo({ id, rotulo, valor, aoMudar, unidade, dica, erro, largura, chaveNota, trava, origem, selo, acao }: {
   id: string; rotulo: string; valor: string; aoMudar: (v: string) => void; unidade: 'R$' | '%'; dica?: ReactNode; erro?: string; largura?: 'curta';
   chaveNota?: string; trava?: Trava; origem?: { resumo: string; detalhe: ReactNode };
+  selo?: ReactNode; acao?: ReactNode;
 }) {
   const estado = chaveNota && trava ? trava.estado(chaveNota) : null;
   const travado = estado === 'nota';
   return (
     <div className="trib-campo" data-largura={largura} data-nota={estado ?? undefined}>
-      <label htmlFor={id}>{rotulo}<SeloNotas estado={estado} alterado={chaveNota ? valor !== trava?.valorNota(chaveNota) : false}/></label>
+      <label htmlFor={id}>{rotulo}{selo}<SeloNotas estado={estado} alterado={chaveNota ? valor !== trava?.valorNota(chaveNota) : false}/></label>
       <div className="trib-campo-linha">
         <div className="trib-entrada" data-unidade={unidade} data-travado={travado || undefined}>
           {unidade === 'R$' && <span aria-hidden="true">R$</span>}
@@ -393,6 +397,7 @@ function Campo({ id, rotulo, valor, aoMudar, unidade, dica, erro, largura, chave
           {unidade === '%' && <span aria-hidden="true">%</span>}
         </div>
         {chaveNota && trava && <BotaoNota estado={estado} rotulo={rotulo} alterar={() => trava.alterar(chaveNota)} restaurar={() => trava.restaurar(chaveNota)} foco={id}/>}
+        {acao}
       </div>
       {estado && origem && <OrigemNota resumo={origem.resumo}>{origem.detalhe}</OrigemNota>}
       {dica && <p id={`${id}-dica`} className="trib-dica">{dica}</p>}
@@ -589,8 +594,14 @@ function Passo3({ f, mudar, erros, novoId, resultado, origem, faturamentoMensal,
       origem={r ? { resumo: origemFornecedores(r), detalhe: <DetalheFornecedores resumo={r}/> } : undefined}
       dica="Essas compras geram crédito limitado ao que o fornecedor recolheu no DAS. As demais são de fornecedores do regime regular ou do Simples híbrido."/>
     {simplesPct > 0 && (
-      <Campo id="creditoSimples" rotulo="Crédito estimado de compra de fornecedor do Simples" unidade="%" valor={f.creditoSimples} erro={erros.creditoSimples} aoMudar={(v) => mudar('creditoSimples', v)} largura="curta"
-        dica={`Padrão: alíquota efetiva de ${pct(ALIQUOTA_FORNECEDOR_SIMPLES)} do fornecedor × ${pct(PARCELA_CBS_DAS_FORNECEDOR)} de CBS no DAS, cerca de ${pct(CREDITO_FORNECEDOR_SIMPLES_PADRAO)} do valor da compra.`}/>
+      <Campo id="creditoSimples" rotulo="Crédito estimado de compra de fornecedor do Simples" unidade="%" valor={f.creditoSimples.valor} erro={erros.creditoSimples} aoMudar={(v) => mudar('creditoSimples', editarCreditoSimples(v))} largura="curta"
+        selo={f.creditoSimples.origem === 'manual'
+          ? <span className="trib-selo-notas" data-alterado="true"><Pencil size={11} aria-hidden="true"/>Alterado por você</span>
+          : <span className="trib-selo-notas"><Info size={12} aria-hidden="true"/>Estimativa</span>}
+        acao={f.creditoSimples.origem === 'manual' && <button type="button" className="trib-botao-nota" data-tipo="restaurar" onClick={() => mudar('creditoSimples', creditoSimplesInicial())}><RotateCcw size={14} aria-hidden="true"/>Restaurar estimativa</button>}
+        dica={f.creditoSimples.origem === 'manual'
+          ? 'Hipótese informada por você, usada apenas nas compras de fornecedores do Simples no cenário híbrido. Não é crédito fiscal confirmado. A edição vale nesta consulta; recarregar reinicia a demonstração.'
+          : `As notas demonstrativas não contêm os dados de CBS necessários. Mantivemos a premissa de ${pct(ALIQUOTA_FORNECEDOR_SIMPLES)} × ${pct(PARCELA_CBS_DAS_FORNECEDOR)} = ${pct(CREDITO_FORNECEDOR_SIMPLES_PADRAO, 4)}. Não é alíquota universal nem crédito fiscal confirmado; ajuste com orientação contábil.`}/>
     )}
     <div className="trib-secao-campo">
       <h3>Compras com alíquota reduzida</h3>
@@ -686,6 +697,9 @@ function TelaResultado({ f, entrada, resultado, editar, refazer, dadosLoja, orig
   const r = resultado.recomendada;
   const saldo = a.hibrido.cbs.saldoCredor + a.hibrido.ibs.saldoCredor;
   const posTransicao = CBS_REFERENCIA[2027] + IBS_REFERENCIA;
+  const fonteCreditoSimples = f.creditoSimples.origem === 'manual'
+    ? 'Preenchimento manual para esta simulação; não é crédito fiscal confirmado'
+    : `${FONTE_CREDITO_SIMPLES.fonte}; as notas demonstrativas não informam a CBS do fornecedor`;
   const reducoesNaoConferidas = [...entrada.comprasReduzidas, ...entrada.vendasReduzidas].map((l) => l.tipo).filter((t, i, lista) => !REDUCOES[t].conferido && lista.indexOf(t) === i);
   const titulo = r === 'EMPATE' ? 'Com esses números, as duas opções custam o mesmo em 2027' : `Com esses números, o ${NOME_OPCAO[r]} sai mais barato em 2027`;
   const frase = Math.abs(a.diferenca) < 0.005
@@ -800,7 +814,7 @@ function TelaResultado({ f, entrada, resultado, editar, refazer, dadosLoja, orig
             ? `Preço final mantido: CBS e IBS ficam embutidos, e a base de cálculo é a receita dividida por 1 + alíquota do ano (em 2027, por ${numeroBr(1 + (a.aliquotas.cbs + a.aliquotas.ibs) / 100, 4)}). A mesma regra vale para as compras.`
             : 'Tributo repassado ao cliente: a base de cálculo é a receita informada. A mesma regra vale para as compras.'}</li>
           <li>CBS a pagar = débito menos crédito, nunca abaixo de zero. O excedente aparece como saldo credor.</li>
-          <li>Compras de fornecedores do Simples tradicional ({pct(entrada.comprasFornecedorSimples)} das compras) geram crédito de {pct(entrada.creditoFornecedorSimples, 4)} do valor da compra. {FONTE_CREDITO_SIMPLES.fonte}.</li>
+          <li>Nas compras de fornecedores do Simples tradicional ({pct(entrada.comprasFornecedorSimples)} das compras), a simulação híbrida usa a hipótese de crédito de CBS de {pct(entrada.creditoFornecedorSimples, 4)}, ajustada pelas reduções das compras. {fonteCreditoSimples}. No tradicional, não há crédito próprio de IBS/CBS. A elegibilidade real depende do regime do adquirente, da apuração do fornecedor e da documentação fiscal; não é confirmada nesta demonstração.</li>
           <li>Vendas para empresas entram só como contexto e não mudam o valor calculado.</li>
         </ul>
 
@@ -810,7 +824,7 @@ function TelaResultado({ f, entrada, resultado, editar, refazer, dadosLoja, orig
             <thead><tr><th scope="col">Parâmetro</th><th scope="col">Valor usado</th><th scope="col">Fonte</th><th scope="col">Consulta</th></tr></thead>
             <tbody>
               {PARAMETROS_A_CONFIRMAR.map((p) => <tr key={p.nome}><th scope="row">{p.nome}</th><td>{p.valor}</td><td>{p.fonte}</td><td>{p.consulta}</td></tr>)}
-              <tr><th scope="row">Crédito de compra de fornecedor do Simples</th><td>{pct(entrada.creditoFornecedorSimples, 4)} do valor da compra{Math.abs(entrada.creditoFornecedorSimples - CREDITO_FORNECEDOR_SIMPLES_PADRAO) > 1e-4 ? ' (alterado por você)' : ''}</td><td>{FONTE_CREDITO_SIMPLES.fonte}</td><td>{FONTE_CREDITO_SIMPLES.consulta}</td></tr>
+              <tr><th scope="row">Crédito de compra de fornecedor do Simples</th><td>{pct(entrada.creditoFornecedorSimples, 4)} do valor da compra ({f.creditoSimples.origem === 'manual' ? 'alterado por você' : 'estimativa'})</td><td>{fonteCreditoSimples}</td><td>{f.creditoSimples.origem === 'manual' ? 'Nesta consulta' : FONTE_CREDITO_SIMPLES.consulta}</td></tr>
               {reducoesNaoConferidas.map((t) => <tr key={t}><th scope="row">Redução: {REDUCOES[t].nome}</th><td>{pct(REDUCOES[t].reducao)}</td><td>{REDUCOES[t].base}</td><td>29/11/2026</td></tr>)}
               {origem && <tr><th scope="row">Classificação das compras pelo NCM</th><td>Prefixos de NCM ligados a cada redução</td><td>{FONTE_NCM_REDUCOES.fonte}</td><td>{FONTE_NCM_REDUCOES.consulta}</td></tr>}
               {origem && <tr><th scope="row">Compras por ano a partir das notas</th><td>Média de {origem.resumo.meses} {origem.resumo.meses === 1 ? 'mês' : 'meses'} de notas, repetida nos 12 meses</td><td>Notas fiscais de compra da loja</td><td>{dataBr(origem.resumo.fim)}</td></tr>}
