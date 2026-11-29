@@ -1,3 +1,4 @@
+import { landingPlans, landingPlanFAQ, landingPlanDisclaimer } from '../src/lib/landing-plans.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -42,4 +43,9 @@ test('todas as mensagens literais usadas pela interface têm tradução', () => 
     };visit(source);
   }
   assert.deepEqual(missing,[]);
+});
+
+test('catálogo comercial centralizado possui traduções completas',()=>{
+ const copy=[landingPlanFAQ,landingPlanDisclaimer,...landingPlans.flatMap(plan=>[plan.audience,plan.value,...plan.features])];
+ for(const label of copy)for(const locale of ['en','es'])assert.notEqual(translate(label,locale),label,label+' / '+locale);
 });

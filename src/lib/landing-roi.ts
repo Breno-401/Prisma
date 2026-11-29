@@ -1,9 +1,8 @@
+import { landingPlans } from './landing-plans.ts';
+
 // Hypothetical public-landing projection. This is not an internal pricing/tax engine.
 export const ROI_LIMITS = { units: 1_000_000, improvement: 10_000 } as const;
-export const landingROIPlans = [
-  { id: 'essential', name: 'Prisma Essencial', monthlyCents: 4990 },
-  { id: 'intelligence', name: 'Prisma Intelligence', monthlyCents: 9990 },
-] as const;
+export const landingROIPlans = landingPlans;
 export type LandingROIPlan = typeof landingROIPlans[number]['id'];
 export const validROIUnits = (value: number) => Number.isSafeInteger(value) && value >= 0 && value <= ROI_LIMITS.units;
 export const validROIImprovement = (value: number) => Number.isFinite(value) && value >= 0 && value <= ROI_LIMITS.improvement && Number(value.toFixed(2)) === value;

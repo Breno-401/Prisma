@@ -1,3 +1,4 @@
+import { planTranslations } from './plan-translations.ts';
 import { editorialTranslations } from './editorial-translations.ts';
 import { commercialRefinementTranslations } from './commercial-refinement-translations.ts';
 import { commercialPrivacyTranslations } from './commercial-privacy-translations.ts';
@@ -6,6 +7,7 @@ import { roiTranslations } from './roi-translations.ts';
 export const discoveryTranslations: Record<string, readonly [string, string]> = {
   ...roiTranslations,
   ...editorialTranslations,
+  ...planTranslations,
   ...commercialPrivacyTranslations,
   ...commercialRefinementTranslations,
   "Simples tradicional": [

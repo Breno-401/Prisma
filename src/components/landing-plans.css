@@ -1,0 +1,15 @@
+/* Public commercial plans; both consultation rows have the same emphasis. */
+.prisma-landing .plan-heading { width:100%; display:flex; justify-content:space-between; gap:20px; align-items:start; }
+.prisma-landing .plan-heading >div:first-child { min-width:0; }
+.prisma-landing .plan-audience { font-size:12px; line-height:1.7; color:var(--muted); margin-top:10px; max-width:28ch; }
+.prisma-landing .plan-price { margin:0; display:grid; gap:4px; justify-items:end; flex:none; }
+.prisma-landing .plan-price strong { font-size:30px; white-space:nowrap; }
+.prisma-landing .plan-comparison article >.plan-value { min-height:3.6em; margin-block:20px; }
+.prisma-landing .plan-tax { display:flex; align-items:center; gap:8px; width:100%; padding-block:16px; border-top:1px solid var(--line); font-size:13px; }
+.prisma-landing .plan-tax svg { flex:none; color:var(--accent); }
+.prisma-landing .plan-tax strong { font-weight:600; }
+.prisma-landing .plan-tax >span { margin-left:auto; color:var(--muted); font-size:11px; }
+.prisma-landing .plan-details { margin-bottom:16px; }
+.prisma-landing .plan-disclaimer { font-size:12px; line-height:1.8; color:var(--muted); max-width:90ch; margin-top:22px; }
+@media(min-width:761px) and (max-width:1100px) { .prisma-landing .plan-heading { flex-direction:column; } .prisma-landing .plan-price { display:flex; align-items:baseline; gap:8px; } }
+@media(max-width:400px) { .prisma-landing .plan-price strong { font-size:25px; } .prisma-landing .plan-heading { gap:12px; } }

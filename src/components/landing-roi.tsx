@@ -20,7 +20,7 @@ export function LandingROI() {
   const [improvement, setImprovement] = useState('2.00');
   const [volumeMax, setVolumeMax] = useState(1000);
   const [improvementMax, setImprovementMax] = useState(10);
-  const [plan, setPlan] = useState<LandingROIPlan>('essential');
+  const [plan, setPlan] = useState<LandingROIPlan>('micro');
   const count = numeric(volume), addition = numeric(improvement);
   const validCount = validROIUnits(count), validAddition = validROIImprovement(addition);
   const result = calculateLandingROI(count,addition,plan);
@@ -28,7 +28,7 @@ export function LandingROI() {
   const monthly = cents(result.valid ? result.monthlyBenefitCents : null);
   const annual = cents(result.valid ? result.annualBenefitCents : null);
   const shares = result.valid ? result.shares : { covered: 0, benefit: 0, gap: 0 };
-  const reset = () => { setVolume('200');setImprovement('2.00');setPlan('essential');setVolumeMax(1000);setImprovementMax(10); };
+  const reset = () => { setVolume('200');setImprovement('2.00');setPlan('micro');setVolumeMax(1000);setImprovementMax(10); };
   const updateVolume = (value: string) => {
     setVolume(value);
     const next = numeric(value);
