@@ -21,3 +21,13 @@ test('entradas inválidas e margens inviáveis não produzem infinito', () => {
   assert.equal(pricingReferences(80,0.08,0,0.95,100).target,null);
   assert.equal(pricingReferences(0,0,0,0,0).currentMargin,null);
 });
+
+test('mudança de custo no Monitor mantém o preço e reduz a contribuição em R$ 600 a cada 100 vendas',()=>{
+  const previous=pricingReferences(80,.08,0,.3,129.9);
+  const updated=pricingReferences(86,.08,0,.3,129.9);
+  assert.equal(previous.valid,true);assert.equal(updated.valid,true);
+  assert.equal(previous.contribution-updated.contribution,6);
+  assert.equal((previous.contribution-updated.contribution)*100,600);
+  assert.equal(Number(updated.target.toFixed(2)),138.71);
+  assert.equal((86-80)/80*100,7.5);
+});

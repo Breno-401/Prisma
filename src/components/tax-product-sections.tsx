@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import './monitor-prisma.css';
 import { FileCode2, ArrowRight, BellRing } from 'lucide-react';
 import { useLocale } from './locale-provider';
 import { ProcessSequence } from './vendor/composition/process/ProcessSequence';
@@ -55,10 +56,25 @@ export function InvoiceExperience() {
 }
 
 export function OpportunityMonitor() {
-  const { t, money } = useLocale();
+  const { t, money, units } = useLocale();
   const [changed, setChanged] = useState(true);
   const old = pricingReferences(80,0.08,0,0.3,129.9);
-  const next = pricingReferences(changed?86:80,0.08,0,0.3,129.9);
+  const cost = changed ? 86 : 80;
+  const next = pricingReferences(cost,0.08,0,0.3,129.9);
   if (!old.valid||!next.valid) return null;
-  return <section className="section-pad monitor-section" aria-labelledby="monitor-title"><div className="container monitor-layout"><div><h2 id="monitor-title">{t('Quando seus custos mudam, você precisa saber.')}</h2><p>{t('Novas notas e mudanças nas regras aplicáveis poderão sinalizar produtos que merecem revisão. Monitoramento contínuo é uma funcionalidade planejada.')}</p></div><div className="monitor-preview" data-particle-quiet data-changed={changed}><header><span><BellRing size={17} aria-hidden="true"/> {t('Monitor Prisma')}</span><span>{t('Prévia conceitual')}</span></header><h3>{changed?t('Seu custo de aquisição mudou. Manter o preço atual pode comprometer sua margem.'):t('Nenhuma mudança nesta hipótese.')}</h3><dl className="data-ledger"><div><dt>{t('Custo anterior')}</dt><dd>{money(80)}</dd></div><div><dt>{t('Novo custo')}</dt><dd><LandingValue>{money(changed?86:80)}</LandingValue></dd></div><div><dt>{t('Preço-alvo anterior')}</dt><dd>{money(old.target!)}</dd></div><div><dt>{t('Novo preço-alvo estimado')}</dt><dd><LandingValue>{money(next.target!)}</LandingValue></dd></div></dl><p>{changed?t('Motivo: uma nova compra hipotética muda o custo. O alvo mantém contribuição desejada de 30% e despesas de 8%, sem tributos adicionais ou créditos considerados.'):t('Cenário de referência: custo e preço-alvo permanecem iguais. As demais premissas são mantidas.')}</p><button type="button" className="inline-action" onClick={()=>setChanged(!changed)}>{changed?t('Ver cenário anterior'):t('Simular nova nota')} <ArrowRight size={16} aria-hidden="true"/></button></div></div></section>;
+  const reduction = old.contribution - next.contribution;
+  const increase = (cost - 80) / 80 * 100;
+  return <section id="monitor" className="section-pad monitor-section" aria-labelledby="monitor-title"><div className="container monitor-layout">
+    <div><h2 id="monitor-title">{t('Quando seus custos mudam, você precisa saber.')}</h2><p>{t('Identifique mudanças nos seus custos antes que elas comprometam suas margens.')}</p><p className="monitor-status">{t('Monitoramento contínuo é uma funcionalidade planejada. Valores ilustrativos.')}</p></div>
+    <div className="monitor-preview monitor-notification" data-particle-quiet data-changed={changed}>
+      <header><span><BellRing size={17} aria-hidden="true"/> {t('Monitor Prisma')}</span><span>{changed?t('Cenário atualizado'):t('Cenário anterior')}</span></header>
+      <div className="monitor-impact" aria-live="polite" aria-atomic="true"><strong><LandingValue>{money(reduction * 100)}</LandingValue></strong><span>{t('de contribuição a menos em 100 vendas')}</span></div>
+      <p className="monitor-per-sale"><strong><LandingValue>{money(reduction)}</LandingValue></strong> {t('a menos por venda, mantendo o preço atual.')}</p>
+      <div className="monitor-cost-change"><span>{t('Custo anterior')}<strong>{money(80)}</strong></span><span>{t('Novo custo')}<strong><LandingValue>{money(cost)}</LandingValue></strong></span><span className="monitor-cost-increase"><LandingValue>{'+'+units(Number(increase.toFixed(1)))+'%'}</LandingValue><span>{t('no custo')}</span></span></div>
+      <div className="monitor-impact-track" aria-hidden="true"><span className="monitor-base"/><span className="monitor-delta" style={{transform:'scaleX('+((cost-80)/86)+')'}}/></div>
+      <div className="monitor-target"><span>{t('Novo preço-alvo estimado')}</span><strong><LandingValue>{money(next.target!)}</LandingValue></strong></div>
+      <button type="button" className="inline-action" aria-pressed={!changed} onClick={()=>setChanged(!changed)}>{changed?t('Ver cenário anterior'):t('Ver cenário atualizado')} <ArrowRight size={16} aria-hidden="true"/></button>
+      <p className="monitor-assumptions">{t('Hipótese: preço atual de R$ 129,90, despesas de 8% e contribuição-alvo de 30%, sem tributos adicionais ou créditos. Não é previsão de vendas nem garantia de recuperação da contribuição.')}</p>
+    </div>
+  </div></section>;
 }
