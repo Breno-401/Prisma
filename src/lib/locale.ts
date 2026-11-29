@@ -2,6 +2,10 @@ import { translations } from './translations.ts';
 
 export const localeTags = { pt: 'pt-BR', en: 'en-US', es: 'es-ES' } as const;
 export type Locale = keyof typeof localeTags;
+// The platform demo is Portuguese-only; the landing keeps its saved locale.
+export function documentLocaleTag(locale: Locale, pathname: string) {
+  return pathname === '/plataforma' || pathname.startsWith('/plataforma/') ? localeTags.pt : localeTags[locale];
+}
 export function isLocale(value: unknown): value is Locale { return value === 'pt' || value === 'en' || value === 'es'; }
 
 export function translate(source: string, locale: Locale, values: Record<string, string | number> = {}) {

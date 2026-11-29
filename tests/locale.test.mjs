@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import ts from 'typescript';
-import { isLocale, translate, formatMoney } from '../src/lib/locale.ts';
+import { documentLocaleTag, isLocale, translate, formatMoney } from '../src/lib/locale.ts';
 import { translations } from '../src/lib/translations.ts';
 
 test('idiomas válidos, espaços e substituições preservam texto e valores', () => {
@@ -48,4 +48,9 @@ test('todas as mensagens literais usadas pela interface têm tradução', () => 
 test('catálogo comercial centralizado possui traduções completas',()=>{
  const copy=[landingPlanFAQ,landingPlanDisclaimer,...landingPlans.flatMap(plan=>[plan.audience,plan.value,...plan.features])];
  for(const label of copy)for(const locale of ['en','es'])assert.notEqual(translate(label,locale),label,label+' / '+locale);
+});
+
+test('idioma do documento respeita a plataforma em português sem substituir a preferência da landing',()=>{
+ for(const locale of ['pt','en','es'])for(const path of ['/plataforma','/plataforma/notas/n-812'])assert.equal(documentLocaleTag(locale,path),'pt-BR');
+ assert.equal(documentLocaleTag('en','/'),'en-US');assert.equal(documentLocaleTag('es','/privacidade'),'es-ES');assert.equal(documentLocaleTag('en','/plataforma-exemplo'),'en-US');
 });

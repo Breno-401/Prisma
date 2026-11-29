@@ -1,7 +1,8 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import { createContext, useContext, useEffect, useMemo, useSyncExternalStore, type ReactNode } from 'react';
-import { formatMoney, isLocale, localeTags, translate, type Locale } from '@/lib/locale';
+import { documentLocaleTag, formatMoney, isLocale, localeTags, translate, type Locale } from '@/lib/locale';
 
 const key = 'prisma-locale';
 const listeners = new Set<() => void>();
@@ -31,11 +32,12 @@ function makeValue(locale: Locale) {
 }
 const LocaleContext = createContext(makeValue('pt'));
 export function LocaleProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const locale = useSyncExternalStore(subscribe, getLocale, () => 'pt' as Locale);
   const value = useMemo(() => makeValue(locale), [locale]);
   useEffect(() => {
-    document.documentElement.lang = localeTags[locale];
-  }, [locale]);
+    document.documentElement.lang = documentLocaleTag(locale,pathname);
+  }, [locale,pathname]);
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 export function useLocale() { return useContext(LocaleContext); }
