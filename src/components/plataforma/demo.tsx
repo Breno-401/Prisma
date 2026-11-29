@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import { FORNECEDORES, LOJA, NOTA_PARA_IMPORTAR, NOTAS, PARAMETROS_INICIAIS, PRODUTOS, TRIBUTARIOS_INICIAIS } from '@/lib/demo/dados';
+import { FORNECEDORES, LOJA, NOTA_PARA_IMPORTAR, NOTAS, NOTAS_VENDA, PARAMETROS_INICIAIS, PRODUTOS, TRIBUTARIOS_INICIAIS } from '@/lib/demo/dados';
 import { custoItem, type EstadoDemo } from '@/lib/demo/motor';
 import type { Parametros, ParametrosTributarios, ResultadoImportacao } from '@/lib/tipos-api';
 
@@ -30,6 +30,7 @@ export function ProvedorDemo({ children }: { children: ReactNode }) {
     fornecedores: FORNECEDORES,
     produtos: PRODUTOS,
     notas: importada ? [...NOTAS, NOTA_PARA_IMPORTAR] : NOTAS,
+    notasVenda: NOTAS_VENDA,
     precos,
     margens,
     parametros,

@@ -36,6 +36,16 @@ export type NotaDemo = {
   aliquotaCreditoCbsSimples?: number | null;
 };
 
+export type NotaVendaDemo = { id: string; emitidaEm: string; valorTotal: number; destinatarioTipo: 'CNPJ' | 'CPF' | null };
+
+/** Notas de saída fictícias: o tipo do destinatário vem dos dados mockados da venda. */
+export const NOTAS_VENDA: NotaVendaDemo[] = [
+  { id: 'v-101', emitidaEm: '2026-11-02', valorTotal: 1_000, destinatarioTipo: 'CNPJ' },
+  { id: 'v-102', emitidaEm: '2026-11-12', valorTotal: 3_000, destinatarioTipo: 'CPF' },
+  { id: 'v-103', emitidaEm: '2026-11-16', valorTotal: 2_000, destinatarioTipo: 'CNPJ' },
+  { id: 'v-104', emitidaEm: '2026-11-23', valorTotal: 6_000, destinatarioTipo: 'CPF' },
+];
+
 export const LOJA: LojaDemo = {
   nome: 'Loja Demonstração',
   cnpj: '70451926000189',

@@ -24,3 +24,9 @@ O módulo separado `credito-simples.ts` foi removido. O componente `Campo` volto
 Os testes cobrem o transporte dos percentuais das fixtures até o resumo, média ponderada, fornecedor regular fora da média, zero, ausência, dado inválido, precisão e efeito da edição nos cálculos/margens. No navegador, foram conferidos preenchimento automático, bloqueio inicial, selo, desbloqueio por **Alterar**, atualização do resumo e restauração por **Usar valor das notas**.
 
 Nenhum parser XML real, dependência, banco, autenticação ou mudança na main foi introduzido. O fluxo usa os dados fiscais mockados, assim como os demais campos da plataforma.
+
+## Complemento: vendas para empresas (CNPJ)
+
+O campo de participação das vendas para CNPJ também segue `Campo`/`Trava`: **Das suas notas**, **Alterar**, **Usar valor das notas** e detalhe de origem. Usa notas de saída mockadas, separadas das notas de compra, com o tipo de destinatário e o valor total de cada venda.
+
+A amostra possui R$ 3.000 em vendas para CNPJ sobre R$ 12.000 vendidos, preenchendo 25%. O cálculo usa valores, não quantidade de notas. Todas as vendas identificadas como CPF resultam em zero; ausência de vendas ou identificação insuficiente mantém o campo disponível para preenchimento manual. Edição e restauração reutilizam o mesmo estado da consulta. Esse percentual continua sendo apenas contexto, sem alterar a apuração tributária.

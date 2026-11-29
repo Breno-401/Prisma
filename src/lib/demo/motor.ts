@@ -6,13 +6,14 @@ import type {
   ParametrosTributarios, Precificacao, Produto, ResultadoReformaProduto, ResultadoSimulacao, ResumoNota,
   SituacaoPreco, VisaoTributaria,
 } from '../tipos-api';
-import type { FornecedorDemo, ItemDemo, LojaDemo, NotaDemo, ProdutoDemo } from './dados';
+import type { FornecedorDemo, ItemDemo, LojaDemo, NotaDemo, NotaVendaDemo, ProdutoDemo } from './dados';
 
 export type EstadoDemo = {
   loja: LojaDemo;
   fornecedores: FornecedorDemo[];
   produtos: ProdutoDemo[];
   notas: NotaDemo[];
+  notasVenda?: NotaVendaDemo[];
   /** Preço de venda por produto (sobrescreve o inicial). */
   precos: Record<string, number | null>;
   /** Margem desejada própria por produto; ausente usa a padrão da loja. */

@@ -27,6 +27,7 @@ export function dadosLojaParaConsulta(estado: EstadoDemo): DadosLoja {
     optanteSimples: estado.loja.regime === 'SIMPLES_NACIONAL',
     faturamentoMensal: estado.parametros.faturamentoMensal ?? undefined,
     notas,
+    notasVenda: estado.notasVenda,
     produtos: lojaProdutos,
   };
 }

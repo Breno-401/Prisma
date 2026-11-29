@@ -14,7 +14,7 @@ import {
   FONTE_CREDITO_SIMPLES, FONTE_PRAZOS, FONTE_REDUCAO_CBS, FONTE_TRANSICAO, IBS_REFERENCIA, LIMITE_EPP, LIMITE_ME, LINK_SAIBA_MAIS,
   FONTE_NCM_REDUCOES, PARAMETROS_A_CONFIRMAR, PARCELA_CBS_DAS_FORNECEDOR, PORTAL_SIMPLES, REDUCOES, type Anexo, type CodigoReducao,
 } from './parametros.ts';
-import { estimarVendasReduzidas, resumirNotas, type NotaCompra, type ProdutoLoja, type ResumoNotas, type VendasEstimadas } from './notas.ts';
+import { estimarVendasReduzidas, resumirNotas, resumirVendasEmpresas, type NotaCompra, type NotaVenda, type ProdutoLoja, type ResumoNotas, type ResumoVendasEmpresas, type VendasEstimadas } from './notas.ts';
 import { CreditoFornecedores, PontoDeVirada, PrecoMargem } from './analises.tsx';
 import {
   CabecalhoNotas, DetalheCompras, DetalheFornecedores, DetalheReduzidas, DetalheVendas, FaixaNotas,
@@ -72,6 +72,7 @@ export type DadosLoja = {
   faturamentoMensal?: number;
   folhaMensal?: number;
   notas?: NotaCompra[];
+  notasVenda?: NotaVenda[];
   produtos?: ProdutoLoja[];
 };
 
@@ -80,12 +81,15 @@ const formInicial = (loja?: DadosLoja): Form => {
   const rbt12 = faturamento * 12;
   const notas = resumirNotas(loja?.notas ?? [], faturamento);
   const vendas = estimarVendasReduzidas(loja?.notas ?? [], loja?.produtos ?? []);
+  const vendasEmpresasNotas = resumirVendasEmpresas(loja?.notasVenda ?? []);
+  const vendasEmpresas = vendasEmpresasNotas ? numeroBr(vendasEmpresasNotas.percentual) : '0';
   const compras = notas?.comprasPercentual != null ? numeroBr(notas.comprasPercentual) : '';
   const fornecedorSimples = notas ? numeroBr(notas.fornecedorSimplesPercentual) : '0';
   const creditoSimples = numeroBr(notas?.creditoFornecedorSimplesPercentual ?? CREDITO_FORNECEDOR_SIMPLES_PADRAO, 4);
   const comprasReduzidas = (notas?.comprasReduzidas ?? []).map((l, i) => ({ id: 50 + i, tipo: l.tipo, percentual: numeroBr(l.percentual) }));
   const vendasReduzidas = (vendas?.linhas ?? []).map((l, i) => ({ id: 70 + i, tipo: l.tipo, percentual: numeroBr(l.percentual) }));
   const origemNotas: Record<string, string> = {};
+  if (vendasEmpresasNotas) origemNotas.vendasEmpresas = vendasEmpresas;
   if (notas) {
     if (compras) origemNotas.compras = compras;
     origemNotas.fornecedorSimples = fornecedorSimples;
@@ -101,7 +105,7 @@ const formInicial = (loja?: DadosLoja): Form => {
     compras, fornecedorSimples,
     creditoSimples,
     comprasReduzidas,
-    vendasEmpresas: '0',
+    vendasEmpresas,
     vendasReduzidas,
     tratamento: 'MANTER',
     notas: origemNotas,
@@ -201,6 +205,7 @@ export function SimuladorTributario({ dadosLoja, linkProduto, linkNotas }: { dad
   const [ciente, setCiente] = useState(false);
   const [f, setF] = useState<Form>(() => formInicial(dadosLoja));
   const [origem] = useState(() => origemDasNotas(dadosLoja));
+  const [origemVendasEmpresas] = useState(() => resumirVendasEmpresas(dadosLoja?.notasVenda ?? []));
   const [erros, setErros] = useState<Record<string, string>>({});
   const proximoId = useRef(100);
   const topo = useRef<HTMLDivElement>(null);
@@ -258,7 +263,7 @@ export function SimuladorTributario({ dadosLoja, linkProduto, linkNotas }: { dad
               {etapa === 1 && <Passo1 f={f} mudar={mudar} erros={erros}/>}
               {etapa === 2 && <Passo2 f={f} mudar={mudar} erros={erros} novoId={novoId} resultado={resultado} entrada={entrada}/>}
               {etapa === 3 && <Passo3 f={f} mudar={mudar} erros={erros} novoId={novoId} resultado={resultado} origem={origem} faturamentoMensal={dadosLoja?.faturamentoMensal} linkNotas={linkNotas} trava={trava}/>}
-              {etapa === 4 && <Passo4 f={f} mudar={mudar} erros={erros} novoId={novoId} resultado={resultado} origem={origem} trava={trava} linkNotas={linkNotas}/>}
+              {etapa === 4 && <Passo4 f={f} mudar={mudar} erros={erros} novoId={novoId} resultado={resultado} origem={origem} origemVendasEmpresas={origemVendasEmpresas} trava={trava} linkNotas={linkNotas}/>}
               <ListaErros erros={erros}/>
               <div className="trib-navegacao">
                 <button type="button" className="button button-secondary" onClick={() => irPara(etapa === 1 ? 'abertura' : ((etapa - 1) as Etapa))}><ArrowLeft size={16} aria-hidden="true"/>Voltar</button>
@@ -616,12 +621,22 @@ function Passo3({ f, mudar, erros, novoId, resultado, origem, faturamentoMensal,
 
 // ---------- Passo 4 ----------
 
-function Passo4({ f, mudar, erros, novoId, resultado, origem, trava, linkNotas }: PropsPasso & { novoId: () => number; resultado: Resultado; origem: OrigemNotas | null; trava: Trava; linkNotas?: string }) {
+function Passo4({ f, mudar, erros, novoId, resultado, origem, origemVendasEmpresas, trava, linkNotas }: PropsPasso & { novoId: () => number; resultado: Resultado; origem: OrigemNotas | null; origemVendasEmpresas: ResumoVendasEmpresas | null; trava: Trava; linkNotas?: string }) {
   const a27 = aliquotasDoAno(2027);
   const posTransicao = CBS_REFERENCIA[2027] + IBS_REFERENCIA;
   return <>
     {origem?.vendas && <CabecalhoNotas resumo={origem.resumo} linkNotas={linkNotas} texto='As vendas com regra própria foram estimadas com essas notas e os preços de venda cadastrados. Use "Alterar" para mudar um valor.'/>}
     <Campo id="vendasEmpresas" rotulo="Quanto das vendas é para empresas (CNPJ)?" unidade="%" valor={f.vendasEmpresas} erro={erros.vendasEmpresas} aoMudar={(v) => mudar('vendasEmpresas', v)} largura="curta"
+      chaveNota="vendasEmpresas" trava={trava}
+      origem={origemVendasEmpresas ? {
+        resumo: `${moeda(origemVendasEmpresas.totalEmpresas)} vendidos para CNPJ de ${moeda(origemVendasEmpresas.total)} em vendas`,
+        detalhe: <dl className="trib-origem-conta">
+          <div><dt>Notas de saída</dt><dd>{origemVendasEmpresas.quantidadeNotas} notas de venda</dd></div>
+          <div><dt>Vendas para empresas (CNPJ)</dt><dd>{moeda(origemVendasEmpresas.totalEmpresas)}</dd></div>
+          <div><dt>Total vendido</dt><dd>{moeda(origemVendasEmpresas.total)}</dd></div>
+          <div><dt>Participação das empresas</dt><dd>{pct(origemVendasEmpresas.percentual)}</dd></div>
+        </dl>,
+      } : undefined}
       dica="Entra como contexto: no híbrido, o cliente empresa aproveita crédito maior."/>
     <div className="trib-secao-campo">
       <h3>Vendas com regra própria</h3>

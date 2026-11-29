@@ -15,6 +15,18 @@ export type NotaCompra = {
   aliquotaCreditoCbsSimples?: number | null;
 };
 export type ProdutoLoja = { id: string; descricao: string; ncm: string; precoVenda: number | null };
+export type NotaVenda = { id: string; emitidaEm: string; valorTotal: number; destinatarioTipo?: 'CNPJ' | 'CPF' | null };
+export type ResumoVendasEmpresas = { quantidadeNotas: number; total: number; totalEmpresas: number; percentual: number };
+
+/** Participação das vendas próprias para CNPJ pelo valor vendido nas notas de saída. */
+export function resumirVendasEmpresas(notas: NotaVenda[]): ResumoVendasEmpresas | null {
+  if (!notas.length || notas.some((n) => !Number.isFinite(n.valorTotal) || n.valorTotal < 0
+    || (n.destinatarioTipo !== 'CNPJ' && n.destinatarioTipo !== 'CPF'))) return null;
+  const total = notas.reduce((s, n) => s + n.valorTotal, 0);
+  if (!(total > 0)) return null;
+  const totalEmpresas = notas.filter((n) => n.destinatarioTipo === 'CNPJ').reduce((s, n) => s + n.valorTotal, 0);
+  return { quantidadeNotas: notas.length, total, totalEmpresas, percentual: totalEmpresas / total * 100 };
+}
 
 // ---------- Respostas vindas das notas ----------
 
