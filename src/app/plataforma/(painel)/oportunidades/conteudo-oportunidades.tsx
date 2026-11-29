@@ -3,7 +3,8 @@
 import {useState} from 'react';
 import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
-import {TrendingDown,Truck,Target,FileQuestion,ArrowRight} from 'lucide-react';
+import {TrendingDown,Truck,Target,FileQuestion,ArrowRight,ArrowUpRight,Lightbulb} from 'lucide-react';
+import {GradeIndicadores,Indicador} from '@/components/plataforma/indicadores';
 import {useDemo} from '@/components/plataforma/demo';
 import {listarProdutos,oportunidades,tributario} from '@/lib/demo/motor';
 import {destinoOportunidade,ordenarOportunidades,resumirOportunidades} from '@/lib/demo/inteligencia';
@@ -23,7 +24,12 @@ function Analise({categoriaInicial,produtoInicial}:{categoriaInicial:string;prod
  const alteracoes=monitorarCustos(estado).filter(a=>!produto||a.produtoId===produto);
  const filtradas=ordenarOportunidades(painel.oportunidades).filter(o=>(!produto||o.produtoId===produto)&&(filtro==='todos'||o.tipo===filtro));
  return <>
-  <dl className="app-metricas" aria-label="Resumo de inteligência"><div><dt>Oportunidades de margem e compra</dt><dd>{resumo.quantidade}</dd></div><div><dt>Diferença para a meta de margem</dt><dd>{moeda(resumo.potencialPrecos)}</dd></div><div><dt>Diferença histórica de compra</dt><dd>{moeda(resumo.potencialCompras)}</dd></div></dl>
+  <GradeIndicadores rotulo="Resumo das oportunidades">
+   <Indicador icone={Lightbulb} rotulo="Oportunidades" valor={resumo.quantidade} apoio="De margem e de compra"/>
+   <Indicador icone={Target} rotulo="Diferença para a meta" valor={moeda(resumo.potencialPrecos)} apoio="Lucro que falta para a margem desejada" tom={resumo.potencialPrecos>0?'atencao':undefined}/>
+   <Indicador icone={Truck} rotulo="Diferença de compra" valor={moeda(resumo.potencialCompras)} apoio="Compras mais baratas no histórico"/>
+   <Indicador icone={ArrowUpRight} rotulo="Alterações de custo" valor={monitorarCustos(estado).length} apoio="Entre as duas últimas compras"/>
+  </GradeIndicadores>
   <details className={styles.method}><summary>Entenda os valores e evite somar efeitos sobrepostos</summary><div><p>{resumo.sobreposicao?'Há produtos nos dois grupos; os potenciais não podem ser somados.':'Neste cenário, os dois grupos envolvem produtos distintos.'} A diferença para a meta inclui o resultado desejado, não apenas o prejuízo. As comparações usam lotes de referência, não vendas comprovadas.</p><p>As alterações do Monitor podem envolver os mesmos produtos e não são acrescentadas ao potencial de margem e compra.</p></div></details>
   <div className={styles.toolbar}><div className="app-filtros" role="group" aria-label="Filtrar oportunidades">{[{id:'todos',texto:'Todas'},{id:'PREJUIZO',texto:'Resultado negativo'},{id:'MARGEM_ABAIXO_DA_META',texto:'Abaixo da meta'},{id:'FORNECEDOR_MAIS_BARATO',texto:'Compras'},{id:'custos',texto:`Alterações de custo (${monitorarCustos(estado).length})`},{id:'incompletas',texto:`Dados incompletos (${incompletos.length})`}].map(f=><button key={f.id} type="button" aria-pressed={filtro===f.id} onClick={()=>setFiltro(f.id)}>{f.texto}</button>)}</div></div>
   {produto&&<div className={styles.selection}>Produto da análise selecionado.<button className="app-icone-botao" type="button" onClick={()=>setProduto(null)}>Mostrar todos</button></div>}

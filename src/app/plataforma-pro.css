@@ -43,6 +43,42 @@
 .app .app-kpi-metodo dd { margin:0; color:var(--ink); font-variant-numeric:tabular-nums; }
 .app .app-kpi-metodo p { line-height:1.55; }
 
+.app .app-kpis[data-colunas='3'] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.app .app-kpi[data-tom='atencao'] .app-kpi-icone { background:color-mix(in srgb,var(--app-warning) 14%,var(--surface)); color:var(--app-warning); }
+.app .app-kpi[data-tom='ok'] .app-kpi-icone { background:color-mix(in srgb,var(--app-success) 14%,var(--surface)); color:var(--app-success); }
+.app .app-kpi[data-tom='alerta'] .app-kpi-valor { color:var(--app-danger); }
+
+/* Alerta com ação: o ponto principal da página */
+.app .app-alerta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:14px 16px 14px 18px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; background:var(--surface); box-shadow:var(--app-sombra); }
+.app .app-alerta[data-tom='alerta'] { border-left-color:var(--app-danger); }
+.app .app-alerta[data-tom='atencao'] { border-left-color:var(--app-warning); }
+.app .app-alerta[data-tom='ok'] { border-left-color:var(--app-success); }
+.app .app-alerta-icone { width:32px; height:32px; flex:none; display:grid; place-items:center; border-radius:8px; background:var(--soft); color:var(--accent); }
+.app .app-alerta[data-tom='alerta'] .app-alerta-icone { background:color-mix(in srgb,var(--app-danger) 12%,var(--surface)); color:var(--app-danger); }
+.app .app-alerta[data-tom='atencao'] .app-alerta-icone { background:color-mix(in srgb,var(--app-warning) 14%,var(--surface)); color:var(--app-warning); }
+.app .app-alerta[data-tom='ok'] .app-alerta-icone { background:color-mix(in srgb,var(--app-success) 14%,var(--surface)); color:var(--app-success); }
+.app .app-alerta-texto { flex:1; min-width:min(100%,260px); display:grid; gap:2px; font-size:14px; }
+.app .app-alerta-texto strong { font-size:14px; font-weight:650; }
+.app .app-alerta-texto >div { color:var(--muted); font-size:13px; line-height:1.55; }
+.app .app-alerta-acao { margin-left:auto; }
+.app .app-alerta-acao .button { gap:8px; }
+
+/* Painel de tabela: cartão com cabeçalho, filtros e a tabela de ponta a ponta */
+.app .app-painel-tabela { background:var(--surface); border:1px solid var(--line); border-radius:var(--app-raio); box-shadow:var(--app-sombra); padding:20px 22px 4px; overflow:hidden; }
+.app .app-painel-tabela .app-comercial-toolbar { margin-bottom:12px; }
+.app .app-painel-tabela .app-tabela-rolagem { margin-inline:-22px; border:0; border-top:1px solid var(--line); border-radius:0; }
+.app .app-painel-tabela .app-comercial-contagem { margin:8px 0 12px; }
+.app .app-painel-tabela >.app-nota-rodape { padding:14px 0 12px; border-top:1px solid var(--line); margin-inline:-22px; padding-inline:22px; }
+.app .app-painel-tabela .app-vazio { box-shadow:none; }
+
+/* Faixas de números da Precificação e do Tributário com aparência de cartões */
+.app .app-int-precos { border-bottom:0; padding-block:0; gap:12px; }
+.app .app-int-precos >div { padding:16px 18px; border:1px solid var(--line); border-radius:10px; background:var(--paper); }
+.app .app-int-precos strong { font-size:1.5rem; }
+.app .app-int-contexto { gap:12px; padding:0; }
+.app .app-int-contexto >div { padding:16px 18px; border:1px solid var(--line); border-radius:var(--app-raio); background:var(--surface); box-shadow:var(--app-sombra); }
+.app .app-int-contexto >div >span { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+
 /* Gráficos de barras */
 .app .app-graficos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .app .app-grafico { margin:0; display:grid; gap:18px; align-content:start; }
@@ -129,7 +165,10 @@
 .app .app-menu-loja-nota { padding:10px; font-size:12px; color:var(--muted); line-height:1.5; }
 
 @media (max-width:1280px) {
-  .app .app-kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .app .app-kpis,.app .app-kpis[data-colunas='3'] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:760px) {
+  .app .app-int-precos { grid-template-columns:minmax(0,1fr); }
 }
 @media (max-width:1100px) {
   .app .app-graficos { grid-template-columns:minmax(0,1fr); }
@@ -139,7 +178,14 @@
   .app .app-menu-loja-botao { padding:4px; }
 }
 @media (max-width:600px) {
-  .app .app-kpis { grid-template-columns:minmax(0,1fr); }
+  .app .app-kpis,.app .app-kpis[data-colunas='3'] { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .app .app-kpi { padding:14px; }
+  .app .app-kpi-valor { font-size:1.3rem; }
+  .app .app-kpi-apoio { font-size:12px; }
+  .app .app-painel-tabela { padding:16px 16px 4px; }
+  .app .app-painel-tabela .app-tabela-rolagem,.app .app-painel-tabela >.app-nota-rodape { margin-inline:-16px; }
+  .app .app-alerta-acao { margin-left:0; width:100%; }
+  .app .app-alerta-acao .button { width:100%; justify-content:center; }
   .app .app-cabecalho-acoes { width:100%; }
   .app .app-cabecalho-acoes .button { flex:1; justify-content:center; }
   /* No celular, o nome vai numa linha própria e a barra ganha a largura toda. */

@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { Scale } from 'lucide-react';
 import { CabecalhoPagina } from '@/components/plataforma/modulo-em-breve';
 import { Suspense } from 'react';
 import '@/components/plataforma/intelligence-modules.css';
@@ -15,7 +17,7 @@ const CALENDARIO = [
 export default function PaginaTributario() {
   return (
     <>
-      <CabecalhoPagina titulo="Tributário" descricao="Entenda como as hipóteses de tributos e créditos afetam o custo de seus produtos. Simulação demonstrativa, sujeita à validação do contador."/>
+      <CabecalhoPagina titulo="Tributário" descricao="Créditos das compras, comparação de fornecedores e cenários da Reforma (IBS/CBS). Estimativas com hipóteses da loja, a validar com o contador." acoes={<Link href="#comparacao" className="button button-secondary"><Scale size={16} aria-hidden="true"/>Comparar fornecedores</Link>}/>
       <Suspense><ConteudoTributario/></Suspense>
       <details className="app-cartao app-int-detalhes" aria-labelledby="calendario">
         <summary id="calendario"><span>Calendário da Reforma</span><span className="app-int-apoio">Referência de transição usada pela demonstração</span></summary>

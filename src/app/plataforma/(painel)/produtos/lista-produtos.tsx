@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { ArrowUpRight, Search, X } from 'lucide-react';
+import { ArrowUpRight, CircleAlert, CircleCheck, Search, Tag, Target, TrendingDown, X } from 'lucide-react';
+import { Alerta, GradeIndicadores, Indicador } from '@/components/plataforma/indicadores';
 import { useDemo } from '@/components/plataforma/demo';
 import { listarProdutos, precificacao } from '@/lib/demo/motor';
 import { data, moeda, percentual } from '@/lib/formatar';
@@ -70,22 +71,23 @@ function Catalogo({ filtroInicial, produtoInicial }: { filtroInicial: string | n
   }, { coluna: 'situacao', direcao: 'asc' });
 
   return <div className="app-comercial">
-    <section className="app-comercial-diagnostico" aria-labelledby="saude-produtos">
-      <div className="app-comercial-diagnostico-topo">
-        <div><h2 id="saude-produtos">{negativos.length > 0 ? 'Há produtos com resultado negativo' : abaixoDaMeta.length > 0 ? 'Alguns preços ainda não atingem sua meta' : semPreco > 0 ? 'Complete os preços para avaliar suas margens' : principal ? 'Revise as informações da análise' : 'Os preços analisados atendem à sua meta'}</h2>
-          <p>{principal ? <><strong>{principal.descricao}</strong>: {ROTULOS[principal.situacao].toLocaleLowerCase('pt-BR')}{principal.margemLiquida != null && <> · margem estimada de {percentual(principal.margemLiquida / 100)} após despesas</>}. Avalie este produto primeiro.</> : 'Considere mercado e demanda antes de testar mudanças. Atingir a meta não é uma recomendação para reduzir o preço.'}</p>
-        </div>
-        {principal && <Link href={destino(principal.id, principal.situacao)} className="button button-secondary">{ACOES[principal.situacao]}<ArrowUpRight size={16} aria-hidden="true"/></Link>}
-      </div>
-      <dl className="app-comercial-estados" aria-label="Saúde econômica dos produtos">
-        <div><dt>Resultado negativo</dt><dd className={negativos.length > 0 ? 'app-negativo' : undefined}>{negativos.length}</dd></div>
-        <div><dt>Abaixo da meta</dt><dd>{abaixoDaMeta.length}</dd></div>
-        <div><dt>Sem preço informado</dt><dd>{semPreco}</dd></div>
-        <div><dt>Na meta</dt><dd>{naMeta}</dd></div>
-      </dl>
-      <p className="app-comercial-contagem">{produtos.length} produtos identificados nas notas. Estados calculados com os parâmetros da loja; abaixo da meta não inclui os produtos com resultado negativo.</p>
-    </section>
-    <section aria-labelledby="lista-produtos" className="app-comercial-lista">
+    <GradeIndicadores rotulo="Situação dos produtos">
+      <Indicador icone={TrendingDown} rotulo="Resultado negativo" valor={negativos.length} apoio="Vendem abaixo do custo total" tom={negativos.length ? 'alerta' : undefined}/>
+      <Indicador icone={Target} rotulo="Abaixo da meta" valor={abaixoDaMeta.length} apoio="Positivos, mas sem atingir a margem" tom={abaixoDaMeta.length ? 'atencao' : undefined}/>
+      <Indicador icone={Tag} rotulo="Sem preço de venda" valor={semPreco} apoio="Informe o preço para analisar"/>
+      <Indicador icone={CircleCheck} rotulo="Na meta" valor={`${naMeta} de ${produtos.length}`} apoio="Atingem a margem desejada" tom={naMeta === produtos.length ? 'ok' : undefined}/>
+    </GradeIndicadores>
+    {principal && (
+      <Alerta
+        icone={principal.situacao === 'PREJUIZO' ? TrendingDown : CircleAlert}
+        tom={principal.situacao === 'PREJUIZO' || principal.situacao === 'INVIAVEL' ? 'alerta' : 'atencao'}
+        titulo={<>Comece por {principal.descricao}</>}
+        acao={<Link href={destino(principal.id, principal.situacao)} className="button button-secondary">{ACOES[principal.situacao]}<ArrowUpRight size={16} aria-hidden="true"/></Link>}
+      >
+        {ROTULOS[principal.situacao]}{principal.margemLiquida != null && <> · margem estimada de {percentual(principal.margemLiquida / 100)} após despesas, meta de {percentual(principal.margemDesejada / 100)}</>}.
+      </Alerta>
+    )}
+    <section aria-labelledby="lista-produtos" className="app-comercial-lista app-painel-tabela">
       <div className="app-toolbar app-comercial-toolbar">
         <h2 id="lista-produtos" className="app-titulo-secao">Produtos identificados nas notas</h2>
         <div className="app-campo app-comercial-busca">

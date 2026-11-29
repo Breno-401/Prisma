@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ArrowUpRight, Search } from 'lucide-react';
+import { ArrowUpRight, CalendarDays, FileText, Package, Search, Wallet } from 'lucide-react';
+import { GradeIndicadores, Indicador } from '@/components/plataforma/indicadores';
 import { useDemo } from '@/components/plataforma/demo';
 import { BotaoExportar, ThOrdenavel, useOrdenacao } from '@/components/plataforma/tabela';
 import { listarNotas } from '@/lib/demo/motor';
@@ -10,6 +11,24 @@ import { data, moeda } from '@/lib/formatar';
 import type { ResumoNota } from '@/lib/tipos-api';
 
 type Coluna = 'numero' | 'fornecedor' | 'emissao' | 'itens' | 'valor';
+
+/** Indicadores do topo da página de notas. */
+export function IndicadoresNotas() {
+  const { estado } = useDemo();
+  const notas = listarNotas(estado);
+  const total = notas.reduce((soma, n) => soma + n.valorTotal, 0);
+  const itens = notas.reduce((soma, n) => soma + n.itens, 0);
+  const produtos = new Set(estado.notas.flatMap((n) => n.itens.map((i) => i.produtoId))).size;
+  const ultima = notas[0];
+  return (
+    <GradeIndicadores rotulo="Resumo das notas de compra">
+      <Indicador icone={FileText} rotulo="Notas registradas" valor={notas.length} apoio={`${itens} itens no total`}/>
+      <Indicador icone={Wallet} rotulo="Valor comprado" valor={moeda(total)} apoio={notas.length ? `Média de ${moeda(total / notas.length)} por nota` : 'Nenhuma nota ainda'}/>
+      <Indicador icone={Package} rotulo="Produtos identificados" valor={produtos} apoio="Catálogo criado pelas notas" href="/plataforma/produtos" rotuloLink="Ver produtos"/>
+      <Indicador icone={CalendarDays} rotulo="Última compra" valor={ultima ? data(ultima.emitidaEm) : '—'} apoio={ultima ? `NF ${ultima.numero} · ${ultima.fornecedor}` : 'Sem compras registradas'}/>
+    </GradeIndicadores>
+  );
+}
 
 const normalizar = (valor: string) => valor.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase('pt-BR');
 

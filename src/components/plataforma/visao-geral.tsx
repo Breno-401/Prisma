@@ -1,10 +1,11 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowRight, ChevronRight, CircleAlert, FileText, Lightbulb, Percent, type LucideIcon } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { ArrowRight, ChevronRight, CircleAlert, FileText, Lightbulb, Percent } from 'lucide-react';
+
 import { useDemo } from './demo';
 import { GraficoBarras } from './grafico-barras';
+import { GradeIndicadores, Indicador } from './indicadores';
 import { CabecalhoPagina } from './modulo-em-breve';
 import { MonitorPrisma } from './monitor-prisma';
 import { listarFornecedores, listarNotas, listarProdutos, oportunidades, precificacao } from '@/lib/demo/motor';
@@ -19,22 +20,6 @@ const SITUACAO: Record<SituacaoPreco, string> = {
   SEM_PRECO: 'Sem preço', SEM_CUSTO: 'Sem custo', INVIAVEL: 'Revisar parâmetros',
 };
 
-function Indicador({ icone: Icone, rotulo, valor, apoio, href, tom, children }: {
-  icone: LucideIcon; rotulo: string; valor: string; apoio: ReactNode; href?: string; tom?: 'alerta'; children?: ReactNode;
-}) {
-  return (
-    <div className="app-kpi" data-tom={tom}>
-      <div className="app-kpi-topo">
-        <span className="app-kpi-icone" aria-hidden="true"><Icone size={18}/></span>
-        <span className="app-kpi-rotulo">{rotulo}</span>
-      </div>
-      <strong className="app-kpi-valor">{valor}</strong>
-      <span className="app-kpi-apoio">{apoio}</span>
-      {children}
-      {href && <Link href={href} className="app-kpi-link">Ver detalhes<ArrowRight size={14} aria-hidden="true"/></Link>}
-    </div>
-  );
-}
 
 export function VisaoGeral() {
   const { estado } = useDemo();
@@ -64,7 +49,7 @@ export function VisaoGeral() {
         </>}
       />
 
-      <section className="app-kpis" aria-label="Indicadores da loja">
+      <GradeIndicadores rotulo="Indicadores da loja">
         <Indicador icone={Lightbulb} rotulo="Potencial estimado" valor={resumo.potencialTotal == null ? 'Ver por grupo' : moeda(resumo.potencialTotal)} apoio={`${resumo.quantidade} oportunidades de margem e compra`} href="/plataforma/oportunidades">
           <details className="app-kpi-metodo">
             <summary>Como calculamos</summary>
@@ -78,7 +63,7 @@ export function VisaoGeral() {
         <Indicador icone={Percent} rotulo="Margem média após despesas" valor={margemMedia == null ? '—' : pct(margemMedia)} apoio={`Meta da loja: ${pct(parametros.margemDesejada)} · ${comMargem.length} produtos com preço`} href="/plataforma/precificacao"/>
         <Indicador icone={CircleAlert} rotulo="Produtos abaixo da meta" valor={`${abaixo.length} de ${comMargem.length}`} apoio={negativos ? `${negativos} com resultado negativo` : 'Nenhum com resultado negativo'} href="/plataforma/produtos?filtro=abaixo-meta" tom={negativos ? 'alerta' : undefined}/>
         <Indicador icone={FileText} rotulo="Compras registradas" valor={moeda(totalCompras)} apoio={`${notas.length} notas · ${fornecedores.length} fornecedores`} href="/plataforma/notas"/>
-      </section>
+      </GradeIndicadores>
 
       <div className="app-graficos">
         <GraficoBarras

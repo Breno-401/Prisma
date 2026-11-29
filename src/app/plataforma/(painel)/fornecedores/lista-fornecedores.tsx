@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, Search } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Check, CircleCheck, FileText, Package, Search, Truck } from 'lucide-react';
+import { Alerta, GradeIndicadores, Indicador } from '@/components/plataforma/indicadores';
 import { useDemo } from '@/components/plataforma/demo';
 import { custoItem, listarFornecedores, oportunidades, tributario } from '@/lib/demo/motor';
 import { data, documento, moeda, numero } from '@/lib/formatar';
@@ -32,22 +33,26 @@ export function ListaFornecedores() {
     .flatMap((nota) => nota.itens.map((item) => ({ item, nota })));
   const ultimas = compras.filter(({ item }, indice) => compras.findIndex((compra) => compra.item.produtoId === item.produtoId) === indice);
 
+  const diferencasCompra = oportunidades(estado).oportunidades.filter((item) => item.tipo === 'FORNECEDOR_MAIS_BARATO');
+  const volume = fornecedores.reduce((soma, fornecedor) => soma + fornecedor.totalComprado, 0);
+
   return <div className="app-comercial">
+    <GradeIndicadores rotulo="Resumo dos fornecedores">
+      <Indicador icone={Truck} rotulo="Fornecedores" valor={fornecedores.length} apoio="Identificados nas notas de compra"/>
+      <Indicador icone={FileText} rotulo="Volume comprado" valor={moeda(volume)} apoio={`${estado.notas.length} notas registradas`}/>
+      <Indicador icone={Package} rotulo="Produtos adquiridos" valor={produtosAdquiridos.size} apoio={`${comparaveis.size} comprados de mais de um fornecedor`}/>
+      <Indicador icone={ArrowDownRight} rotulo="Diferença de compra" valor={moeda(diferencasCompra.reduce((soma, o) => soma + (o.impactoLote ?? 0), 0))} apoio={`${diferencasCompra.length} produtos com compra mais barata no histórico`} href="/plataforma/tributario#comparacao" rotuloLink="Comparar" tom={diferencasCompra.length ? 'atencao' : undefined}/>
+    </GradeIndicadores>
     {oportunidade && comparacao && ultima && alternativa ? <section className="app-cartao app-comercial-compra-insight" aria-labelledby="oportunidade-compra">
-      <div className="app-comercial-compra-cabecalho"><div><h2 id="oportunidade-compra">Uma diferença de compra merece sua atenção</h2><p><strong>{oportunidade.descricao}</strong> tem uma alternativa de menor custo no histórico. Compare as condições antes da próxima compra.</p></div><Link href={`/plataforma/tributario?produto=${oportunidade.produtoId}#comparacao`} className="button button-secondary">Comparar fornecedores <ArrowUpRight size={16} aria-hidden="true"/></Link></div>
+      <div className="app-comercial-compra-cabecalho"><div><h2 id="oportunidade-compra">Maior diferença de compra: {oportunidade.descricao}</h2><p>O histórico mostra um custo menor em outro fornecedor. Confira as condições antes da próxima compra.</p></div><Link href={`/plataforma/tributario?produto=${oportunidade.produtoId}#comparacao`} className="button button-secondary">Comparar fornecedores <ArrowUpRight size={16} aria-hidden="true"/></Link></div>
       <dl className="app-comercial-comparacao-compra">
         <div><dt>Compra mais recente</dt><dd>{ultima.fornecedor}<strong>{moeda(ultima.custoLiquidoUnitario)} / {ultima.unidade}</strong><span>{data(ultima.ultimaCompraEm)} · {numero(ultima.quantidade)} {ultima.unidade}</span></dd></div>
         <div><dt>Alternativa histórica de menor custo</dt><dd>{alternativa.fornecedor}<strong>{moeda(alternativa.custoLiquidoUnitario)} / {alternativa.unidade}</strong><span>{data(alternativa.ultimaCompraEm)} · {numero(alternativa.quantidade)} {alternativa.unidade}</span></dd></div>
         <div><dt>Diferença no lote de referência</dt><dd><strong>{oportunidade.impactoLote != null ? moeda(oportunidade.impactoLote) : 'Sem quantidade de referência'}</strong><span>{moeda(oportunidade.impactoUnitario)} por {ultima.unidade}{oportunidade.quantidadeReferencia != null && ` × ${numero(oportunidade.quantidadeReferencia)} ${ultima.unidade}`}</span></dd></div>
       </dl>
       <p className="app-nota-rodape">Custos líquidos conforme as hipóteses tributárias da loja. A diferença projeta o lote da compra mais recente e não representa economia realizada. Os preços são históricos: disponibilidade, frete e condições atuais precisam ser confirmados. Menor custo não torna um fornecedor a melhor escolha em todos os aspectos.</p>
-    </section> : <section className="app-comercial-diagnostico" aria-labelledby="oportunidade-compra"><h2 id="oportunidade-compra">O histórico ainda não aponta uma alternativa de menor custo</h2><p className="app-nota-rodape">Continue analisando as notas para comparar o mesmo produto entre fornecedores. Preço, prazo e disponibilidade atuais precisam ser confirmados antes de decidir.</p></section>}
-    <dl className="app-metricas app-comercial-metricas">
-      <div><dt>Fornecedores identificados</dt><dd>{fornecedores.length}</dd></div>
-      <div><dt>Volume identificado nas notas</dt><dd>{moeda(fornecedores.reduce((soma, fornecedor) => soma + fornecedor.totalComprado, 0))}</dd></div>
-      <div><dt>Produtos adquiridos</dt><dd>{produtosAdquiridos.size}</dd></div>
-    </dl>
-    <section aria-labelledby="fornecedores-lista" className="app-comercial-lista">
+    </section> : <Alerta icone={CircleCheck} tom="ok" titulo="Nenhuma compra mais barata no histórico">Para comparar, o mesmo produto precisa aparecer em notas de fornecedores diferentes.</Alerta>}
+    <section aria-labelledby="fornecedores-lista" className="app-comercial-lista app-painel-tabela">
       <div className="app-toolbar app-comercial-toolbar">
         <div><h2 id="fornecedores-lista" className="app-titulo-secao">Fornecedores identificados nas notas</h2><p className="app-suave">Consulte os produtos e custos encontrados nas notas de cada fornecedor.</p></div>
         <div className="app-campo app-comercial-busca"><label className="app-visualmente-oculto" htmlFor="pesquisa-fornecedores">Pesquisar fornecedores</label><Search size={18} aria-hidden="true"/><input id="pesquisa-fornecedores" type="search" value={busca} onChange={(evento) => setBusca(evento.target.value)} placeholder="Buscar fornecedor ou CNPJ"/></div>
