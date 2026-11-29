@@ -1,17 +1,17 @@
 # PRISMA | Inteligência tributária e precificação para o varejo
 
-Enxergue além do preço. Landing para micro e pequenos varejistas brasileiros: da nota fiscal à decisão de preço. Suplementação permanece como exemplo e nicho inicial de validação proposta.
+Enxergue além do preço. Landing pública com demonstrações econômicas e uma plataforma demonstrativa com dados fictícios.
 
-## Executar
+## Executar localmente
 
-Node.js 24+ e npm. Sem variáveis de ambiente.
+Node.js 24+ e npm. Esta versão demonstrativa não precisa de variáveis de ambiente.
 
 ```powershell
 npm ci
-npm run dev
+npm run dev -- --port 3001
 ```
 
-Prévia: http://127.0.0.1:3000.
+Landing: http://127.0.0.1:3001. Plataforma: http://127.0.0.1:3001/plataforma, sem login obrigatório.
 
 ```powershell
 npm run lint
@@ -20,24 +20,32 @@ npm test
 npm run build
 ```
 
-Exportação estática em out/. Sem backend, banco, autenticação ou integrações fiscais ativas.
+O build exporta as páginas e assets para `out/`, incluindo as rotas de módulos e detalhes das notas fictícias. A plataforma do Mateus foi integrada a partir do PR #1, commit `500fc16`, preservando seus arquivos e histórico.
 
-## Experiência
+## Experiência pública
 
-- Hero com símbolo interativo e timeline selecionável abaixo, com fonte oficial.
-- XML didático: importação, contextualização e referências econômicas. Perfil da empresa complementa o XML; sem upload real.
-- Fornecedores: Simples sem dedução; híbrido exige hipótese explícita de elegibilidade. Custos R$ 970/R$ 930 nesse cenário, sem confundir crédito com caixa imediato.
-- Preço mínimo, alvo e concorrente hipotético com entradas editáveis. Diagnóstico anterior preservado em expansão.
-- Monitor conceitual, jornada em três etapas, propostas Essencial/Intelligence e FAQ. Sem pagamentos.
+- Hero e CTA final preservam o Prisma triangular interativo e a física original da BrenoWeb.
+- Primeiro acesso em tema claro; uma escolha explícita de claro/escuro continua persistida. Landing em PT/EN/ES, com valores em BRL.
+- Timeline tributária com seleção deslizante; consulta fictícia de uma compra de R$ 1.000,00. A hipótese elegível usa R$ 120,00 de crédito contra R$ 300,00 de débitos de um mesmo tributo, deixando R$ 180,00 a recolher. Não representa alíquota oficial, apuração, compensação ou direito fiscal automático.
+- Comparação de fornecedores, precificação e diagnóstico com controles editáveis; detalhes secundários expansíveis. Contribuição não equivale a lucro líquido.
+- Monitor Prisma destaca R$ 600,00 de contribuição a menos em 100 vendas na mudança de custo de R$ 80,00 para R$ 86,00. Monitoramento contínuo é planejado, sem recuperação garantida.
+- Simulador de retorno imediatamente antes dos planos; Prisma Micro R$ 49,90/mês e Prisma EPP R$ 99,90/mês. Catálogo central em `src/lib/landing-plans.ts`, com consulta tributária planejada nos dois planos.
+- FAQ, políticas e aviso de privacidade compacto no canto inferior direito. Não há categorias fictícias de consentimento: preferências locais e dispensa do aviso são os três registros de apresentação.
 
-Navbar, identidade, temas e partículas preservados. Controles de tema/idioma com tamanho igual. PT/EN/ES persistidos, BRL e estado preservados; SEO estático em português. Detalhes em docs/idiomas.md.
+Os CTAs comerciais usam `src/lib/landing-destinations.ts`: entrada `/plataforma`, oportunidades `/plataforma/oportunidades` e notas `/plataforma/notas`. A plataforma demonstrativa permanece em português, com o idioma do documento ajustado por rota sem apagar a preferência da landing.
 
-## Verificação e autoria
+## Publicação manual
 
-Lint, TypeScript, 27 testes e build aprovados. Inspeção nos dois temas, três idiomas e larguras 1440, 1000, 390 e 319 px. Etapas, elegibilidade, cálculos, monitor e FAQ conferidos. Sem overflow horizontal da página observado. Emulação não substitui aparelho físico ou auditoria integral.
+Não há deploy automatizado nesta entrega. Para a exportação estática, o comando de build é `npm run build` e o diretório publicável é `out/`. Não executar o comando legado `next export`: o projeto já utiliza `output: 'export'`.
 
-Commits: Breno-401 <brenin401@gmail.com>. IA em CODEX_ASSISTANCE.md; histórico de autoria em docs/authorship-correction.md. Escopo, fontes e limites em docs/reposicionamento-tributario.md. Proveniência em docs/provenance.md. Documentos de pivôs anteriores permanecem como registros históricos.
+Na configuração manual do Netlify, selecionar Node.js 24 e o modo de site estático. Se a integração Git ativar um plugin de runtime Next, consultar a configuração de exportação estática da plataforma; a documentação também lista `NETLIFY_NEXT_PLUGIN_SKIP=true` para dispensá-lo nesse modo. Não são necessárias chaves do Supabase ou outras variáveis da aplicação para esta demonstração. Não adicionar uma regra genérica que transforme todas as rotas em `index.html`: os módulos possuem HTML próprio.
 
-Refinamento visual posterior: triângulo interativo restaurado no CTA final; símbolos ampliados; XML sem fluxograma duplicado; resultados de preço antes das entradas, composição proporcional e restauração do exemplo. Planos com detalhes progressivos, ações e espaçamento refinados. Inspeção adicional em 1280/768 px e regras de impressão. Histórico e limites em docs/refinamento-ui.md.
+Referências: [configuração de frameworks do Netlify](https://docs.netlify.com/build/frameworks/overview/) e [configuração de build](https://docs.netlify.com/build/configure-builds/overview/). A publicação hospedada e sua validação final serão manuais; nenhuma configuração externa foi alterada.
 
-Navegação atual: Início, Soluções, Como funciona, Planos e FAQ; CTA Começar. Menu mobile e footer consistentes, acompanhamento da seção ativa e destinos compensados. FAQ com oito respostas, expansão por teclado e traduções, imediatamente antes do encerramento.
+## Validação, limites e autoria
+
+Relatório consolidado e commits: `docs/release-publica.md`. A verificação inclui fórmulas, temas, idiomas, teclado, navegação e recarga de rotas na versão de desenvolvimento e na exportação estática local.
+
+As regras de movimento reduzido estão implementadas. A ferramenta de captura temporal retornou frames idênticos e não comprovou fluidez ou FPS; a revisão independente de motion permanece em HOLD/recapture para essa evidência. Não se afirma uma medição quantitativa de performance ou uma homologação temporal completa.
+
+Commits sob responsabilidade de Breno-401 usam `brenin401@gmail.com`, confirmado pelo participante. A assistência por IA permanece declarada em `CODEX_ASSISTANCE.md`. O trabalho e os commits do Mateus são preservados. Histórico de autoria em `docs/authorship-correction.md`; fontes e limites tributários em `docs/reposicionamento-tributario.md`; plataforma em `docs/plataforma.md`. Documentos de pivôs anteriores são registros históricos.

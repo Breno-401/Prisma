@@ -31,3 +31,11 @@ Símbolo, wordmark, navy/azul/ciano, Manrope local, navbar, footer e controles o
 ## Evidence on Hand
 
 Briefing e fontes oficiais da Receita Federal vinculadas na interface. XML: dez unidades, compra R$ 800, frete R$ 40, desconto R$ 20, custo unitário R$ 82. Fornecedores A/B: desembolso R$ 1.000/R$ 1.050, crédito hipotético R$ 30/R$ 120, custo elegível R$ 970/R$ 930. Fórmulas e limites em docs/reposicionamento-tributario.md.
+
+## Consolidação da primeira versão pública
+
+Planos propostos atuais: Prisma Micro (R$ 49,90/mês, MEI/ME) e Prisma EPP (R$ 99,90/mês, EPP), com consulta tributária planejada nos dois. Porte empresarial não define regime ou elegibilidade de créditos. Preços e metadados comerciais têm fonte única em src/lib/landing-plans.ts.
+
+A consulta pública atual usa compra fictícia de R$ 1.000,00, R$ 300,00 de débitos e R$ 120,00 de crédito hipotético do mesmo tributo. O híbrido somente considera o crédito com hipótese explícita de elegibilidade; não é uma alíquota oficial nem análise fiscal real. IBS/CBS exigem cálculos próprios em operação real.
+
+A demonstração interna do Mateus foi integrada sem login e sem conexão ativa com Supabase, somente com dados fictícios em memória. Funcionalidades reais de banco, autenticação, importação e motores permanecem no escopo dele. A publicação no Netlify será manual, baseada na exportação out/; não há deploy nesta entrega.
