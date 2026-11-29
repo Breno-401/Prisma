@@ -1,13 +1,12 @@
 import { CabecalhoPagina } from '@/components/plataforma/modulo-em-breve';
+import '@/components/plataforma/commercial-modules.css';
 import { ListaFornecedores } from './lista-fornecedores';
 
 export const metadata = { title: 'Fornecedores' };
 
 export default function PaginaFornecedores() {
-  return (
-    <>
-      <CabecalhoPagina titulo="Fornecedores" descricao="Fornecedores identificados nas notas de compra, com o volume comprado de cada um. A comparação de custo entre fornecedores, com créditos, fica no módulo Tributário."/>
-      <ListaFornecedores/>
-    </>
-  );
+  return <>
+    <CabecalhoPagina titulo="Fornecedores" descricao="Suas notas revelam de quem você compra. Explore os custos históricos e compare fornecedores do mesmo produto."/>
+    <ListaFornecedores/>
+  </>;
 }

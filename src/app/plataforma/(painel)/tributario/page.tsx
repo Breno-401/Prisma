@@ -1,4 +1,6 @@
 import { CabecalhoPagina } from '@/components/plataforma/modulo-em-breve';
+import { Suspense } from 'react';
+import '@/components/plataforma/intelligence-modules.css';
 import { ConteudoTributario } from './conteudo-tributario';
 
 export const metadata = { title: 'Tributário' };
@@ -13,15 +15,15 @@ const CALENDARIO = [
 export default function PaginaTributario() {
   return (
     <>
-      <CabecalhoPagina titulo="Tributário" descricao="Regime da loja: Simples Nacional. Os créditos das compras reduzem o custo usado em Produtos e na Precificação. Tudo aqui é estimativa com as hipóteses da loja: valide com o contador antes de decidir."/>
-      <ConteudoTributario/>
-      <section className="app-cartao" aria-labelledby="calendario">
-        <h2 id="calendario" className="app-titulo-secao">Calendário da Reforma</h2>
+      <CabecalhoPagina titulo="Tributário" descricao="Entenda como as hipóteses de tributos e créditos afetam o custo de seus produtos. Simulação demonstrativa, sujeita à validação do contador."/>
+      <Suspense><ConteudoTributario/></Suspense>
+      <details className="app-cartao app-int-detalhes" aria-labelledby="calendario">
+        <summary id="calendario"><span>Calendário da Reforma</span><span className="app-int-apoio">Referência de transição usada pela demonstração</span></summary>
         <ol className="app-calendario">
           {CALENDARIO.map((etapa) => <li key={etapa.ano}><strong>{etapa.ano}</strong><span>{etapa.texto}</span></li>)}
         </ol>
         <p className="app-nota-rodape">Resumo da Emenda Constitucional 132/2023 e da Lei Complementar 214/2025. Alíquotas definitivas e regras de transição podem mudar: confira as atualizações com o contador.</p>
-      </section>
+      </details>
     </>
   );
 }

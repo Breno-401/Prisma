@@ -1,0 +1,117 @@
+/* Intelligence surfaces extend the internal shell; all rules stay inside the app. */
+.app .app-int-decisao,
+.app .app-int-historico { display: grid; gap: 1.25rem; min-width: 0; }
+.app .app-int-decisao h2,
+.app .app-int-simulador h2,
+.app .app-int-tributario h2,
+.app .app-int-composicao h2 { font-size: 1.125rem; line-height: 1.4; letter-spacing: -.02em; font-weight: 750; }
+.app .app-int-secao-topo { display: flex; justify-content: space-between; align-items: start; gap: 1rem 2rem; flex-wrap: wrap; min-width: 0; }
+.app .app-int-secao-topo > div { min-width: 0; }
+.app .app-int-secao-topo h2 { margin-bottom: .35rem; }
+.app .app-int-secao-topo p,
+.app .app-int-apoio { color: var(--muted); font-size: .875rem; line-height: 1.6; max-width: 72ch; }
+.app .app-int-seletor { width: min(100%, 42rem); min-width: 0; }
+.app .app-int-seletor select { text-overflow: ellipsis; }
+.app .app-int-precos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; padding-block: .5rem 1.5rem; border-bottom: 1px solid var(--line); }
+.app .app-int-precos > div { min-width: 0; display: grid; align-content: start; gap: .4rem; }
+.app .app-int-precos span,
+.app .app-int-resumo > div > span:first-child,
+.app .app-int-contexto > div > span { color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.app .app-int-precos strong { font-size: 1.75rem; letter-spacing: -.03em; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.app .app-int-precos small { color: var(--muted); font-size: .8125rem; line-height: 1.5; }
+.app .app-int-sugerido strong { color: var(--accent); }
+.app .app-int-resumo { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1rem 1.5rem; align-items: start; }
+.app .app-int-resumo > div { display: grid; gap: .5rem; min-width: 0; }
+.app .app-int-resumo strong { font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.app .app-int-resumo .app-margem { max-width: 15rem; }
+.app .app-int-resumo .app-margem input { min-width: 0; width: 6rem; }
+.app .app-int-simulador .app-sim-form { grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); }
+.app .app-int-simulador .app-sim-form > .app-campo:first-child { grid-column: auto; }
+.app .app-int-simulador .app-sim-modo { display: flex; gap: .5rem; flex-wrap: wrap; min-width: 0; }
+.app .app-int-segmentado label { border: 1px solid var(--line); padding: .25rem .75rem; border-radius: .5rem; min-height: 2.75rem; cursor: pointer; transition: background .18s ease-out,color .18s ease-out; }
+.app .app-int-segmentado label:has(input:checked) { background: var(--soft); color: var(--accent); border-color: var(--accent); }
+.app .app-int-segmentado input { accent-color: var(--accent); }
+.app .app-int-simulador .app-sim-coluna,
+.app .app-int-tributario .app-sim-coluna { border: 0; border-radius: 0; padding: .5rem 0; min-width: 0; }
+.app .app-int-simulador .app-sim-coluna + .app-sim-coluna,
+.app .app-int-tributario .app-sim-coluna + .app-sim-coluna { border-left: 1px solid var(--line); padding-left: 1.5rem; }
+.app .app-int-simulador .app-sim-colunas,
+.app .app-int-tributario .app-sim-colunas { gap: 1.5rem; }
+.app .app-int-simulador .app-sim-coluna h3,
+.app .app-int-tributario .app-sim-coluna h3 { font-size: 1rem; line-height: 1.4; }
+.app .app-int-simulador .app-sim-coluna dl > div,
+.app .app-int-tributario .app-sim-coluna dl > div { font-size: .875rem; gap: .75rem; line-height: 1.5; }
+.app .app-int-simulador .app-sim-coluna dd,
+.app .app-int-tributario .app-sim-coluna dd { flex: none; }
+.app .app-int-composicao .app-barra { height: .75rem; border-radius: .25rem; }
+.app .app-int-composicao .app-legenda { grid-template-columns: repeat(auto-fit,minmax(9.5rem,1fr)); }
+.app .app-int-composicao .app-legenda dt { font-size: .8125rem; align-items: baseline; }
+.app .app-int-custo { background: #7b8a9e; }
+.app .app-int-variaveis { background: #4679d9; }
+.app .app-int-impostos { background: #8a77b7; }
+.app .app-int-fixas { background: #2294a6; }
+.app .app-int-resultado { background: #25845e; }
+.app .app-int-detalhes { min-width: 0; }
+.app .app-int-detalhes > summary { cursor: pointer; min-height: 2.75rem; line-height: 1.5; font-size: 1rem; font-weight: 700; }
+.app .app-int-detalhes > summary > span:last-child { display: block; margin-top: .25rem; font-weight: 400; }
+.app .app-int-detalhes[open] > summary { margin-bottom: 1.5rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.app .app-int-detalhes .app-int-parametros { min-width: 0; }
+.app .app-int-parametros > h3 { font-size: 1rem; }
+.app .app-int-parametros .app-grade-campos { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.app .app-int-parametros fieldset,
+.app .app-int-parametros .app-campo { min-width: 0; }
+.app .app-int-contexto { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem 2rem; padding-block: .25rem .5rem; }
+.app .app-int-contexto > div { display: grid; align-content: start; gap: .35rem; min-width: 0; }
+.app .app-int-contexto strong { font-size: .9375rem; line-height: 1.5; }
+.app .app-int-contexto p { color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.app .app-int-tributario .app-sim-form-reforma { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr); }
+.app .app-int-tributario .app-sim-form-reforma > .app-campo:first-child { grid-column: auto; }
+.app .app-int-compra { font-size: .875rem; color: var(--muted); line-height: 1.6; }
+.app .app-int-compra strong { color: var(--ink); }
+.app .app-int-linha-resultado { padding-top: .75rem; margin-top: .25rem; border-top: 1px solid var(--line); }
+.app .app-int-metodo summary { min-height: 2.75rem; display: list-item; align-content: center; cursor: pointer; color: var(--accent); font-weight: 650; font-size: .875rem; }
+.app .app-int-historico { scroll-margin-top: 6rem; }
+.app .app-int-historico .app-ofertas li { gap: 1rem; }
+.app .app-int-historico .app-ofertas li > span:first-child { min-width: 0; display: flex; align-items: start; flex-direction: column; gap: .25rem; }
+.app .app-int-historico .app-tabela { min-width: 47rem; }
+.app .app-int-historico .app-tabela td:first-child { min-width: 12rem; }
+.app .app-int-historico .app-tabela td:last-child { min-width: 12rem; max-width: 16rem; white-space: normal; }
+.app .app-int-ancora-legada { scroll-margin-top: 6rem; }
+.app .app-int-detalhes summary:focus-visible,
+.app .app-int-metodo summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: .25rem; }
+@media(min-width: 1700px) {
+  .app .app-int-simulador .app-sim-form { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr); }
+  .app .app-int-parametros .app-grade-campos { grid-template-columns: repeat(auto-fit,minmax(15rem,1fr)); }
+}
+@media(max-width: 1100px) {
+  .app .app-int-precos { gap: 1rem; }
+  .app .app-int-precos strong { font-size: 1.5rem; }
+  .app .app-int-resumo { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .app .app-int-contexto { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .app .app-int-contexto > div { grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: .25rem 1rem; }
+  .app .app-int-contexto p { grid-column: 2; }
+  .app .app-int-tributario .app-sim-form-reforma { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+  .app .app-int-tributario .app-sim-form-reforma > p { grid-column: 1 / -1; }
+}
+@media(max-width: 640px) {
+  .app .app-int-precos { grid-template-columns: minmax(0,1fr); padding-block: 0 1.25rem; gap: 1.1rem; }
+  .app .app-int-precos > div { grid-template-columns: minmax(0,1fr) auto; gap: .25rem .5rem; align-items: baseline; }
+  .app .app-int-precos strong { font-size: 1.375rem; text-align: right; }
+  .app .app-int-precos small { grid-column: 1 / -1; }
+  .app .app-int-resumo { gap: 1.25rem .75rem; }
+  .app .app-int-resumo .app-margem { flex-wrap: wrap; }
+  .app .app-int-resumo .app-margem input { width: 4.5rem; }
+  .app .app-int-simulador .app-sim-form,
+  .app .app-int-tributario .app-sim-form-reforma,
+  .app .app-int-simulador .app-sim-colunas,
+  .app .app-int-tributario .app-sim-colunas,
+  .app .app-int-parametros .app-grade-campos { grid-template-columns: minmax(0,1fr); }
+  .app .app-int-simulador .app-sim-coluna + .app-sim-coluna,
+  .app .app-int-tributario .app-sim-coluna + .app-sim-coluna { border-left: 0; border-top: 1px solid var(--line); padding: 1.25rem 0 0; }
+  .app .app-int-contexto > div { grid-template-columns: minmax(0,1fr); }
+  .app .app-int-contexto p { grid-column: auto; }
+  .app .app-int-decisao .app-int-secao-topo .app-link-acao { min-height: 2.75rem; display: inline-flex; align-items: center; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .app .app-int-segmentado label { transition: none; }
+}

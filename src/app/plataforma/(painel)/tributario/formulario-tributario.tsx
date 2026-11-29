@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { useDemo } from '@/components/plataforma/demo';
 import { Mensagem } from '@/components/plataforma/formulario';
 import { lerDecimal } from '@/lib/entrada';
+import { listarProdutos } from '@/lib/demo/motor';
 import type { ParametrosTributarios } from '@/lib/tipos-api';
 
 const br = (valor: number) => valor.toLocaleString('pt-BR', { minimumFractionDigits: 0, maximumFractionDigits: 4 });
@@ -27,7 +28,7 @@ function Percentual({ nome, rotulo, dica, valor }: { nome: string; rotulo: strin
 }
 
 export function FormularioTributario({ parametros, simples }: { parametros: ParametrosTributarios; simples: boolean }) {
-  const { definirTributarios } = useDemo();
+  const { estado: demo, definirTributarios } = useDemo();
   const [estado, setEstado] = useState<{ erro?: string; salvo?: boolean }>({});
 
   function salvar(evento: FormEvent<HTMLFormElement>) {
@@ -38,27 +39,28 @@ export function FormularioTributario({ parametros, simples }: { parametros: Para
       if (!dados.has(campo)) continue;
       const valor = lerDecimal(String(dados.get(campo) ?? ''), 4);
       const limite = campo === 'comprasComCreditoIntegral' ? 100 : 99.9999;
-      if (valor === undefined || (valor ?? 0) > limite) return setEstado({ erro: `${rotulo}: use um percentual entre 0 e ${campo === 'comprasComCreditoIntegral' ? '100' : '99,99'}.` });
+      if (valor === undefined || !Number.isFinite(valor ?? 0) || (valor ?? 0) > limite) return setEstado({ erro: `${rotulo}: use um percentual entre 0 e ${campo === 'comprasComCreditoIntegral' ? '100' : '99,99'}.` });
       novos[campo] = valor ?? 0;
     }
+    if (listarProdutos({ ...demo, tributarios: novos }).some((p) => p.ultimoCustoLiquidoUnitario != null && p.ultimoCustoLiquidoUnitario < 0)) return setEstado({ erro: 'Os créditos configurados ultrapassam o custo de uma compra. Reduza as hipóteses de crédito para manter o custo econômico válido.' });
     definirTributarios(novos);
     setEstado({ salvo: true });
   }
 
   return (
-    <form onSubmit={salvar} className="app-cartao app-parametros" aria-labelledby="hipoteses">
-      <h2 id="hipoteses">Créditos e hipóteses</h2>
-      {!parametros.personalizados && <Mensagem tipo="aviso">Valores sugeridos para o regime da loja. Na loja real, confira com o contador.</Mensagem>}
+    <form onSubmit={salvar} onChange={() => setEstado({})} className="app-parametros app-int-parametros" aria-labelledby="hipoteses">
+      <h3 id="hipoteses">Créditos e hipóteses da simulação</h3>
+      <Mensagem tipo="aviso">Alíquotas demonstrativas, não oficiais ou definitivas. O aproveitamento de crédito depende de elegibilidade e validação fiscal; nenhum crédito é confirmado aqui.</Mensagem>
       {estado.erro && <Mensagem tipo="erro">{estado.erro}</Mensagem>}
       {estado.salvo && !estado.erro && <Mensagem tipo="aviso">Hipóteses aplicadas. Custos líquidos e preços sugeridos foram recalculados.</Mensagem>}
 
       <fieldset>
-        <legend>Hoje: o que a loja recupera das compras</legend>
+        <legend>Hipótese de créditos no cenário atual</legend>
         <div className="app-grade-campos">
           <div className="app-campo">
             <span className="app-campo-titulo">ICMS das compras</span>
-            <label className="app-checagem"><input type="checkbox" name="creditaIcms" defaultChecked={parametros.creditaIcms}/> A loja credita o ICMS destacado na nota</label>
-            <p className="app-campo-dica">Comum no Lucro Presumido e no Real; o Simples não credita.</p>
+            <label className="app-checagem"><input type="checkbox" name="creditaIcms" defaultChecked={parametros.creditaIcms}/> Simular aproveitamento do ICMS destacado</label>
+            <p className="app-campo-dica">É uma hipótese de cálculo. Confirme o direito ao crédito e a compatibilidade com o regime da loja.</p>
           </div>
           <Percentual nome="aliquotaCreditoPisCofins" rotulo="Crédito de PIS/COFINS" valor={parametros.aliquotaCreditoPisCofins} dica="9,25% no Lucro Real não cumulativo; 0 no Simples e no Presumido."/>
         </div>

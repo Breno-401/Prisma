@@ -1,33 +1,62 @@
 'use client';
 
+import { useState } from 'react';
+import Link from 'next/link';
+import { ArrowUpRight, Check, Search } from 'lucide-react';
 import { useDemo } from '@/components/plataforma/demo';
-import { listarFornecedores } from '@/lib/demo/motor';
-import { data, documento, moeda } from '@/lib/formatar';
+import { custoItem, listarFornecedores, tributario } from '@/lib/demo/motor';
+import { data, documento, moeda, moedaPrecisa, numero } from '@/lib/formatar';
 
 export function ListaFornecedores() {
   const { estado } = useDemo();
   const fornecedores = listarFornecedores(estado);
-  return (
-    <div className="app-tabela-rolagem">
-      <table className="app-tabela">
-        <thead>
-          <tr><th scope="col">Fornecedor</th><th scope="col">Local</th><th scope="col" className="num">Notas</th><th scope="col" className="num">Total comprado</th><th scope="col">Última compra</th></tr>
-        </thead>
-        <tbody>
-          {fornecedores.map((fornecedor) => (
-            <tr key={fornecedor.id}>
-              <td>
-                {fornecedor.nomeFantasia ?? fornecedor.razaoSocial}
-                <span className="app-suave app-bloco">{fornecedor.nomeFantasia && `${fornecedor.razaoSocial} · `}{documento(fornecedor.documento)}</span>
-              </td>
-              <td>{[fornecedor.municipio, fornecedor.uf].filter(Boolean).join(' — ') || '—'}</td>
-              <td className="num">{fornecedor.notas}</td>
-              <td className="num">{moeda(fornecedor.totalComprado)}</td>
-              <td>{fornecedor.ultimaCompraEm ? data(fornecedor.ultimaCompraEm) : '—'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const [selecionadoId, setSelecionadoId] = useState(fornecedores[0]?.id ?? '');
+  const [busca, setBusca] = useState('');
+  const selecionado = fornecedores.find((fornecedor) => fornecedor.id === selecionadoId);
+  const visiveis = fornecedores.filter((fornecedor) => `${fornecedor.nomeFantasia} ${fornecedor.razaoSocial} ${fornecedor.documento} ${fornecedor.municipio}`.toLocaleLowerCase('pt-BR').includes(busca.toLocaleLowerCase('pt-BR').trim()));
+  const produtosAdquiridos = new Set(estado.notas.flatMap((nota) => nota.itens.map((item) => item.produtoId)));
+  const comparaveis = new Set(tributario(estado).comparacao.map((produto) => produto.produtoId));
+  const compras = estado.notas.filter((nota) => nota.fornecedorId === selecionadoId)
+    .sort((a, b) => b.emitidaEm.localeCompare(a.emitidaEm))
+    .flatMap((nota) => nota.itens.map((item) => ({ item, nota })));
+  const ultimas = compras.filter(({ item }, indice) => compras.findIndex((compra) => compra.item.produtoId === item.produtoId) === indice);
+
+  return <div className="app-comercial">
+    <dl className="app-metricas app-comercial-metricas">
+      <div><dt>Fornecedores identificados</dt><dd>{fornecedores.length}</dd></div>
+      <div><dt>Volume identificado nas notas</dt><dd>{moeda(fornecedores.reduce((soma, fornecedor) => soma + fornecedor.totalComprado, 0))}</dd></div>
+      <div><dt>Produtos adquiridos</dt><dd>{produtosAdquiridos.size}</dd></div>
+    </dl>
+    <section aria-labelledby="fornecedores-lista" className="app-comercial-lista">
+      <div className="app-toolbar app-comercial-toolbar">
+        <div><h2 id="fornecedores-lista" className="app-titulo-secao">Fornecedores identificados nas notas</h2><p className="app-suave">Consulte os produtos e custos encontrados nas notas de cada fornecedor.</p></div>
+        <div className="app-campo app-comercial-busca"><label className="app-visualmente-oculto" htmlFor="pesquisa-fornecedores">Pesquisar fornecedores</label><Search size={18} aria-hidden="true"/><input id="pesquisa-fornecedores" type="search" value={busca} onChange={(evento) => setBusca(evento.target.value)} placeholder="Buscar fornecedor ou CNPJ"/></div>
+      </div>
+      {visiveis.length === 0 ? <div className="app-cartao app-vazio"><h3>Nenhum fornecedor encontrado</h3><p>Busque por nome, CNPJ ou município.</p><button className="button button-secondary" onClick={() => setBusca('')}>Limpar pesquisa</button></div> :
+        <div className="app-tabela-rolagem app-comercial-tabela" role="region" aria-label="Fornecedores identificados" tabIndex={0}>
+          <table className="app-tabela" role="table"><thead role="rowgroup"><tr role="row"><th scope="col">Fornecedor</th><th scope="col">Localização</th><th scope="col" className="num">Notas</th><th scope="col" className="num">Total comprado</th><th scope="col">Última compra</th><th scope="col"><span className="app-visualmente-oculto">Produtos adquiridos</span></th></tr></thead>
+            <tbody role="rowgroup">{visiveis.map((fornecedor) => <tr key={fornecedor.id} role="row" className={selecionadoId === fornecedor.id ? 'app-comercial-linha-ativa' : undefined}>
+              <td role="cell" className="app-comercial-produto"><strong>{fornecedor.nomeFantasia ?? fornecedor.razaoSocial}</strong><span className="app-suave app-bloco">{fornecedor.nomeFantasia && fornecedor.razaoSocial}</span><span className="app-suave app-bloco">CNPJ {documento(fornecedor.documento)}</span></td>
+              <td role="cell" data-label="Localização">{[fornecedor.municipio, fornecedor.uf].filter(Boolean).join(' · ') || 'Não informada'}</td>
+              <td role="cell" className="num" data-label="Notas recebidas">{fornecedor.notas}</td>
+              <td role="cell" className="num" data-label="Total comprado"><strong>{moeda(fornecedor.totalComprado)}</strong></td>
+              <td role="cell" data-label="Última compra">{fornecedor.ultimaCompraEm ? data(fornecedor.ultimaCompraEm) : 'Sem compra'}</td>
+              <td role="cell"><button type="button" className="app-icone-botao app-comercial-ver" aria-pressed={selecionadoId === fornecedor.id} aria-controls="fornecedor-produtos" aria-label={`Ver produtos de ${fornecedor.nomeFantasia ?? fornecedor.razaoSocial}`} onClick={() => setSelecionadoId(fornecedor.id)}>{selecionadoId === fornecedor.id && <Check size={15} aria-hidden="true"/>}Ver produtos</button></td>
+            </tr>)}</tbody>
+          </table>
+        </div>}
+    </section>
+    {selecionado && <section id="fornecedor-produtos" className="app-cartao app-comercial-detalhe" aria-labelledby="fornecedor-selecionado">
+      <div className="app-comercial-detalhe-topo"><div><h2 id="fornecedor-selecionado">Produtos de {selecionado.nomeFantasia ?? selecionado.razaoSocial}</h2><p className="app-suave">{ultimas.length} produtos · última compra registrada de cada produto</p></div><span className="app-selo">Histórico de compras</span></div>
+      {ultimas.length === 0 ? <p className="app-nota-rodape">Ainda não há produtos nas notas deste fornecedor. Importe uma nota para consultar o histórico.</p> : <ul className="app-comercial-compras">{ultimas.map(({ item, nota }) => {
+        const produto = estado.produtos.find((produto) => produto.id === item.produtoId)!;
+        return <li key={produto.id}>
+          <div><strong>{produto.descricao}</strong><span className="app-suave app-bloco">{data(nota.emitidaEm)} · Nota {nota.numero} · {numero(item.quantidade)} {produto.unidade}</span></div>
+          <div className="app-comercial-custo"><strong>{moedaPrecisa(custoItem(item).custoUnitario)} / {produto.unidade}</strong><span className="app-suave app-bloco">Custo bruto de aquisição</span></div>
+          {comparaveis.has(produto.id) ? <Link href={`/plataforma/tributario?produto=${produto.id}#comparacao`} className="app-comercial-link">Comparar fornecedores <ArrowUpRight size={16} aria-hidden="true"/></Link> : <span className="app-suave">Só um fornecedor nas notas</span>}
+        </li>;
+      })}</ul>}
+      <p className="app-nota-rodape">Os valores refletem compras passadas, incluindo os custos registrados na nota. Compare a mesma unidade e observe as datas: não são cotações atuais e o menor custo histórico não define a melhor escolha hoje. A análise tributária detalha os créditos potenciais conforme as hipóteses da loja.</p>
+    </section>}
+  </div>;
 }
