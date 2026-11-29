@@ -1,3 +1,4 @@
+// Public privacy copy.
 export const commercialPrivacyTranslations: Record<string, readonly [string,string]> = {
   "Política de Privacidade": [
     "Privacy Policy",
@@ -290,5 +291,13 @@ export const commercialPrivacyTranslations: Record<string, readonly [string,stri
   "Preferências removidas. Recarregue para aplicar o tema claro e o idioma padrão.": [
     "Preferences removed. Reload to apply the light theme and default language.",
     "Preferencias eliminadas. Recarga para aplicar el tema claro y el idioma predeterminado."
+  ],
+  "Preferências locais, sem cookies de publicidade ou analytics.": [
+    "Local preferences, without advertising or analytics cookies.",
+    "Preferencias locales, sin cookies de publicidad ni analítica."
+  ],
+  "Demonstração com dados fictícios. Nenhum arquivo real é enviado.": [
+    "Demo with fictional data. No real file is sent.",
+    "Demostración con datos ficticios. No se envía ningún archivo real."
   ]
 };

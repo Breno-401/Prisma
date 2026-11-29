@@ -22,3 +22,22 @@
 @media(max-width:600px) { .prisma-landing .privacy-widget { right:12px; bottom:max(12px,env(safe-area-inset-bottom)); width:calc(100% - 24px); padding:18px; } .prisma-landing .privacy-actions .privacy-action { flex:1; } }
 @media(prefers-reduced-motion:reduce) { .prisma-landing .privacy-widget { animation:none; } }
 @media print { .prisma-landing .privacy-widget,.prisma-landing .footer-privacy-action { display:none; } }
+
+/* Compact notice; the expanded preferences retain comfortable controls. */
+.prisma-landing .privacy-widget[data-expanded='false'] { width:min(540px,calc(100% - 48px)); padding:14px 16px; border-radius:12px; font-size:12px; }
+.prisma-landing .privacy-widget[data-expanded='false'] >header { margin-bottom:6px; gap:8px; }
+.prisma-landing .privacy-widget[data-expanded='false'] h2 { font-size:14px; }
+.prisma-landing .privacy-widget[data-expanded='false'] >header >svg { width:17px; height:17px; }
+.prisma-landing .privacy-widget[data-expanded='false'] .privacy-actions { align-items:center; justify-content:flex-start; gap:4px 14px; margin-top:6px; }
+.prisma-landing .privacy-link { border:0; padding:0; min-height:44px; background:transparent; color:var(--muted); font:inherit; font-size:11px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.prisma-landing .privacy-widget[data-expanded='false'] .privacy-policy-link { display:flex; align-items:center; min-height:44px; padding:0; font-size:11px; }
+.prisma-landing .privacy-widget[data-expanded='false'] .privacy-primary { margin-left:auto; flex:none; padding:8px 14px; }
+.prisma-landing .invoice-data-note { margin:18px 24px 0; color:var(--muted); font-size:12px; line-height:1.7; }
+@media(max-width:600px) {
+  .prisma-landing .privacy-widget[data-expanded='false'] { width:calc(100% - 24px); padding:12px 14px; }
+  .prisma-landing .privacy-widget[data-expanded='false'] .privacy-actions { gap:0 12px; }
+  .prisma-landing .privacy-widget[data-expanded='false'] .privacy-primary { order:-1; margin-left:0; }
+  .prisma-landing .privacy-widget[data-expanded='false'] .privacy-policy-link { margin-left:auto; }
+  .prisma-landing .privacy-link { flex-basis:100%; text-align:left; min-height:32px; padding-block:4px; }
+  .prisma-landing .invoice-data-note { margin-inline:18px; }
+}
