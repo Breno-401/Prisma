@@ -18,6 +18,7 @@ import './tax-product.css';
 import './commercial-sections.css';
 import './refinement.css';
 import './editorial.css';
+import './demo-density.css';
 
 export const metadata: Metadata = {
   title: 'PRISMA | Inteligência tributária e precificação para o varejo',
