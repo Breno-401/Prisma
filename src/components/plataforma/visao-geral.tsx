@@ -126,7 +126,7 @@ export function VisaoGeral() {
           <div className="app-acoes-rapidas">
             <Link href="/plataforma/notas">Importar nota de exemplo<ArrowRight size={17} aria-hidden="true"/></Link>
             <Link href="/plataforma/precificacao">Simular preço ou desconto<ArrowRight size={17} aria-hidden="true"/></Link>
-            <Link href="/plataforma/tributario#comparacao">Comparar fornecedores<ArrowRight size={17} aria-hidden="true"/></Link>
+            <Link href="/plataforma/tributario?aba=creditos#comparacao">Comparar fornecedores<ArrowRight size={17} aria-hidden="true"/></Link>
             <Link href="/plataforma/oportunidades?categoria=custos">Ver alterações de custo<ArrowRight size={17} aria-hidden="true"/></Link>
           </div>
           <p className="app-overview-nota">Uma nova nota atualiza custos, resultados e oportunidades nesta sessão. Dados fictícios, sem leitura fiscal real.</p>

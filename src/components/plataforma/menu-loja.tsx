@@ -57,7 +57,7 @@ export function MenuLoja() {
           </dl>
           <ul className="app-menu-loja-links">
             <li><Link href="/plataforma/precificacao"><Calculator size={16} aria-hidden="true"/>Parâmetros de precificação</Link></li>
-            <li><Link href="/plataforma/tributario"><Landmark size={16} aria-hidden="true"/>Hipóteses tributárias</Link></li>
+            <li><Link href="/plataforma/tributario?aba=creditos"><Landmark size={16} aria-hidden="true"/>Hipóteses tributárias</Link></li>
             <li><Link href="/"><ArrowUpRight size={16} aria-hidden="true"/>Voltar ao site</Link></li>
           </ul>
           <p className="app-menu-loja-nota">As alterações valem só nesta sessão. Recarregar a página restaura os dados de exemplo.</p>

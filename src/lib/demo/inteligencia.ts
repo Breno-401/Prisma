@@ -17,7 +17,7 @@ export function ordenarOportunidades(itens: Oportunidade[]) {
 }
 
 export const destinoOportunidade = (o: Oportunidade) => o.tipo === 'FORNECEDOR_MAIS_BARATO'
-  ? `/plataforma/tributario?produto=${encodeURIComponent(o.produtoId)}#comparacao`
+  ? `/plataforma/tributario?aba=creditos&produto=${encodeURIComponent(o.produtoId)}#comparacao`
   : `/plataforma/precificacao?simular=${encodeURIComponent(o.produtoId)}#simulador`;
 
 export function validarArquivosDemo(nomes: string[]) {

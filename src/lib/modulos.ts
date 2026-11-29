@@ -14,7 +14,7 @@ export const MODULOS: Modulo[] = [
   { chave: 'produtos', titulo: 'Produtos', href: '/plataforma/produtos', fase: 1, disponivel: true, resumo: 'Catálogo criado a partir das notas, com custo, preço de venda e margem bruta.' },
   { chave: 'fornecedores', titulo: 'Fornecedores', href: '/plataforma/fornecedores', fase: 1, disponivel: true, resumo: 'Quem fornece para a loja e quanto você compra de cada um.' },
   { chave: 'precificacao', titulo: 'Precificação', href: '/plataforma/precificacao', fase: 2, disponivel: true, resumo: 'Despesas, margem desejada, preço sugerido e simulação de preços e descontos.' },
-  { chave: 'tributario', titulo: 'Tributário', href: '/plataforma/tributario', fase: 3, disponivel: true, resumo: 'Créditos das compras, comparação de fornecedores e cenários da Reforma (IBS/CBS).' },
+  { chave: 'tributario', titulo: 'Tributário', href: '/plataforma/tributario', fase: 3, disponivel: true, resumo: 'Consulta tributária de 2027 (Simples tradicional ou híbrido), créditos das compras e comparação de fornecedores.' },
   { chave: 'oportunidades', titulo: 'Oportunidades', href: '/plataforma/oportunidades', fase: 4, disponivel: true, resumo: 'Onde a loja deixa dinheiro na mesa: margem abaixo da meta, prejuízo e compra mais barata.' },
 ];
 

@@ -1,0 +1,62 @@
+{
+  "_aviso": "Notas fiscais ficticias para desenvolvimento. CNPJs, chaves e GTIN sao inventados.",
+  "lojista": {
+    "cnpj": "00000000000100",
+    "regime": "SIMPLES",
+    "crt": 1,
+    "modoIbsCbs": "DENTRO_DAS",
+    "uf": "ES",
+    "municipio": "Cariacica",
+    "rbt12": 600000.00
+  },
+  "produto": {
+    "gtin": "7890000000017",
+    "ncm": "42029200",
+    "descricao": "MOCHILA TERMICA DELIVERY 45L",
+    "codigoRedutor": "PADRAO"
+  },
+  "notasEntrada": [
+    {
+      "modelo": "55",
+      "emitenteCnpj": "11111111000111",
+      "dataEmissao": "2026-11-10",
+      "itens": [
+        {
+          "gtin": "7890000000017",
+          "quantidade": 20,
+          "valorUnitario": 110.00,
+          "freteRateado": 4.00,
+          "ipi": 0.00,
+          "icmsSt": 6.00,
+          "cbs": 0.00,
+          "ibs": 0.00
+        }
+      ]
+    }
+  ],
+  "notasSaidaProprias": [
+    { "modelo": "65", "dataEmissao": "2026-11-12", "gtin": "7890000000017", "quantidade": 1, "valorUnitario": 189.90, "desconto": 0.00, "meioPagamento": "CARTAO_CREDITO" },
+    { "modelo": "65", "dataEmissao": "2026-11-15", "gtin": "7890000000017", "quantidade": 2, "valorUnitario": 189.90, "desconto": 10.00, "meioPagamento": "PIX" },
+    { "modelo": "65", "dataEmissao": "2026-11-20", "gtin": "7890000000017", "quantidade": 1, "valorUnitario": 189.90, "desconto": 0.00, "meioPagamento": "CARTAO_DEBITO" }
+  ],
+  "notasSaidaMercado": [
+    { "modelo": "65", "emitenteCnpj": "22222222000122", "municipio": "Cariacica", "dataEmissao": "2026-11-05", "gtin": "7890000000017", "valorUnitario": 149.90, "desconto": 0.00 },
+    { "modelo": "65", "emitenteCnpj": "22222222000122", "municipio": "Cariacica", "dataEmissao": "2026-11-18", "gtin": "7890000000017", "valorUnitario": 159.90, "desconto": 0.00 },
+    { "modelo": "65", "emitenteCnpj": "33333333000133", "municipio": "Vila Velha", "dataEmissao": "2026-11-08", "gtin": "7890000000017", "valorUnitario": 165.00, "desconto": 0.00 },
+    { "modelo": "65", "emitenteCnpj": "33333333000133", "municipio": "Vila Velha", "dataEmissao": "2026-11-22", "gtin": "7890000000017", "valorUnitario": 179.90, "desconto": 0.00 },
+    { "modelo": "65", "emitenteCnpj": "44444444000144", "municipio": "Vitoria", "dataEmissao": "2026-11-11", "gtin": "7890000000017", "valorUnitario": 189.90, "desconto": 0.00 },
+    { "modelo": "55", "emitenteCnpj": "44444444000144", "municipio": "Vitoria", "dataEmissao": "2026-11-19", "gtin": "7890000000017", "valorUnitario": 199.00, "desconto": 0.00 },
+    { "modelo": "65", "emitenteCnpj": "55555555000155", "municipio": "Serra", "dataEmissao": "2026-11-14", "gtin": "7890000000017", "valorUnitario": 259.90, "desconto": 0.00 },
+    { "modelo": "65", "emitenteCnpj": "55555555000155", "municipio": "Serra", "dataEmissao": "2026-11-25", "gtin": "7890000000017", "valorUnitario": 499.90, "desconto": 0.00 }
+  ],
+  "resultadoEsperado": {
+    "_comoCalcular": "Remove outlier pelo IQR (Q1 = 163,725; Q3 = 214,225; limite superior = 289,975), depois min, mediana e max.",
+    "outliersRemovidos": [499.90],
+    "precoMinimo": 149.90,
+    "precoMediano": 179.90,
+    "precoMaximo": 259.90,
+    "amostra": 7,
+    "emitentes": 4,
+    "custoAquisicaoPreenchido": 120.00
+  }
+}
